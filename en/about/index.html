@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About &amp; sources — Ten Flavors</title>
+<meta name="description" content="How Ten Flavors calculates routes, its data sources and licences, limits (no calls or interpretation, local-only likes, no TourAPI) and AI tool disclosure.">
+<link rel="canonical" href="https://k198km-hue.github.io/genrank-korea-route/en/about/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ten Flavors">
+<meta property="og:title" content="About &amp; sources — Ten Flavors">
+<meta property="og:description" content="How Ten Flavors calculates routes, its data sources and licences, limits (no calls or interpretation, local-only likes, no TourAPI) and AI tool disclosure.">
+<meta property="og:url" content="https://k198km-hue.github.io/genrank-korea-route/en/about/">
+<meta property="og:image" content="https://k198km-hue.github.io/genrank-korea-route/og/about-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About &amp; sources — Ten Flavors">
+<meta name="twitter:description" content="How Ten Flavors calculates routes, its data sources and licences, limits (no calls or interpretation, local-only likes, no TourAPI) and AI tool disclosure.">
+<meta name="twitter:image" content="https://k198km-hue.github.io/genrank-korea-route/og/about-en.jpg">
+<meta name="theme-color" content="#16181B">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body class="page-about" data-root="../../" data-lang="en" data-lang-prefix="en/">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="../../en/">Ten Flavors<span>열 가지 한국 · Korea route builder for visitors</span></a>
+    <nav class="top__nav" aria-label="Main menu">
+      <a href="../../en/#themes">10 themes</a>
+      <a href="../../en/finding/">Finding</a>
+      <a href="../../en/about/">About &amp; sources</a>
+    </nav>
+    <a class="lang" href="../about/" hreflang="ko" lang="ko">KO</a>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="page page--about">
+  <p class="crumbs"><a href="../../en/">Ten Flavors</a> › About &amp; sources</p>
+  <p class="kicker">About</p>
+  <h1 class="page__h">What this service is — and what it does not do</h1>
+  <p class="lede lede--ink">Ten Flavors is a free static website that uses six AI models&#39; recommendations (GenRank.com) as the evidence for a Korea itinerary, then fills the gap with public data and call cards: can a foreigner actually book and talk on the phone?</p>
+
+  <h2 class="sec-h">How the route is calculated</h2>
+  <ol class="howto">
+    <li>Weight w(place, theme) = number of AI answers (out of this theme&#39;s answers) that named the place ÷ the theme&#39;s maximum (0–1).</li>
+    <li>Your percentages pct (rescaled to 100%) fill days×3 slots by the largest-remainder method; each day&#39;s three slots are dealt round-robin so themes do not pile up on one day.</li>
+    <li>Within a day, places are picked with a distance factor to the places already chosen (within 35 km ×1, within 90 km ×0.35, beyond ×0.12): close and well-evidenced first.</li>
+    <li>‘Skip the AI #1s’ removes places that 5 of 6 AIs named together in one question. That is a sorting rule for this route, not a quality ranking.</li>
+  </ol>
+
+  <h2 class="sec-h">Data and licences</h2>
+  <table class="ledger">
+    <thead><tr><th scope="col">Data</th><th scope="col">What</th><th scope="col">Link</th></tr></thead>
+    <tbody>
+      <tr><td>GenRank.com API v2</td><td>67 Korean questions (58 this week) · 376 AI answers (348 this week) · 17 category rankings · Measured 2026-12-27 · methodology 7.3 · 376answers</td><td><a href="https://www.genrank.com/" target="_blank" rel="noopener">genrank.com ↗</a></td></tr>
+      <tr><td>전국농어촌체험휴양마을표준데이터</td><td>Village name, programmes, phone number, homepage, address, lat/lon (Public Data Portal, file download without login) · 1261rows · with a phone number 686 · data reference date 2026-09-22</td><td><a href="https://www.data.go.kr/data/15013113/standard.do" target="_blank" rel="noopener">data.go.kr ↗</a></td></tr>
+      <tr><td>OpenStreetMap Nominatim</td><td>Place coordinates (day clustering and straight-line estimates only). Search results by place name; a few same-name mismatches were corrected by hand.</td><td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors (ODbL)</a></td></tr>
+      <tr><td>1330 관광통역안내</td><td>Korea Tourism Organization 24h free travel interpretation — we only link the phone number (this app does not interpret).</td><td><a href="tel:1330">tel:1330</a> · <a href="tel:+8221330">+82-2-1330</a></td></tr>
+      <tr><td>Pretendard</td><td>Body typeface (subset woff2)</td><td><a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">SIL OFL 1.1</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-h">Limits — what it does not do</h2>
+  <ul class="howto">
+    <li>It does not place calls and does not interpret or guide. It only shows tel: links and the 1330 number.</li>
+    <li>Whether a place has official foreign-language information or an online booking page was not verified with official tourism data such as TourAPI (needs registration), so we never claim it — the badge says ‘not verified’.</li>
+    <li>Likes do not accumulate on a server; they are stored in your browser only. We did not invent a ‘N people liked’ count and do not count likes across share links.</li>
+    <li>Travel distances/times are straight-line estimates. Real directions are handed to Kakao Map, Naver Map and Google Maps links.</li>
+    <li>GenRank.com measurements refresh weekly (week of 2026-12-27). AI mention counts are not quality or sales rankings.</li>
+    <li>Rural village phone numbers and programmes come from public data with a reference date of 2026-09-22 and may have changed — check before calling.</li>
+  </ul>
+
+  <h2 class="sec-h">AI tools and production</h2>
+  <ul class="howto">
+    <li>The hero background video (theme 10, 8 s, silent) was generated in-house with an image-generation then a video-generation AI tool (no third-party stock, no rights issues).</li>
+    <li>The interface, copy, code and tests were written by an AI assistant and verified against real GenRank.com API v2 responses and public data.</li>
+    <li>Credits: GenRank.com · Public Data Portal (Korea Rural Community Corporation) · © OpenStreetMap contributors (ODbL) · Pretendard (SIL OFL 1.1).</li>
+  </ul>
+  <p class="honest">Every number on this page can be recounted by anyone with the reproduce command and raw hashes (/finding/).</p>
+</article>
+
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <p class="foot__src"><strong>Source:</strong> GenRank.com API v2 (week of 2026-12-27 · methodology 7.3) — mentions counted across the answers of six AI models; not a quality or sales ranking.</p>
+    <p>Rural villages: Public Data Portal standard dataset (Korea Rural Community Corporation) · Coordinates © OpenStreetMap contributors (ODbL) · 1330 Travel Helpline: Korea Tourism Organization · Typeface Pretendard (SIL OFL 1.1)</p>
+    <p>This site does not place calls or interpret. It only links to your phone app and to Korea Tourism Organization&#39;s 1330 (24h, free travel interpretation).</p>
+    <p>Hero video: AI-generated (made in-house, silent 8 s loop) · Site, copy and code written with an AI assistant and verified against real GenRank.com responses and public data.</p>
+    <p class="foot__meta"><a href="../../en/about/">About &amp; sources</a> · <a href="../../en/finding/">Finding</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

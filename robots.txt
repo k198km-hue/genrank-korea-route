@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://k198km-hue.github.io/genrank-korea-route/sitemap.xml
