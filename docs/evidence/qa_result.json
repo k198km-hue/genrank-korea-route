@@ -1,7 +1,7 @@
 {
- "base": "http://127.0.0.1:42139",
- "passed": 56,
- "total": 56,
+ "base": "http://127.0.0.1:45833",
+ "passed": 57,
+ "total": 57,
  "checks": [
   {
    "name": "7개 폭 × 11쪽 콘솔 오류 0",
@@ -76,17 +76,17 @@
   {
    "name": "CLS ≤ 0.02",
    "ok": true,
-   "detail": "{'lcp': 164, 'cls': 0}"
+   "detail": "{'lcp': 188, 'cls': 0}"
   },
   {
    "name": "LCP 기록됨",
    "ok": true,
-   "detail": "{'lcp': 164, 'cls': 0}"
+   "detail": "{'lcp': 188, 'cls': 0}"
   },
   {
    "name": "히어로 영상 로드·재생(데스크톱)",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:42139/assets/hero.webm', 'paused': False, 'disp': 'block', 'ready': 4}"
+   "detail": "{'src': 'http://127.0.0.1:45833/assets/hero.webm', 'paused': False, 'disp': 'block', 'ready': 4}"
   },
   {
    "name": "히어로 영상 다중 로테이션 (8초 뒤 다른 클립으로 교체)",
@@ -277,6 +277,11 @@
    "name": "모바일 Leaflet 지도 렌더(핀·타일·높이)",
    "ok": true,
    "detail": "{'leaflet': True, 'pins': 11, 'tiles': 4, 'w': 352, 'h': 320}"
+  },
+  {
+   "name": "모바일 슬라이더 조작: 농어촌 100% → 마을 코스 / 혼자 100% → 다른 코스로 실제 변경",
+   "ok": true,
+   "detail": "('DAY 1 Arrival day  Gyeonggi · Incheon  Area · Gwacheon · Suwon · Yongin  09:30 09:50  Arrive · drop your bags at the hot', 6)"
   },
   {
    "name": "모바일 콘솔 오류 0(지도·슬라이더 포함)",

@@ -516,16 +516,23 @@ def main():
             check("모바일 Leaflet 지도 렌더(핀·타일·높이)", mpm["leaflet"] and mpm["pins"] >= 3 and mpm["tiles"] >= 1 and mpm["h"] >= 250, mpm)
             pg.screenshot(path=str(SHOTS / "mobile-map-course.png"))
             def only_theme(tid):
+                pg.evaluate("document.getElementById('dials-wrap').setAttribute('open','')")  # 모바일은 접혀 있어 먼저 연다
                 for t in placeable_ids:
                     if t == tid: continue
                     pg.focus("#pct-%d" % t); pg.keyboard.press("Home")
-                pg.focus("#pct-%d" % tid); pg.keyboard.press("End"); pg.wait_for_timeout(400)
-            only_theme(6)
+                pg.focus("#pct-%d" % tid); pg.keyboard.press("End"); pg.wait_for_timeout(500)
+                return pg.evaluate("() => document.querySelector('#course-out').innerText")
+            m_after_rural = only_theme(6)
+            m_after_solo_names = pg.evaluate("() => [...document.querySelectorAll('#course-out .tl__name')].map(e => e.innerText.split('\\n')[0].trim())")
             pg.evaluate("document.getElementById('route-map').scrollIntoView()"); pg.wait_for_timeout(1400)
             pg.screenshot(path=str(SHOTS / "mobile-rural-100-map.png"))
             pg.evaluate("document.getElementById('course').scrollIntoView()"); pg.wait_for_timeout(500)
             pg.screenshot(path=str(SHOTS / "mobile-rural-100.png"))
-            only_theme(9)
+            m_after_solo = only_theme(9)
+            m_solo_names = pg.evaluate("() => [...document.querySelectorAll('#course-out .tl__name')].map(e => e.innerText.split('\\n')[0].trim())")
+            check("모바일 슬라이더 조작: 농어촌 100% → 마을 코스 / 혼자 100% → 다른 코스로 실제 변경",
+                  ("마을" in m_after_rural or "Village" in m_after_rural) and m_after_solo != m_after_rural and len(set(m_solo_names)) >= 3,
+                  (m_after_rural[:120].replace("\n", " "), len(set(m_solo_names))))
             pg.evaluate("document.getElementById('route-map').scrollIntoView()"); pg.wait_for_timeout(1400)
             pg.screenshot(path=str(SHOTS / "mobile-solo-100-map.png"))
             pg.evaluate("document.getElementById('course').scrollIntoView()"); pg.wait_for_timeout(500)
