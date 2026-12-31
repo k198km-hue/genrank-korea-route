@@ -52,7 +52,7 @@
 | 만장일치 | 38곳 (AI 추천 160곳 중) |
 | 발견 | 이번 주 522건 중 ‘통역’ 0 · ‘1330’ 0 · ‘영어’ 2 · ‘외국인’ 17 |
 | 동선 데이터 | 구역 34개 · 권역 12개(대구·광주 신설) · 영업시간 확인 16곳 |
-| 사진 | 장소 536장 = 실제 한국 사진 **64**(검수) + 한국어 타이포 카드 **472**(‘Representative photo · typographic card’) · 마을 카드 250장 · 해외 대표 사진 **0장** |
+| 사진 | 장소 536장 = 실제 한국 사진 **62**(검수) + 한국어 타이포 카드 **474**(‘Representative photo · typographic card’) · 마을 카드 250장 · 해외 대표 사진 **0장** |
 | 지도 | Leaflet 1.9.4 + OSM 타일 (자체 호스팅 JS/CSS) · DAY별 색 핀·이동 선·DAY 필터·핀 클릭→타임라인 이동 |
 | 정적 쪽 | **2,029쪽** · og 2,022장 · sitemap 2,028 URL |
 | 시험 | **pytest 43 passed** (하드룰 252케이스 + 확충·사진 정책·Leaflet·8테마 100% 시험) · **Playwright QA 56/56** (지도·슬라이더 8테마·모바일 포함) |
@@ -61,7 +61,7 @@
 
 ## 🔥 2026-12-31 전면 재구축 (남진님 라이브 검수 반영)
 
-1. **엉뚱한 대표 사진 0건** — 해외 대표 사진 9장(독일 마을·베트남 수상가옥·일본 해변·미국 성 등) 삭제. 실제 한국 장소 사진은 **눈으로 검수**한 64장만(`data/place_images.json` `verified_korea=true`, 출처 Wikimedia Commons). 사진이 없으면 **한국어 이름+지역 타이포 카드**로 만들고 `Representative photo · typographic card (not a photo of this place)`라고 명시. 검수에서 거른 사진(국립과천과학관 기차 사진, 부산역 간판, 버스정류장 등)은 카드로 대체. 기록: `docs/evidence/photo_audit_2026-12-31.md`.
+1. **엉뚱한 대표 사진 0건** — 해외 대표 사진 9장(독일 마을·베트남 수상가옥·일본 해변·미국 성 등) 삭제. 실제 한국 장소 사진은 **눈으로 검수**한 62장만(`data/place_images.json` `verified_korea=true`, 출처 Wikimedia Commons). 사진이 없으면 **한국어 이름+지역 타이포 카드**로 만들고 `Representative photo · typographic card (not a photo of this place)`라고 명시. 검수에서 거른 사진(국립과천과학관 기차 사진, 부산역 간판, 버스정류장 등)은 카드로 대체. 기록: `docs/evidence/photo_audit_2026-12-31.md`.
 2. **한국 실제 데이터 대폭 확충 (70 → 786곳)**
    - GenRank 추가 질문 42개를 더 받아(67→109 질문, 376→598 답변) AI 추천 장소 70→**160곳** (체인·프랜차이즈·해외 오매칭은 제외 목록으로 걸러냄).
    - **OpenStreetMap 로컬 검증 376곳** (`pipeline/fetch_local_osm.py` → `data/local_osm/raw`, `pipeline/local_db.py`): 식당 93 · 카페 39 · 바 18 · 박물관 62 · 미술관 18 · 유적 33 · 명소 30 · 공원 14 · 쇼핑몰 12 · 테마파크·동물원·아쿠아리움 26 · 호텔 31. 상호·주소·전화·홈페이지·영업시간 태그가 실제로 있는 곳만, 구역별 상한 안에서 선별. 배지 **한국 공식 데이터 / Local verified** 로 AI 추천과 구분하고, 테마 점수는 업종 적합도(≤0.30)로 낮춰 AI 추천이 우선하게 함.

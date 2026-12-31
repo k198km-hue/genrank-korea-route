@@ -57,6 +57,8 @@ REJECT = {
     "pungnammun", "pungnammun-157646770",  # 어두운 사진
     "changgyeonggung-palace",            # 버스정류장 사진(궁 아님)
     "marronnier-park",                   # 공원이 아닌 거리 전경
+    "namsan-mountain-seoul",             # 2026-12-31 최종 감사: CCTV/자물쇠 사진(산 아님)
+    "konkuk-university-museum",          # 2026-12-31 최종 감사: 옆 병원 건물 사진(박물관 아님)
 }
 
 # 카드 색 (에디토리얼 팔레트의 저채도 변주)

@@ -985,17 +985,14 @@
   },
   "namsan-mountain-seoul": {
    "src": "assets/places/namsan-mountain-seoul.webp",
-   "kind": "photo",
-   "license": "CC0",
-   "author": "Isra Rulowsinsky",
-   "source_url": "https://commons.wikimedia.org/wiki/File:NamSamTower_(%EB%82%A8%EC%82%B0%ED%83%80%EC%9B%8C)_2.jpg",
-   "file": "NamSamTower (남산타워) 2.jpg",
-   "match": "near",
-   "verified_korea": true,
+   "kind": "card",
+   "cat": "mountain",
+   "license": "Typographic card (Ten Flavors)",
+   "author": "Ten Flavors",
+   "source_url": "",
+   "credit": "Representative photo · typographic card (not a photo of this place)",
    "place": "남산",
-   "lat": 37.552206,
-   "lon": 126.9879609,
-   "credit": "Isra Rulowsinsky · CC0 · Wikimedia Commons"
+   "place_match": "none"
   },
   "sofitel-ambassador-seoul": {
    "src": "assets/places/sofitel-ambassador-seoul.webp",
@@ -5180,17 +5177,14 @@
   },
   "konkuk-university-museum": {
    "src": "assets/places/konkuk-university-museum.webp",
-   "kind": "photo",
-   "license": "CC BY-SA 4.0",
-   "author": "Jocelyndurrey",
-   "source_url": "https://commons.wikimedia.org/wiki/File:%EA%B1%B4%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90_(1).jpg",
-   "file": "건국대학교병원 (1).jpg",
-   "match": "near",
-   "verified_korea": true,
+   "kind": "card",
+   "cat": "experience",
+   "license": "Typographic card (Ten Flavors)",
+   "author": "Ten Flavors",
+   "source_url": "",
+   "credit": "Representative photo · typographic card (not a photo of this place)",
    "place": "건국대학교 박물관",
-   "lat": 37.5423644,
-   "lon": 127.0756128,
-   "credit": "Jocelyndurrey · CC BY-SA 4.0 · Wikimedia Commons"
+   "place_match": "none"
   },
   "gwanse-museum": {
    "src": "assets/places/gwanse-museum.webp",
