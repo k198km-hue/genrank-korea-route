@@ -37,6 +37,20 @@
             <a class="chip-link" href="https://map.naver.com/p/search/{{ it.village.name|urlencode }}" target="_blank" rel="noopener">Naver Map</a>
             <a class="chip-link" href="https://www.google.com/maps/search/?api=1&query={{ it.village.name|urlencode }}" target="_blank" rel="noopener">Google Maps</a>
           </p>
+        {% elif it.source == 'osm' %}
+          <p class="tl__tag"><span class="tag tag--local">{{ ui.local_official }}</span>{% if it.full %} <span class="tag tag--full">{{ ui.hp.full }}</span>{% endif %}</p>
+          <h4 class="tl__name"><a href="{{ root }}{{ lang_prefix }}place/{{ it.place.slug }}/">{{ it.place.name_en if (lang == "en" and it.place.name_en) else it.place.name }}</a>{% if lang == "ko" and it.place.name_en %}<span class="tl__en">{{ it.place.name_en }}</span>{% endif %}</h4>
+          <p class="tl__ev">{{ it.cat_label }}{% if it.place.district %} · {{ it.place.district }}{% endif %}{% if it.place.address %} · {{ it.place.address }}{% endif %} · <a href="{{ it.place.osm_url }}" target="_blank" rel="noopener">{{ ui.local_src }}</a></p>
+          {% if it.place.opening_hours %}
+          <p class="tl__hours"><span class="tl__badge tl__badge--ok">{{ ui.local_osm_hours }}</span> {{ it.place.opening_hours }}{% if it.place.phone %} · {{ ui.local_phone }} {{ it.place.phone }}{% endif %}</p>
+          {% else %}
+          <p class="tl__hours"><span class="tl__badge">{{ ui.hp.check }}</span>{% if it.place.phone %} {{ ui.local_phone }} {{ it.place.phone }}{% endif %}{% if it.place.website %} · <a href="{{ it.place.website }}" target="_blank" rel="noopener nofollow">{{ ui.local_website }} ↗</a>{% endif %}</p>
+          {% endif %}
+          <p class="tl__acts">
+            <a class="chip-link" href="https://map.naver.com/p/search/{{ it.place.name|urlencode }}" target="_blank" rel="noopener">Naver Map</a>
+            <a class="chip-link" href="https://www.google.com/maps/search/?api=1&query={{ it.place.name|urlencode }}" target="_blank" rel="noopener">Google Maps</a>
+            <a class="chip-link" href="{{ root }}ko/call/{{ it.place.slug }}/">{{ ui.call_card_link }}</a>
+          </p>
         {% else %}
           <p class="tl__tag"><span class="tag tag--{{ it.theme.key }}">{{ it.theme.name }}</span>{% if it.full %} <span class="tag tag--full">{{ ui.hp.full }}</span>{% endif %}{% if it.place.unanimous %} <span class="tag tag--u">{{ ui.unanimous_badge }}</span>{% endif %}</p>
           <h4 class="tl__name"><a href="{{ root }}{{ lang_prefix }}place/{{ it.place.slug }}/">{{ it.place.name_en if (lang == "en" and it.place.name_en) else it.place.name }}</a>{% if lang == "ko" and it.place.name_en %}<span class="tl__en">{{ it.place.name_en }}</span>{% endif %}</h4>
@@ -57,7 +71,7 @@
         {% if it.img %}
         <figure class="tl__thumb">
           <img src="{{ root }}{{ it.img.src }}" alt="{{ it.img.alt }}" width="480" height="360" loading="lazy" decoding="async">
-          <figcaption class="tl__credit"><a href="{{ it.img.source_url }}" target="_blank" rel="noopener nofollow">{{ it.img.short }}</a></figcaption>
+          <figcaption class="tl__credit">{% if it.img.source_url %}<a href="{{ it.img.source_url }}" target="_blank" rel="noopener nofollow">{{ it.img.short }}</a>{% else %}{{ it.img.short }}{% endif %}</figcaption>
         </figure>
         {% endif %}
       </div>

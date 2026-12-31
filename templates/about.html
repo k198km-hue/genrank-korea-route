@@ -20,6 +20,7 @@
     <tbody>
       <tr><td>GenRank.com API v2</td><td>{{ ui.src_genrank_row }} · {{ ui.week }} {{ f.week_start }} · methodology {{ f.methodology_version }} · {{ f.answers_total }}{{ ui.answers_unit }}</td><td><a href="https://www.genrank.com/" target="_blank" rel="noopener">genrank.com ↗</a></td></tr>
       <tr><td>전국농어촌체험휴양마을표준데이터</td><td>{{ ui.src_village_row }} · {{ meta.counts.villages_public_total }}{{ ui.rows_unit }} · {{ ui.phone_known }} {{ meta.counts.villages_public_with_phone }} · {{ ui.reference_date }} {{ meta.public_data.villages.reference_date }}</td><td><a href="{{ meta.public_data.villages.portal }}" target="_blank" rel="noopener">data.go.kr ↗</a></td></tr>
+      <tr><td>OpenStreetMap 로컬 장소</td><td>{{ ui.src_local_row }} · {{ meta.counts.local_places }}곳</td><td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors (ODbL)</a></td></tr>
       <tr><td>OpenStreetMap Nominatim</td><td>{{ ui.src_osm_row }}</td><td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors (ODbL)</a></td></tr>
       <tr><td>1330 관광통역안내</td><td>{{ ui.src_1330_row }}</td><td><a href="tel:1330">tel:1330</a> · <a href="tel:+8221330">+82-2-1330</a></td></tr>
       <tr><td>Pretendard</td><td>{{ ui.src_font_row }}</td><td><a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">SIL OFL 1.1</a></td></tr>
@@ -32,7 +33,7 @@
     <thead><tr><th scope="col">{{ ui.place_k }}</th><th scope="col">{{ 'Photo' if lang == 'en' else '사진' }}</th></tr></thead>
     <tbody>
     {% for c in image_credits %}
-      <tr><td>{{ c.name }}</td><td>{% if c.kind == 'representative' %}<b>{{ ui.hp.rep_photo }}</b> · {% endif %}<a href="{{ c.source_url }}" target="_blank" rel="noopener nofollow">{{ c.credit }}</a></td></tr>
+      <tr><td>{{ c.name }}</td><td>{% if c.kind == 'photo' and c.source_url %}<a href="{{ c.source_url }}" target="_blank" rel="noopener nofollow">{{ c.credit }}</a>{% else %}{{ c.credit }}{% endif %}</td></tr>
     {% endfor %}
     </tbody>
   </table>

@@ -11,6 +11,14 @@
   </p>
   <p class="cta-row"><a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}#course" data-share="{{ share }}">{{ ui.adjust_this }}</a> <a class="btn btn--ghost" href="{{ root }}{{ lang_prefix }}theme/6/">{% if lang == 'ko' %}농어촌 전화 카드 보기{% else %}Rural phone cards{% endif %}</a></p>
 
+  <div class="routemap" id="route-map">
+    <div class="routemap__head">
+      <h3 class="routemap__h">{{ ui.map_h }}</h3>
+      <p class="routemap__sub">{{ ui.map_sub }}</p>
+      <div class="routemap__days" id="map-days" role="group" aria-label="{{ ui.map_h }}"></div>
+    </div>
+    <div id="tf-map" class="routemap__canvas" role="application" aria-label="{{ ui.map_h }}"></div>
+  </div>
   <div id="course-out" class="course">
     {% include "_course_days.html" %}
   </div>
@@ -24,8 +32,12 @@
   <p class="honest">{{ ui.course_honest }}</p>
 </article>
 {% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ root }}assets/leaflet/leaflet.css">
+{% endblock %}
 {% block scripts %}
 <script type="application/json" id="planner-data">{{ planner_json|safe }}</script>
+<script src="{{ root }}assets/leaflet/leaflet.js" defer></script>
 <script src="{{ root }}assets/planner.js" defer></script>
 <script src="{{ root }}assets/app.js" defer></script>
 {% endblock %}

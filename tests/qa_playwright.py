@@ -302,15 +302,16 @@ def main():
             payload = json.loads((ROOT / "scratch" / "planner_payload.json").read_text(encoding="utf-8")) if (ROOT / "scratch" / "planner_payload.json").exists() else None
             themes = json.loads((ROOT / "data/snapshot/2026-12-27/themes.json").read_text(encoding="utf-8"))
             places = json.loads((ROOT / "data/snapshot/2026-12-27/places.json").read_text(encoding="utf-8"))
+            local = json.loads((ROOT / "data/snapshot/2026-12-27/local_places.json").read_text(encoding="utf-8"))
             villages = json.loads((ROOT / "data/snapshot/2026-12-27/villages.json").read_text(encoding="utf-8"))
             regions, meta = planner.load_config(ROOT)
-            pm, vm = planner.enrich(places, villages, regions, meta)
+            pm, vm = planner.enrich(places + local, villages, regions, meta)
             import yaml
             cfg = yaml.safe_load((ROOT / "config" / "theme_map.yml").read_text(encoding="utf-8"))
             dpct = {int(k): v for k, v in cfg["default_preset"]["pct"].items()}
             pl = {"default_pct": {str(k): v for k, v in dpct.items()},
                   "themes": [{"id": t["id"], "key": t["key"], "name_ko": t["name_ko"], "name_en": t["name_en"], "status": t["status"], "placeable": t["placeable"]} for t in themes],
-                  "places": [{k: q.get(k) for k in ("id", "slug", "name", "name_en", "theme_ids", "w", "unanimous", "mention_answers", "lat", "lon", "zone", "kind", "duration", "hours")} for q in pm],
+                  "places": [{k: q.get(k) for k in ("id", "slug", "name", "name_en", "theme_ids", "w", "unanimous", "mention_answers", "lat", "lon", "zone", "kind", "duration", "hours", "source")} for q in pm],
                   "villages": [{"id": v["id"], "name": v["name"], "name_en": v.get("name_en", ""), "zone": v["zone"], "lat": v["lat"], "lon": v["lon"]} for v in vm],
                   "regions": regions}
             cases = [(3, dpct, False), (7, dpct, False), (14, dpct, False), (5, dpct, True),
@@ -395,12 +396,60 @@ def main():
                     pg.evaluate("document.getElementById('course').scrollIntoView()"); pg.wait_for_timeout(350)
                     pg.screenshot(path=str(SHOTS / "qa-hiking-100.png"))
                     hike_names = names
+                if tid == 9:
+                    pg.evaluate("document.getElementById('course').scrollIntoView()"); pg.wait_for_timeout(350)
+                    pg.screenshot(path=str(SHOTS / "qa-solo-100.png"))
+                    solo_names = names
+                if tid == 8:
+                    pg.evaluate("document.getElementById('course').scrollIntoView()"); pg.wait_for_timeout(350)
+                    pg.screenshot(path=str(SHOTS / "qa-date-100.png"))
                 if tid == 1:
                     korean_names = names
             check("활성 테마 8개 각각 100%: 실제 슬라이더 조작 → 코스가 그 테마로 바뀜", theme_ok, theme_detail[:3])
             check("농어촌 100%: 서울이 아닌 농어촌체험휴양마을 코스 + 음식 0% 자유 식사 문구", ("Free meal break (food theme set to 0%)" in farm_txt) and any("마을" in n for n in farm_names), farm_names[:4])
             check("등산 100%: 산(북한산·인왕산·아차산·설악산) 코스", any(n in ("Bukhansan", "Inwangsan", "Achasan", "Seoraksan") for n in hike_names), hike_names[:5])
             check("가장 한국적인 100%: 궁궐·박물관·한옥마을 코스", any(n in ("Gyeongbokgung Palace", "National Museum of Korea", "Changdeokgung Palace", "Jongmyo Shrine", "Suwon Hwaseong Fortress") for n in korean_names), korean_names[:5])
+            check("혼자 100%: 로컬 검증 장소로 빈 껍데기 없이 채워진 코스(≥4곳)", len(set(solo_names)) >= 4, solo_names[:6])
+            # ── 6b) Leaflet + OpenStreetMap 인터랙티브 동선 지도 ─────────────────
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(1200)
+            pg.evaluate("document.getElementById('route-map').scrollIntoView()"); pg.wait_for_timeout(1500)
+            mp = pg.evaluate("""() => {
+                const el = document.getElementById('tf-map');
+                const r = el.getBoundingClientRect();
+                return {
+                  leaflet: el.classList.contains('leaflet-container') && !!el.querySelector('.leaflet-tile-pane'),
+                  tiles: el.querySelectorAll('.leaflet-tile').length,
+                  pins: el.querySelectorAll('.tf-pin').length,
+                  paths: el.querySelectorAll('path.leaflet-interactive').length,
+                  chips: document.querySelectorAll('#map-days button').length,
+                  h: Math.round(r.height), w: Math.round(r.width),
+                  attrib: (el.querySelector('.leaflet-control-attribution') || {}).innerText || ''
+                };
+            }""")
+            check("Leaflet 지도 렌더: 타일·DAY 핀·이동 선·DAY 필터", mp["leaflet"] and mp["pins"] >= 3 and mp["paths"] >= 1 and mp["chips"] >= 4 and mp["h"] >= 300, mp)
+            check("지도 출처 표기 © OpenStreetMap contributors", "OpenStreetMap" in mp["attrib"], mp["attrib"][:80])
+            # 핀 클릭 → 해당 일정 카드로 스크롤 + 강조
+            before = pg.evaluate("() => window.scrollY")
+            pg.evaluate("() => { document.querySelector('#route-map').scrollIntoView(); }")
+            pin = pg.query_selector("#tf-map .tf-pin")
+            clicked = False
+            if pin:
+                pin.click(force=True); pg.wait_for_timeout(900); clicked = True
+            hl = pg.evaluate("() => ({hl: document.querySelectorAll('.tl__row--hl').length, y: window.scrollY})")
+            check("지도 핀 클릭 → 타임라인 카드로 이동·강조", clicked and hl["hl"] >= 1, hl)
+            # DAY 1 필터 → 핀 수가 줄어든다
+            pg.evaluate("() => document.querySelector('#map-days button[data-day=\"1\"]').click()"); pg.wait_for_timeout(600)
+            pins_d1 = pg.evaluate("() => document.querySelectorAll('#tf-map .tf-pin').length")
+            pg.evaluate("() => document.querySelector('#map-days button[data-day=\"0\"]').click()"); pg.wait_for_timeout(600)
+            pins_all = pg.evaluate("() => document.querySelectorAll('#tf-map .tf-pin').length")
+            check("지도 DAY 필터: DAY 1 핀만 표시", 0 < pins_d1 <= pins_all, (pins_d1, pins_all))
+            pg.evaluate("document.getElementById('route-map').scrollIntoView()"); pg.wait_for_timeout(1800)
+            pg.screenshot(path=str(SHOTS / "desktop-map-course.png"))
+            mm = pg.evaluate("() => document.querySelector('#tf-map').getBoundingClientRect().bottom")
+            pg.evaluate("window.scrollBy(0, 560)"); pg.wait_for_timeout(500)
+            pg.screenshot(path=str(SHOTS / "desktop-map-course-2.png"))
+            # 지도 누르는 동안 콘솔 오류 0
+            check("지도 조작 중 콘솔 오류 0", not cerr, cerr[:2])
             # 음식 0% 문구는 EN·KO 모두
             pg.goto(base + "/ko/", wait_until="load"); pg.wait_for_timeout(400)
             for t in placeable_ids:
@@ -458,6 +507,30 @@ def main():
             pg.evaluate("document.querySelector('#course-out .day').scrollIntoView()"); pg.wait_for_timeout(700)
             pg.screenshot(path=str(SHOTS / "mobile-day1-with-photos.png"))
             check("모바일 콘솔 오류 0(썸네일 포함)", not cerr, cerr[:2])
+            # 모바일 지도 + 농어촌 100% + 혼자 100% 스크린샷
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(1000)
+            pg.evaluate("document.getElementById('route-map').scrollIntoView()"); pg.wait_for_timeout(1600)
+            mpm = pg.evaluate("""() => { const el = document.getElementById('tf-map'); const r = el.getBoundingClientRect();
+                return {leaflet: el.classList.contains('leaflet-container'), pins: el.querySelectorAll('.tf-pin').length,
+                        tiles: el.querySelectorAll('.leaflet-tile').length, w: Math.round(r.width), h: Math.round(r.height)}; }""")
+            check("모바일 Leaflet 지도 렌더(핀·타일·높이)", mpm["leaflet"] and mpm["pins"] >= 3 and mpm["tiles"] >= 1 and mpm["h"] >= 250, mpm)
+            pg.screenshot(path=str(SHOTS / "mobile-map-course.png"))
+            def only_theme(tid):
+                for t in placeable_ids:
+                    if t == tid: continue
+                    pg.focus("#pct-%d" % t); pg.keyboard.press("Home")
+                pg.focus("#pct-%d" % tid); pg.keyboard.press("End"); pg.wait_for_timeout(400)
+            only_theme(6)
+            pg.evaluate("document.getElementById('route-map').scrollIntoView()"); pg.wait_for_timeout(1400)
+            pg.screenshot(path=str(SHOTS / "mobile-rural-100-map.png"))
+            pg.evaluate("document.getElementById('course').scrollIntoView()"); pg.wait_for_timeout(500)
+            pg.screenshot(path=str(SHOTS / "mobile-rural-100.png"))
+            only_theme(9)
+            pg.evaluate("document.getElementById('route-map').scrollIntoView()"); pg.wait_for_timeout(1400)
+            pg.screenshot(path=str(SHOTS / "mobile-solo-100-map.png"))
+            pg.evaluate("document.getElementById('course').scrollIntoView()"); pg.wait_for_timeout(500)
+            pg.screenshot(path=str(SHOTS / "mobile-solo-100.png"))
+            check("모바일 콘솔 오류 0(지도·슬라이더 포함)", not cerr, cerr[:2])
             ctx.close()
             b.close()
     finally:

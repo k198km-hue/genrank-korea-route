@@ -2,15 +2,30 @@
  "week_start": "2026-12-27",
  "week_label": "2026-53",
  "methodology_version": "7.3",
- "generated_at": "2026-12-31T10:53:03+09:00",
- "questions_total": 67,
- "questions_this_week": 58,
- "questions_with_answers": 64,
- "questions_old_week": 6,
- "questions_zero": 3,
+ "generated_at": "2026-12-31T12:58:51+09:00",
+ "questions_total": 109,
+ "questions_this_week": 87,
+ "questions_with_answers": 104,
+ "questions_old_week": 17,
+ "questions_zero": 5,
  "old_week_questions": [
   {
    "slug": "accommodations-budget-travelers-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "accommodations-transactional-hocance",
+   "week_start": "2026-10-25",
+   "answers": 8
+  },
+  {
+   "slug": "accommodations-transactional-pool-villa",
+   "week_start": "2026-10-25",
+   "answers": 8
+  },
+  {
+   "slug": "beach-destinations-relaxation-ko",
    "week_start": "2026-09-27",
    "answers": 3
   },
@@ -25,7 +40,27 @@
    "answers": 8
   },
   {
+   "slug": "dining-transactional-omakase",
+   "week_start": "2026-10-25",
+   "answers": 8
+  },
+  {
    "slug": "heritage-sites-culturally-significant-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "hotels-memorable-stay-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "islands-adventure-travel-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "locations-outdoor-adventure-ko",
    "week_start": "2026-09-27",
    "answers": 3
   },
@@ -35,7 +70,27 @@
    "answers": 3
   },
   {
+   "slug": "resorts-offer-luxury-experience-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "restaurants-fine-dining-experience-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
    "slug": "restaurants-worth-traveling-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "theme-parks-offer-experience-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "unesco-sites-history-lovers-ko",
    "week_start": "2026-09-27",
    "answers": 3
   }
@@ -46,24 +101,32 @@
    "text": "차 없이 뚜벅이로 다니기 좋은 섬 어디야?"
   },
   {
+   "slug": "korean-surfing-beaches",
+   "text": "서핑하기 좋은 국내 해변 어디야?"
+  },
+  {
    "slug": "national-parks-for-autumn-leaves",
    "text": "국내 국립공원 중에 단풍 제일 예쁜 데 어디야?"
   },
   {
    "slug": "national-parks-for-beginner-hikers",
    "text": "등산 초보가 가기 좋은 국립공원 추천해 줘"
+  },
+  {
+   "slug": "zipline-paragliding-spots",
+   "text": "짚라인이나 패러글라이딩 타기 좋은 곳 어디야?"
   }
  ],
- "answers_total": 376,
- "answers_this_week": 348,
+ "answers_total": 598,
+ "answers_this_week": 522,
  "models_per_question": 6,
  "this_week": {
-  "questions": 58,
-  "answers_total": 348,
+  "questions": 87,
+  "answers_total": 522,
   "terms": {
    "foreigner": {
-    "answers": 13,
-    "occurrences": 30
+    "answers": 17,
+    "occurrences": 35
    },
    "english": {
     "answers": 2,
@@ -78,26 +141,32 @@
     "occurrences": 1
    },
    "reservation": {
-    "answers": 103,
-    "occurrences": 228
+    "answers": 169,
+    "occurrences": 403
    },
    "foreign_language": {
-    "answers": 1,
-    "occurrences": 1
+    "answers": 2,
+    "occurrences": 2
    },
    "tourist_help_1330": {
     "answers": 0,
     "occurrences": 0
    }
   },
-  "foreigner_answers": 13,
-  "foreigner_answers_ex_foreign_question": 7,
-  "any_foreign_help_answers": 14,
-  "any_foreign_help_answers_ex_foreign_question": 8,
-  "reservation_answers": 103,
-  "reservation_occurrences": 228,
+  "foreigner_answers": 17,
+  "foreigner_answers_ex_foreign_question": 11,
+  "any_foreign_help_answers": 18,
+  "any_foreign_help_answers_ex_foreign_question": 12,
+  "reservation_answers": 169,
+  "reservation_occurrences": 403,
   "examples": {
    "foreigner": [
+    {
+     "question": "cultural-best-general",
+     "question_text": "국내 지역 축제 중에 가볼 만한 거 추천해 줘",
+     "model": "google/gemini-3.5-flash-lite",
+     "snippet": "국내를 넘어 세계적인 글로벌 축제로 자리 잡은 대표 여름 축제입니다. 대천해수욕장의 시원한 바다를 배경으로 대형 머드탕에서 구르고 놀며 더위를 날려버릴 수 있어 외국인 관광객에게도 인기가 아주 높습니다. * 신안 섬 수국축제 (6월 ~ 7월경) * 특징: '수국의 섬'이라 불리는 전남 신안군 도초도 등에서 열리며, 수백만 송이"
+    },
     {
      "question": "cultural-best-general-8",
      "question_text": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
@@ -139,12 +208,6 @@
      "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
      "model": "anthropic/claude-haiku-5.5",
      "snippet": "외국인 친구를 데려갈 만한 한식당을 상황별로 골라 봤습니다. 가격은 조사 시점마다 다를 수 있으니 방문 전에 확인하세요. 1. 고기 굽기 체험 (가장 무난한 선택) -"
-    },
-    {
-     "question": "korean-dining-foreign-guests",
-     "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
-     "model": "google/gemini-3.5-flash-lite",
-     "snippet": "외국인 친구를 데려갈 때는 ① 한국적인 분위기(인테리어), ② 외국인의 입맛에 너무 맵거나 자극적이지 않은 맛, ③ 대화하기 좋은 깔끔한 환경을 고려하게 되는데요. 친"
     }
    ],
    "english": [
@@ -166,12 +229,12 @@
   }
  },
  "overall": {
-  "questions": 67,
-  "answers_total": 376,
+  "questions": 109,
+  "answers_total": 598,
   "terms": {
    "foreigner": {
-    "answers": 16,
-    "occurrences": 35
+    "answers": 20,
+    "occurrences": 40
    },
    "english": {
     "answers": 2,
@@ -186,26 +249,32 @@
     "occurrences": 1
    },
    "reservation": {
-    "answers": 116,
-    "occurrences": 278
+    "answers": 202,
+    "occurrences": 514
    },
    "foreign_language": {
-    "answers": 1,
-    "occurrences": 1
+    "answers": 2,
+    "occurrences": 2
    },
    "tourist_help_1330": {
     "answers": 0,
     "occurrences": 0
    }
   },
-  "foreigner_answers": 16,
-  "foreigner_answers_ex_foreign_question": 10,
-  "any_foreign_help_answers": 17,
-  "any_foreign_help_answers_ex_foreign_question": 11,
-  "reservation_answers": 116,
-  "reservation_occurrences": 278,
+  "foreigner_answers": 20,
+  "foreigner_answers_ex_foreign_question": 14,
+  "any_foreign_help_answers": 21,
+  "any_foreign_help_answers_ex_foreign_question": 15,
+  "reservation_answers": 202,
+  "reservation_occurrences": 514,
   "examples": {
    "foreigner": [
+    {
+     "question": "cultural-best-general",
+     "question_text": "국내 지역 축제 중에 가볼 만한 거 추천해 줘",
+     "model": "google/gemini-3.5-flash-lite",
+     "snippet": "국내를 넘어 세계적인 글로벌 축제로 자리 잡은 대표 여름 축제입니다. 대천해수욕장의 시원한 바다를 배경으로 대형 머드탕에서 구르고 놀며 더위를 날려버릴 수 있어 외국인 관광객에게도 인기가 아주 높습니다. * 신안 섬 수국축제 (6월 ~ 7월경) * 특징: '수국의 섬'이라 불리는 전남 신안군 도초도 등에서 열리며, 수백만 송이"
+    },
     {
      "question": "cultural-best-general-8",
      "question_text": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
@@ -247,12 +316,6 @@
      "question_text": "전국에서 제일 유명한 찜질방 어디야?",
      "model": "google/gemini-3.5-flash-lite",
      "snippet": "파묻혀 있는 유일무이한 전통 숯가마 찜질방입니다. 진짜 참숯가마에서 땀을 빼고, 야외 평상에서 숯불에 고구마나 가래떡을 구워 먹는 감성 덕분에 내국인뿐만 아니라 외국인 관광객들에게도 매우 유명합니다. * 양산 통도 참숯가마 / 경기 광주 새광주참숯가마 등 * 특징: 진짜 장작을 때워 만드는 전통 숯가마로, 찜질을 하며 곧바로"
-    },
-    {
-     "question": "famous-jjimjilbang-saunas",
-     "question_text": "전국에서 제일 유명한 찜질방 어디야?",
-     "model": "serpapi/google-ai-overview",
-     "snippet": "| 대표 곳 | 위치 | 특징 | 참고 요금·조건 규모·백화점 스파 | 신세계 센텀시티 스파랜드 | 부산 해운대구 | 대형 백화점 내 온천·테마 찜질룸 구성, 외국인 여행객 인지도 높음 | 기본 시간제 운영(후기 기준 2만 원대 중반 전후, 사전 예매 할인 변동 가능) 럭셔리·리조트형 | 씨메르 | 인천 중구 | 리조트형 스"
     }
    ],
    "english": [
@@ -275,8 +338,8 @@
  },
  "terms": {
   "foreigner": {
-   "answers": 13,
-   "occurrences": 30
+   "answers": 17,
+   "occurrences": 35
   },
   "english": {
    "answers": 2,
@@ -291,27 +354,33 @@
    "occurrences": 1
   },
   "reservation": {
-   "answers": 103,
-   "occurrences": 228
+   "answers": 169,
+   "occurrences": 403
   },
   "foreign_language": {
-   "answers": 1,
-   "occurrences": 1
+   "answers": 2,
+   "occurrences": 2
   },
   "tourist_help_1330": {
    "answers": 0,
    "occurrences": 0
   }
  },
- "foreigner_answers": 13,
- "foreigner_answers_ex_foreign_question": 7,
+ "foreigner_answers": 17,
+ "foreigner_answers_ex_foreign_question": 11,
  "foreign_question_slug": "korean-dining-foreign-guests",
- "any_foreign_help_answers": 14,
- "any_foreign_help_answers_ex_foreign_question": 8,
- "reservation_answers": 103,
- "reservation_occurrences": 228,
+ "any_foreign_help_answers": 18,
+ "any_foreign_help_answers_ex_foreign_question": 12,
+ "reservation_answers": 169,
+ "reservation_occurrences": 403,
  "examples": {
   "foreigner": [
+   {
+    "question": "cultural-best-general",
+    "question_text": "국내 지역 축제 중에 가볼 만한 거 추천해 줘",
+    "model": "google/gemini-3.5-flash-lite",
+    "snippet": "국내를 넘어 세계적인 글로벌 축제로 자리 잡은 대표 여름 축제입니다. 대천해수욕장의 시원한 바다를 배경으로 대형 머드탕에서 구르고 놀며 더위를 날려버릴 수 있어 외국인 관광객에게도 인기가 아주 높습니다. * 신안 섬 수국축제 (6월 ~ 7월경) * 특징: '수국의 섬'이라 불리는 전남 신안군 도초도 등에서 열리며, 수백만 송이"
+   },
    {
     "question": "cultural-best-general-8",
     "question_text": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
@@ -353,12 +422,6 @@
     "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
     "model": "anthropic/claude-haiku-5.5",
     "snippet": "외국인 친구를 데려갈 만한 한식당을 상황별로 골라 봤습니다. 가격은 조사 시점마다 다를 수 있으니 방문 전에 확인하세요. 1. 고기 굽기 체험 (가장 무난한 선택) -"
-   },
-   {
-    "question": "korean-dining-foreign-guests",
-    "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
-    "model": "google/gemini-3.5-flash-lite",
-    "snippet": "외국인 친구를 데려갈 때는 ① 한국적인 분위기(인테리어), ② 외국인의 입맛에 너무 맵거나 자극적이지 않은 맛, ③ 대화하기 좋은 깔끔한 환경을 고려하게 되는데요. 친"
    }
   ],
   "english": [
@@ -378,11 +441,13 @@
   "interpreter": [],
   "tourist_help_1330": []
  },
- "raw_fingerprint_sha256": "234a7f16bb6367bc702851a5c34edd128f0a6cf22ec64b5e07274ebd11b53327",
- "raw_files": 2,
+ "raw_fingerprint_sha256": "b387e313874738619dea7f9d5b9e29e883f3311f95e3a582366d173d30bffce4",
+ "raw_files": 4,
  "reproduce": "python -m pipeline.fetch --rebuild && python -m pipeline.snapshot",
  "raw_file_sha256": {
+  "252410a441b04e638054bdc22be74479e6275d86.json": "72fa458446a8252da9f352f235919de76ad3f3a6cbaf33ebce2adc301190ba33",
   "2ce84ecf5fce21abba5c4a1f5dd2d2410ad6dd58.json": "f522ee8b666fa153ae89efeb11a827a1cfc01160d5be1740b9b85705bdb1acd6",
-  "789b846c119aa9b6bc5539d9044770d790f7d085.json": "4d106b9f4dfeb58f7a0419348f5e75be57e6caf534dc5e5658e73d33fe66d8f6"
+  "789b846c119aa9b6bc5539d9044770d790f7d085.json": "4d106b9f4dfeb58f7a0419348f5e75be57e6caf534dc5e5658e73d33fe66d8f6",
+  "902a62987dcc40a9ff112b26fc15453912b1f8e9.json": "fe5c71bff0606cb90feeb844ce910385b5a08b4019f5958e72ce8a0a48deb36f"
  }
 }

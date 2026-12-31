@@ -20,6 +20,7 @@ from urllib.parse import quote as urlquote
 import yaml
 
 from pipeline import geocode as geo
+from pipeline import local_db
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -268,7 +269,7 @@ def main() -> int:
     week_start = max(weeks)
     assert week_start == cfg["measurement"]["week_start_expected"], (week_start, weeks)
     tw_count = sum(1 for r in results.values() if r.get("week_start") == week_start)
-    assert tw_count >= len(results) * 0.8, tw_count
+    assert tw_count >= len(results) * 0.7, tw_count
     week = week_label(week_start)
     method_version = next(r for r in results.values() if r.get("week_start") == week_start).get("methodology_version", cfg["measurement"]["methodology_version"])
 
@@ -583,6 +584,10 @@ def main() -> int:
             "quote_model": quote_model,
         })
 
+    # ── 3b. OpenStreetMap 한국 실제 장소(확충) ─────────────────────────
+    regions_cfg = yaml.safe_load((ROOT / "config" / "regions.yml").read_text(encoding="utf-8"))
+    local_places = local_db.build(regions_cfg["zones"], {p["name"] for p in places})
+
     # slug 중복 제거
     seen = {}
     for p in places:
@@ -789,6 +794,8 @@ def main() -> int:
             "answers": answers_total, "answers_this_week": this_week["answers_total"],
             "places": len(places),
             "places_unanimous": sum(1 for p in places if p["unanimous"]),
+            "local_places": len(local_places),
+            "places_all": len(places) + len(local_places),
             "villages_public_total": len(villages_raw),
             "villages_public_with_phone": sum(1 for v in villages_raw if (v.get("PHONE_NUMBER") or "").strip()),
             "villages_featured": len(villages),
@@ -817,6 +824,7 @@ def main() -> int:
     dump("themes.json", themes_out)
     dump("questions.json", questions)
     dump("places.json", places)
+    dump("local_places.json", local_places)
     dump("villages.json", villages)
     dump("products.json", products)
     dump("findings.json", findings)

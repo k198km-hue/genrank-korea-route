@@ -58,6 +58,9 @@
   function pname(o) { return (LANG === "en" && o && o.name_en) ? o.name_en : (o && o.name ? o.name : ""); }
   function zoneName(zid) { var z = ZONES[zid]; return z ? (LANG === "ko" ? z.name_ko : z.name_en) : ""; }
   function regionOf(rid) { var r = REGIONS[rid] || {}; return { name: r["name_" + LANG] || "", transit: r["transit_" + LANG] || "", transfer: (r.transfer || {})[LANG] || "" }; }
+  var CAT_KO = { restaurant: "음식점", bakery: "빵집", cafe: "카페", bar: "바·펍", museum: "박물관", gallery: "미술관", heritage: "유적·궁궐", attraction: "명소", park: "공원", mall: "쇼핑몰", themepark: "테마파크", zoo: "동물원", aquarium: "아쿠아리움", stay: "숙소" };
+  var CAT_EN = { restaurant: "Restaurant", bakery: "Bakery", cafe: "Café", bar: "Bar · pub", museum: "Museum", gallery: "Gallery", heritage: "Heritage site", attraction: "Attraction", park: "Park", mall: "Mall", themepark: "Theme park", zoo: "Zoo", aquarium: "Aquarium", stay: "Hotel" };
+  function catLabel(c) { return (LANG === "ko" ? CAT_KO : CAT_EN)[c] || c || ""; }
 
   // ── 코스 렌더 (서버 템플릿 _course_days.html 과 같은 구조·클래스) ─────────
   function hoursLine(p) {
@@ -76,8 +79,9 @@
   function imgHtml(img) {
     if (!img || !img.src) return "";
     var src = ROOT + img.src;
+    var cr = img.source_url ? '<a href="' + esc(img.source_url) + '" target="_blank" rel="noopener nofollow">' + esc(img.short || "") + "</a>" : esc(img.short || "");
     return '<figure class="tl__thumb"><img src="' + esc(src) + '" alt="' + esc(img.alt || "") + '" width="480" height="360" loading="lazy" decoding="async">' +
-      '<figcaption class="tl__credit"><a href="' + esc(img.source_url || "#") + '" target="_blank" rel="noopener nofollow">' + esc(img.short || "") + "</a></figcaption></figure>";
+      '<figcaption class="tl__credit">' + cr + "</figcaption></figure>";
   }
 
   function renderItem(it) {
@@ -115,6 +119,23 @@
     }
     var p = PLACES[it.place_id];
     if (!p) { s += "</div></li>"; return s; }
+    if (p.source === "osm") {
+      s += '<div class="tl__card' + (p.img ? " tl__card--img" : "") + '"><div class="tl__main">';
+      s += '<p class="tl__tag"><span class="tag tag--local">' + esc(UI.local_official || "Local verified") + "</span>" + (it.full ? ' <span class="tag tag--full">' + esc(hp("full")) + "</span>" : "") + "</p>";
+      s += '<h4 class="tl__name"><a href="' + ROOT + PREFIX + "place/" + esc(p.slug) + '/">' + esc(pname(p)) + "</a>" + (LANG === "ko" && p.name_en ? '<span class="tl__en">' + esc(p.name_en) + "</span>" : "") + "</h4>";
+      s += '<p class="tl__ev">' + esc(catLabel(p.category)) + (p.district ? " · " + esc(p.district) : "") + (p.address ? " · " + esc(p.address) : "") + ' · <a href="' + esc(p.osm_url || "#") + '" target="_blank" rel="noopener">' + esc(UI.local_src || "OpenStreetMap") + "</a></p>";
+      if (p.opening_hours) {
+        s += '<p class="tl__hours"><span class="tl__badge tl__badge--ok">' + esc(UI.local_osm_hours || "OSM opening hours") + "</span> " + esc(p.opening_hours) + (p.phone ? " · " + esc(UI.local_phone || "Phone") + " " + esc(p.phone) : "") + "</p>";
+      } else {
+        s += '<p class="tl__hours"><span class="tl__badge">' + esc(hp("check")) + "</span>" + (p.phone ? " " + esc(UI.local_phone || "Phone") + " " + esc(p.phone) : "") + (p.website ? ' · <a href="' + esc(p.website) + '" target="_blank" rel="noopener nofollow">' + esc(UI.local_website || "Website") + " ↗</a>" : "") + "</p>";
+      }
+      s += '<p class="tl__acts">' +
+        '<a class="chip-link" href="https://map.naver.com/p/search/' + encodeURIComponent(p.name) + '" target="_blank" rel="noopener">Naver Map</a>' +
+        '<a class="chip-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name) + '" target="_blank" rel="noopener">Google Maps</a>' +
+        '<a class="chip-link" href="' + ROOT + "ko/call/" + esc(p.slug) + '/">' + esc(UI.call_card_link || "") + "</a></p>";
+      s += "</div>" + imgHtml(p.img) + "</div></div></li>";
+      return s;
+    }
     s += '<div class="tl__card' + (p.img ? " tl__card--img" : "") + '"><div class="tl__main">';
     var tid = it.theme_id;
     var hit = (p.theme_hits && p.theme_hits[String(tid)]) || { answers: 0, of: 0, pct: 0 };
@@ -200,6 +221,95 @@
     el.innerHTML = html;
   }
 
+  // ── 동선 지도 (Leaflet + OpenStreetMap) ──────────────────────
+  var MAP = { map: null, layer: null, days: [], filter: 0 };
+  var DAY_COLORS = ["#B4472A", "#2C4A63", "#2F5D4A", "#6B5320", "#5B3A66", "#1F5B7A", "#8C2F4A"];
+  function mapPoints(course) {
+    var out = [];
+    course.itinerary.forEach(function (day) {
+      var seq = 0;
+      day.items.forEach(function (it) {
+        if (!it.place_id || it.key === "stay") return;
+        var p = PLACES[it.place_id] || VILLAGES[it.place_id];
+        if (!p || p.lat == null || p.lon == null) return;
+        seq += 1;
+        out.push({ day: day.day, key: it.key, seq: seq, lat: Number(p.lat), lon: Number(p.lon), name: pname(p), start: it.start, end: it.end, theme_id: it.theme_id || null, stay: false });
+      });
+      // 숙소도 그날 밤 핀으로 (작게)
+      day.items.forEach(function (it) {
+        if (!it.place_id || it.key !== "stay") return;
+        var p = PLACES[it.place_id] || VILLAGES[it.place_id];
+        if (!p || p.lat == null || p.lon == null) return;
+        out.push({ day: day.day, key: "stay", seq: 0, lat: Number(p.lat), lon: Number(p.lon), name: pname(p), start: it.start, end: it.end, stay: true });
+      });
+    });
+    return out;
+  }
+  function renderMap(course) {
+    var el = $("tf-map");
+    if (!el || typeof L === "undefined") return;
+    if (!MAP.map) {
+      MAP.map = L.map(el, { scrollWheelZoom: false, attributionControl: true, minZoom: 5, maxZoom: 18 });
+      L.tileLayer(DATA.map_tile || "https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: DATA.map_attrib || "&copy; OpenStreetMap contributors"
+      }).addTo(MAP.map);
+      MAP.map.on("click", function () { MAP.map.scrollWheelZoom.enable(); });
+      MAP.map.on("mouseout", function () { MAP.map.scrollWheelZoom.disable(); });
+    }
+    if (MAP.layer) { MAP.map.removeLayer(MAP.layer); }
+    MAP.layer = L.layerGroup().addTo(MAP.map);
+    var pts = mapPoints(course);
+    var bounds = [];
+    var byDay = {};
+    pts.forEach(function (pt) { (byDay[pt.day] = byDay[pt.day] || []).push(pt); });
+    Object.keys(byDay).forEach(function (dstr) {
+      var d = Number(dstr);
+      if (MAP.filter && MAP.filter !== d) return;
+      var col = DAY_COLORS[(d - 1) % DAY_COLORS.length];
+      var stops = byDay[dstr].filter(function (x) { return !x.stay; });
+      if (stops.length > 1) {
+        L.polyline(stops.map(function (x) { return [x.lat, x.lon]; }), { color: col, weight: 4, opacity: 0.75, lineJoin: "round" }).addTo(MAP.layer);
+      }
+      byDay[dstr].forEach(function (pt) {
+        if (pt.stay) {
+          L.circleMarker([pt.lat, pt.lon], { radius: 5, color: col, weight: 2, fillColor: "#ffffff", fillOpacity: 0.9 })
+            .bindTooltip((LANG === "ko" ? "숙소 · " : "Stay · ") + esc(pt.name)).addTo(MAP.layer);
+          bounds.push([pt.lat, pt.lon]);
+          return;
+        }
+        var icon = L.divIcon({
+          className: "tf-pin", iconSize: [28, 28], iconAnchor: [14, 14],
+          html: '<span class="tf-pin__dot" style="background:' + col + '">' + pt.seq + "</span>"
+        });
+        var m = L.marker([pt.lat, pt.lon], { icon: icon, title: pt.name, riseOnHover: true }).addTo(MAP.layer);
+        m.bindPopup('<b>' + T.day + " " + pt.day + " · " + esc(pt.name) + "</b><br>" + esc(pt.start) + "–" + esc(pt.end));
+        m.on("click", function () {
+          var row = document.querySelector('#course-out section[data-day="' + pt.day + '"] .tl__row--' + pt.key);
+          if (row) {
+            row.scrollIntoView({ behavior: "smooth", block: "center" });
+            row.classList.add("tl__row--hl");
+            setTimeout(function () { row.classList.remove("tl__row--hl"); }, 1600);
+          }
+        });
+        bounds.push([pt.lat, pt.lon]);
+      });
+    });
+    if (bounds.length) { MAP.map.fitBounds(bounds, { padding: [28, 28], maxZoom: 12, animate: false }); }
+    // DAY 필터 단추
+    var chips = $("map-days");
+    if (chips) {
+      var days = course.itinerary.map(function (d) { return d.day; });
+      var html = '<button type="button" class="mapday' + (MAP.filter === 0 ? " is-on" : "") + '" data-day="0">' + esc(UI.map_all || "All") + "</button>";
+      days.forEach(function (d, i) {
+        html += '<button type="button" class="mapday' + (MAP.filter === d ? " is-on" : "") + '" data-day="' + d + '" style="--c:' + DAY_COLORS[i % DAY_COLORS.length] + '">' + T.day + " " + d + "</button>";
+      });
+      chips.innerHTML = html;
+      chips.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () { MAP.filter = Number(b.getAttribute("data-day")); renderMap(lastCourse); });
+      });
+    }
+  }
+
   // ── 상태·해시 ────────────────────────────────────────────────
   var state = { days: 3, pct: {}, avoid: false };
   function defaultPct() { var o = {}; for (var i = 1; i <= 10; i++) o[i] = Number((DATA && DATA.default_pct[String(i)]) || 0); return o; }
@@ -242,6 +352,7 @@
     lastCourse = compute();
     renderCourse(lastCourse);
     renderHeroSummary(lastCourse);
+    renderMap(lastCourse);
     if (updateUrl) updateHash(lastCourse.share);
     var likeBtn = $("like-btn");
     if (likeBtn) { likeBtn.setAttribute("data-share", lastCourse.share); }
@@ -258,6 +369,7 @@
     } else {
       // 첫 화면은 서버가 그린 SSR 코스가 이미 있다 → 다시 그리지 않는다(레이아웃 이동 0)
       lastCourse = compute();
+      renderMap(lastCourse);
       var lb0 = $("like-btn"); if (lb0) lb0.setAttribute("data-share", lastCourse.share);
     }
     document.querySelectorAll("#dials input[type=range]").forEach(function (r) {

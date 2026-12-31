@@ -324,6 +324,88 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/accommodations-best-hanok-stay"
  },
  {
+  "slug": "accommodations-best-hocance",
+  "text": "호캉스로 인기 많은 호텔 추천해 줘",
+  "themes": [
+   8,
+   9
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "6ea2df37-366a-420e-bc1b-17bdb250d56e",
+    "name": "Signiel Seoul",
+    "answers": 5
+   },
+   {
+    "id": "6893af3b-7104-4504-a87a-13c1816c879d",
+    "name": "파라다이스 호텔 부산",
+    "answers": 4
+   },
+   {
+    "id": "61fa26be-b946-4ba5-a99e-3af86c1279d7",
+    "name": "서울 신라호텔",
+    "answers": 3
+   },
+   {
+    "id": "13922dc7-0b9d-4a7d-a10f-c297d9ec298c",
+    "name": "시그니엘 부산",
+    "answers": 3
+   },
+   {
+    "id": "e8c5bbca-95fa-41e7-a40d-0e7443854101",
+    "name": "Grand Hyatt Incheon",
+    "answers": 2
+   },
+   {
+    "id": "fcdc1432-ca5a-4dfd-b068-225d3fae85da",
+    "name": "소피텔 앰배서더 서울 호텔 & 서비스드 레지던스",
+    "answers": 2
+   },
+   {
+    "id": "9ccb4a81-02d3-4f84-af2c-c115786ada43",
+    "name": "신라호텔 제주",
+    "answers": 2
+   },
+   {
+    "id": "b1ab0e32-0d12-4353-acc5-64c9c1632976",
+    "name": "포시즌스 호텔 서울",
+    "answers": 2
+   },
+   {
+    "id": "97f1bcf8-8648-427b-a4fd-5471dff5a208",
+    "name": "Glad Hotel",
+    "answers": 1
+   },
+   {
+    "id": "f4390680-67e2-49c6-b681-d718e875b2e6",
+    "name": "Hotel Naru Seoul MGallery",
+    "answers": 1
+   },
+   {
+    "id": "445d93ea-59c0-4fde-a01d-abf64065d6e4",
+    "name": "L7 해운대 바이 롯데호텔",
+    "answers": 1
+   },
+   {
+    "id": "9cf0b4c6-50a0-4d14-b8a0-672c351082bd",
+    "name": "강릉 세인트존스 호텔",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/accommodations-best-hocance"
+ },
+ {
   "slug": "accommodations-best-pool-villa",
   "text": "커플 여행 가기 좋은 풀빌라 추천해 줘",
   "themes": [
@@ -405,6 +487,88 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/accommodations-best-pool-villa"
  },
  {
+  "slug": "accommodations-best-spa-pension",
+  "text": "개별 자쿠지 있는 스파 펜션 유명한 데 추천해 줘",
+  "themes": [
+   8,
+   9
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "fcc832c9-4418-4415-821c-45190843bafb",
+    "name": "포천 더 케이즈",
+    "answers": 3
+   },
+   {
+    "id": "78d5ffcd-7bfc-4708-ab2d-8fbfbb4b4f84",
+    "name": "보네떼르 가평 풀빌라",
+    "answers": 2
+   },
+   {
+    "id": "dff664c3-7c7a-4c85-a491-721bdc2fcd22",
+    "name": "599맨션 밀양감성숙소 자쿠지스파 가족펜션",
+    "answers": 1
+   },
+   {
+    "id": "7e107665-a4fb-433e-b978-df38dd4affbf",
+    "name": "가평 JH풀빌라",
+    "answers": 1
+   },
+   {
+    "id": "bf0181c3-0370-4d1e-b383-94f83fd43fb6",
+    "name": "가평 더큐24 풀빌라펜션",
+    "answers": 1
+   },
+   {
+    "id": "e6cd8e60-1fdb-4c5f-8fa3-7205a13477a0",
+    "name": "가평 세인트21 독채 풀빌라",
+    "answers": 1
+   },
+   {
+    "id": "809b0a03-38a6-409d-8518-62ab31a26abf",
+    "name": "가평 이뜨랜리조트",
+    "answers": 1
+   },
+   {
+    "id": "ce8a5399-7d25-4f86-94c3-bef4dd50237b",
+    "name": "거제 산토리니풀빌라",
+    "answers": 1
+   },
+   {
+    "id": "898e591e-670b-4e75-8d08-91b3f1a1ca73",
+    "name": "거제 소동재스파펜션",
+    "answers": 1
+   },
+   {
+    "id": "53b5eb14-b5ed-4aa3-a338-37c2956d1ce4",
+    "name": "경주 풀앤문 한옥스테이",
+    "answers": 1
+   },
+   {
+    "id": "fdeef96b-6119-4cf5-b8e6-d26b8d2b28ae",
+    "name": "네이버 예약",
+    "answers": 1
+   },
+   {
+    "id": "ca01d4ae-f40e-461e-aa48-eedb98f0a1a0",
+    "name": "뉴힐링스파펜션",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/accommodations-best-spa-pension"
+ },
+ {
   "slug": "accommodations-budget-travelers-ko",
   "text": "가성비 좋은 숙소는 어디인가?",
   "themes": [
@@ -481,6 +645,172 @@
    }
   ],
   "genrank_url": "https://www.genrank.com/ko-kr/q/accommodations-budget-travelers-ko"
+ },
+ {
+  "slug": "accommodations-transactional-hocance",
+  "text": "5성급 호텔 중에 주말 1박 가성비 좋은 곳 어디야?",
+  "themes": [
+   9
+  ],
+  "answers": 8,
+  "week_start": "2026-10-25",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.6-flash",
+   "openai/gpt-6-luna",
+   "serpapi/bing-copilot",
+   "serpapi/google-ai-mode",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "2d1d3a16-4e5e-4ba9-b46e-f82407a0cf5a",
+    "name": "노보텔 앰베서더 서울 용산",
+    "answers": 3
+   },
+   {
+    "id": "e8c5bbca-95fa-41e7-a40d-0e7443854101",
+    "name": "Grand Hyatt Incheon",
+    "answers": 2
+   },
+   {
+    "id": "cd2b9ee5-2ed7-43a7-a542-9f6d8db5ce67",
+    "name": "Swiss Grand Hotel Seoul",
+    "answers": 2
+   },
+   {
+    "id": "83935ac9-abfd-485e-8d67-8d79d1f3b4a8",
+    "name": "그랜드 워커힐 서울",
+    "answers": 2
+   },
+   {
+    "id": "d1ba5e38-98a8-43bc-be99-5f9c0084706b",
+    "name": "메이필드호텔 서울",
+    "answers": 2
+   },
+   {
+    "id": "333f8f8f-cd49-4189-bcdb-1e80252d93d2",
+    "name": "Henann Resort Alona Beach",
+    "answers": 1
+   },
+   {
+    "id": "f4390680-67e2-49c6-b681-d718e875b2e6",
+    "name": "Hotel Naru Seoul MGallery",
+    "answers": 1
+   },
+   {
+    "id": "8f4122d2-c403-4996-95f2-d0e0b5257072",
+    "name": "Sofitel Ambassador Seoul Hotel & Serviced Residences",
+    "answers": 1
+   },
+   {
+    "id": "e31b6eeb-e26a-42ce-a839-5b3041d4adec",
+    "name": "Songdo Central Park Hotel",
+    "answers": 1
+   },
+   {
+    "id": "bead901c-473a-420a-87b9-669e3ecde14b",
+    "name": "Vinpearl Resort & Spa Phu Quoc",
+    "answers": 1
+   },
+   {
+    "id": "9cf0b4c6-50a0-4d14-b8a0-672c351082bd",
+    "name": "강릉 세인트존스 호텔",
+    "answers": 1
+   },
+   {
+    "id": "ebcff81a-40bb-4a79-b9fd-d7d8d31c7d4d",
+    "name": "노보텔 앰배서더 동대문",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/accommodations-transactional-hocance"
+ },
+ {
+  "slug": "accommodations-transactional-pool-villa",
+  "text": "사계절 온수풀 있는 풀빌라 중에 가성비 좋은 곳 추천해 줘",
+  "themes": [
+   9
+  ],
+  "answers": 8,
+  "week_start": "2026-10-25",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.6-flash",
+   "openai/gpt-6-luna",
+   "serpapi/bing-copilot",
+   "serpapi/google-ai-mode",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "6c44a730-2481-4a87-8c41-c2b2a80dfe93",
+    "name": "브룩5 풀빌라",
+    "answers": 3
+   },
+   {
+    "id": "18a05846-7a4c-4f9c-9a87-7fb66e7113b8",
+    "name": "춘천 리버노스 풀빌라",
+    "answers": 3
+   },
+   {
+    "id": "e40d06f8-d03c-463f-ba15-c9a1b77ccc28",
+    "name": "가평",
+    "answers": 1
+   },
+   {
+    "id": "d5d6d961-cbeb-4a6e-b446-a4f2354ba961",
+    "name": "가평 미라몬티 풀빌라",
+    "answers": 1
+   },
+   {
+    "id": "c2b2c95a-d91f-485f-ab76-6f275e3cc84f",
+    "name": "가평 샤이니 리버",
+    "answers": 1
+   },
+   {
+    "id": "1c50e12c-7103-4db2-8cc5-d968dcc797df",
+    "name": "가평 아디엘 풀빌라",
+    "answers": 1
+   },
+   {
+    "id": "dc454fa0-8a41-499d-87f8-d31fcb95fe29",
+    "name": "가평 애림 감성풀빌라",
+    "answers": 1
+   },
+   {
+    "id": "4856d4aa-56f2-427a-8bea-c6c2af77af06",
+    "name": "강원도 (홍천)",
+    "answers": 1
+   },
+   {
+    "id": "f6a775d8-cbf0-47b7-a634-96b44c7c281a",
+    "name": "거제",
+    "answers": 1
+   },
+   {
+    "id": "3159e7f2-3703-49f9-b5b0-0c14f5db3e97",
+    "name": "경주 올더웨이 풀빌라",
+    "answers": 1
+   },
+   {
+    "id": "87f5cceb-dd21-4b4e-bfd2-5f2e98a6a6c5",
+    "name": "경주 카르미아 풀빌라",
+    "answers": 1
+   },
+   {
+    "id": "5f218a80-b9bb-471c-969c-7f77ecfa178a",
+    "name": "구르미의오션",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/accommodations-transactional-pool-villa"
  },
  {
   "slug": "attractions-families-ko",
@@ -562,6 +892,84 @@
    }
   ],
   "genrank_url": "https://www.genrank.com/ko-kr/q/attractions-families-ko"
+ },
+ {
+  "slug": "beach-destinations-relaxation-ko",
+  "text": "휴양하기 가장 좋은 해변 여행지는?",
+  "themes": [
+   6
+  ],
+  "answers": 3,
+  "week_start": "2026-09-27",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.7-flash",
+   "openai/gpt-5.6-luna"
+  ],
+  "top_entities": [
+   {
+    "id": "aeff317e-31fa-42e4-a563-f628922a1ae1",
+    "name": "하와이",
+    "answers": 3
+   },
+   {
+    "id": "2c28397e-59c3-42c6-8e00-15149aa9da03",
+    "name": "몰디브",
+    "answers": 2
+   },
+   {
+    "id": "ce481751-64a5-47df-9d8e-755af6909f35",
+    "name": "발리",
+    "answers": 2
+   },
+   {
+    "id": "0d6f2e89-e807-428b-8cd9-667f917ad04a",
+    "name": "베트남 다낭",
+    "answers": 2
+   },
+   {
+    "id": "6793c939-1c70-491a-88c4-3471ccde6f06",
+    "name": "보라보라섬",
+    "answers": 2
+   },
+   {
+    "id": "85a134e7-30d1-456c-9fde-70011b2df05f",
+    "name": "괌",
+    "answers": 1
+   },
+   {
+    "id": "9c3f4706-961e-43ab-bfb5-dfea677641e6",
+    "name": "끄라비 (Krabi)",
+    "answers": 1
+   },
+   {
+    "id": "631663f2-44b9-4630-91a6-c0026106b7e4",
+    "name": "나트랑",
+    "answers": 1
+   },
+   {
+    "id": "b78d184a-b29f-46df-b0f0-079da7338ca5",
+    "name": "도미니카 공화국",
+    "answers": 1
+   },
+   {
+    "id": "ae2cded8-e8b9-4781-874c-18e2ab2d4a7e",
+    "name": "미야코지마",
+    "answers": 1
+   },
+   {
+    "id": "23a5bd91-df7a-433a-87e1-1b208686a7aa",
+    "name": "바하마",
+    "answers": 1
+   },
+   {
+    "id": "2d345e5e-7c84-4e87-985b-dd3ac1ce90d3",
+    "name": "베트남 푸꾸옥",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/beach-destinations-relaxation-ko"
  },
  {
   "slug": "beaches-families-ko",
@@ -1212,6 +1620,250 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/campsites-best-general-3"
  },
  {
+  "slug": "campsites-best-general-4",
+  "text": "카라반 시설 좋은 캠핑장 어디야?",
+  "themes": [
+   6,
+   10
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "86065123-0d8c-41aa-bdf5-f1408d119309",
+    "name": "코코비발디글램핑 카라반",
+    "answers": 2
+   },
+   {
+    "id": "d3d8d3ed-65a9-4eea-875b-3e739b00ba4d",
+    "name": "가평 쁘띠프랑스카라반캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "f1f589ff-69b7-41bb-8dcb-a4a638b98149",
+    "name": "가평다온캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "a3ada4c7-836b-4aba-aae2-bd283fd0e31f",
+    "name": "가화2372 카라반글램핑",
+    "answers": 1
+   },
+   {
+    "id": "a2293558-4bcf-498e-b9ef-5a57fbdd85b4",
+    "name": "강화도 어반티지 글램핑 카라반",
+    "answers": 1
+   },
+   {
+    "id": "e676488d-fbfa-4116-8869-9cc4cfd114ca",
+    "name": "거제 포게더카라반",
+    "answers": 1
+   },
+   {
+    "id": "a906602a-98b9-4a23-a1dc-0f32f02681f2",
+    "name": "경주 감포누리캠핑글램핑",
+    "answers": 1
+   },
+   {
+    "id": "37e56641-d98c-4364-ae3d-ad6ea3c62638",
+    "name": "김포 여울지숲속캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "b5745632-87ce-47c8-a00f-75cfe4fc602c",
+    "name": "남양주 워커힐카라반캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "7a69bd9f-f2be-4102-a9d4-299f8e2cc98e",
+    "name": "남양주 카라반2696",
+    "answers": 1
+   },
+   {
+    "id": "a0b9cbcf-d645-4336-92fb-50288a7ffa00",
+    "name": "남이섬 마리나 카라반",
+    "answers": 1
+   },
+   {
+    "id": "0edc967c-3899-4dea-b2d1-8e24c7e93668",
+    "name": "남해 설리와카라반",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/campsites-best-general-4"
+ },
+ {
+  "slug": "campsites-best-general-5",
+  "text": "애견 동반 가능한 캠핑장 추천해 줘",
+  "themes": [
+   6
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "ce420eab-6d5d-45b4-b1cc-a6796885eb7a",
+    "name": "개네집캠핑장",
+    "answers": 3
+   },
+   {
+    "id": "6584c4f5-c4a5-4425-9202-8682a527876d",
+    "name": "가평 펫트리 캠핑파크",
+    "answers": 2
+   },
+   {
+    "id": "815938f4-25f2-4b31-8d27-d66c08a1e4d8",
+    "name": "개똥이네애견캠핑장",
+    "answers": 2
+   },
+   {
+    "id": "fb9422cd-a595-48ed-978a-ae64edfcb58a",
+    "name": "캠핑중DOG",
+    "answers": 2
+   },
+   {
+    "id": "b454731c-fa3b-45c9-b619-d5a3d3aa8e35",
+    "name": "홍천 그자리 야영장",
+    "answers": 2
+   },
+   {
+    "id": "e00ef31c-9d6c-4487-bc1d-87b794a01b91",
+    "name": "가평 라온 캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "5b956034-bb67-4c11-96d7-f0068d469b1a",
+    "name": "가평 유명산고모네 애견동반 캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "f675d818-9a07-4a33-ae44-d5d2fd5dea8b",
+    "name": "강아지캠핑 라온힐",
+    "answers": 1
+   },
+   {
+    "id": "a9f20a9b-085a-411e-8bf9-7ceaa15d0fe8",
+    "name": "곰돌이캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "0b4bfc27-7b61-4431-8e47-cd878cae3b3a",
+    "name": "광명도덕산캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "afa0d8cc-3886-49eb-ba16-9be98dedbf60",
+    "name": "괴산 강쥐들놀이터 캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "ce6f540b-c3a6-41f8-a29c-66d785a0cddc",
+    "name": "괴산 루파니애견캠핑장",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/campsites-best-general-5"
+ },
+ {
+  "slug": "campsites-best-general-6",
+  "text": "예약하기 힘든 인기 캠핑장 어디야?",
+  "themes": [
+   6
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "395b07c6-a915-4150-bdc9-4e515a2a8470",
+    "name": "노을캠핑장",
+    "answers": 4
+   },
+   {
+    "id": "0d9223b4-fa98-499e-96fa-084ccac0cdbc",
+    "name": "연곡해변 솔향기캠핑장",
+    "answers": 4
+   },
+   {
+    "id": "821338a9-8ef9-4eed-acb4-dc5ab616815e",
+    "name": "난지캠핑장",
+    "answers": 2
+   },
+   {
+    "id": "b144d480-874e-4c63-b1ff-214565141b2e",
+    "name": "성남 율동공원 오토캠핑장",
+    "answers": 2
+   },
+   {
+    "id": "56821587-5b40-4310-bbc1-91e0d0cfb225",
+    "name": "영월 나조스트 캠핑장",
+    "answers": 2
+   },
+   {
+    "id": "2855726e-2ae8-4566-beef-7b90beec0323",
+    "name": "자라섬 캠핑장",
+    "answers": 2
+   },
+   {
+    "id": "35bb9f06-b979-4d94-b79e-ba09d42eba2b",
+    "name": "지리산 대경오토캠핑장",
+    "answers": 2
+   },
+   {
+    "id": "a4d65ce0-b86a-488b-9d25-2f7b81b76885",
+    "name": "충주 카누캠핑장",
+    "answers": 2
+   },
+   {
+    "id": "62124ddd-9ad1-4394-9a90-f75eb342645d",
+    "name": "노을진캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "0a85e4f6-74b7-434d-8fa1-ed912ceb78f8",
+    "name": "답게 캠핑장",
+    "answers": 1
+   },
+   {
+    "id": "2c282930-ee27-4831-be1f-6f893132e71f",
+    "name": "망상오토캠핑리조트",
+    "answers": 1
+   },
+   {
+    "id": "7ed8645a-86e7-4e1e-bd5c-1dae9d73653d",
+    "name": "메이플 글램핑 1호점",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/campsites-best-general-6"
+ },
+ {
   "slug": "casual-restaurants-everyday-dining-ko",
   "text": "일상적으로 가기 좋은 가성비 맛집은?",
   "themes": [
@@ -1291,6 +1943,656 @@
    }
   ],
   "genrank_url": "https://www.genrank.com/ko-kr/q/casual-restaurants-everyday-dining-ko"
+ },
+ {
+  "slug": "chinese-dining-dim-sum",
+  "text": "딤섬 맛집 추천해 줘",
+  "themes": [
+   4
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "41b6efc5-9183-4bea-9753-1de346151d33",
+    "name": "티엔미미 홍대점",
+    "answers": 3
+   },
+   {
+    "id": "071e379a-c26c-4a18-83a2-8d531edd0c36",
+    "name": "골드피쉬 딤섬퀴진",
+    "answers": 2
+   },
+   {
+    "id": "8541872e-76d5-46d8-a45a-4e393025d3db",
+    "name": "연교",
+    "answers": 2
+   },
+   {
+    "id": "b6d7f41b-f628-4a42-ba03-95c4ad90fd26",
+    "name": "쮸즈",
+    "answers": 2
+   },
+   {
+    "id": "39527cc2-8b62-450e-9e2b-91f5f5ab00cc",
+    "name": "티엔미미 (서초)",
+    "answers": 2
+   },
+   {
+    "id": "850e6a42-db88-45e7-848d-adbe8b299c55",
+    "name": "팀호완",
+    "answers": 2
+   },
+   {
+    "id": "cd103d5a-4f50-4e74-ac07-3650d7bcfbf2",
+    "name": "호우섬",
+    "answers": 2
+   },
+   {
+    "id": "03bc3e30-75b9-410c-acab-b2735aee42e8",
+    "name": "Chuan Mu Yuan",
+    "answers": 1
+   },
+   {
+    "id": "2060572d-5ad6-405d-98ee-f6e4e8464927",
+    "name": "Dim Dim Sum (몽콕)",
+    "answers": 1
+   },
+   {
+    "id": "386a0d78-bbaf-4ea6-9bac-d7f9994d5ae4",
+    "name": "Dim Sum Square Kitchen (셩완/센트럴 근처)",
+    "answers": 1
+   },
+   {
+    "id": "49aaa6c8-4aa3-4e30-9079-aedf8e67cb48",
+    "name": "Mr. Gung",
+    "answers": 1
+   },
+   {
+    "id": "8733cd5d-51a4-4df5-81b0-87e17cbcf83a",
+    "name": "Sheung Hei",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/chinese-dining-dim-sum"
+ },
+ {
+  "slug": "chinese-dining-jjajangmyeon",
+  "text": "짜장면 맛있는 중국집 추천해 줘",
+  "themes": [
+   4
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "775f5f9b-6706-4d40-9e51-5b5530994266",
+    "name": "공화춘",
+    "answers": 2
+   },
+   {
+    "id": "afe075dd-5240-4784-8c1b-8ef571b2252b",
+    "name": "동해루",
+    "answers": 2
+   },
+   {
+    "id": "ade8db64-85e2-4018-bd24-c2f6705e4ea3",
+    "name": "영화루",
+    "answers": 2
+   },
+   {
+    "id": "1e9ce496-4788-4984-b2ee-770b57bba680",
+    "name": "의천각",
+    "answers": 2
+   },
+   {
+    "id": "dc04f99f-527c-42aa-8739-8adffd49daa1",
+    "name": "금문도",
+    "answers": 1
+   },
+   {
+    "id": "5925adee-abec-4abf-81f8-65994c2722a3",
+    "name": "다림원",
+    "answers": 1
+   },
+   {
+    "id": "4b806c8f-94e8-4ade-bf2a-a393316d8360",
+    "name": "덕합반점",
+    "answers": 1
+   },
+   {
+    "id": "6d905c43-55da-4b52-b59e-d6b7572b9ccc",
+    "name": "동순각",
+    "answers": 1
+   },
+   {
+    "id": "abc92030-6928-429e-8c59-59dd8922a459",
+    "name": "맛이차이나",
+    "answers": 1
+   },
+   {
+    "id": "293c93bb-bf9e-46b3-a563-bbf96023b4a0",
+    "name": "매향",
+    "answers": 1
+   },
+   {
+    "id": "c9c8209f-12c1-4d94-b2c7-9416ba9f84f1",
+    "name": "명지면장",
+    "answers": 1
+   },
+   {
+    "id": "f71c176b-768a-4899-ac68-9111568ffe9c",
+    "name": "미미반점",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/chinese-dining-jjajangmyeon"
+ },
+ {
+  "slug": "cultural-best-general",
+  "text": "국내 지역 축제 중에 가볼 만한 거 추천해 줘",
+  "themes": [
+   5
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "ddae1159-acf8-4dbe-bd83-dc494354913d",
+    "name": "화천 산천어축제",
+    "answers": 5
+   },
+   {
+    "id": "39a01750-4bb4-45b7-9948-c086fcc1f7dc",
+    "name": "평창 송어축제",
+    "answers": 4
+   },
+   {
+    "id": "55f3a2aa-593a-45b9-bbeb-949fc4eda3d2",
+    "name": "서울 빛초롱 축제",
+    "answers": 3
+   },
+   {
+    "id": "7060c3b9-f156-4851-8a47-db4ba5fefa80",
+    "name": "태백산 눈축제",
+    "answers": 3
+   },
+   {
+    "id": "72d6d2df-b65b-4180-bbbd-a3c01365181f",
+    "name": "강릉커피축제",
+    "answers": 2
+   },
+   {
+    "id": "b23d2522-e243-4e62-b22f-088a5d87a4a6",
+    "name": "공주 겨울공주 군밤축제",
+    "answers": 2
+   },
+   {
+    "id": "e10c52d5-aaec-45af-adf9-f90fa4ada75b",
+    "name": "대천겨울바다사랑 축제",
+    "answers": 2
+   },
+   {
+    "id": "2d6d7ade-e02b-4cf0-ab2f-79869204f958",
+    "name": "영동 곶감축제",
+    "answers": 2
+   },
+   {
+    "id": "f3116d9b-d314-40bc-b4e5-0193ebbc7ba2",
+    "name": "해운대 빛축제",
+    "answers": 2
+   },
+   {
+    "id": "22dfda0f-d96c-496e-b4ca-d8a617483343",
+    "name": "2027 울진대게와 붉은대게축제",
+    "answers": 1
+   },
+   {
+    "id": "42faba41-d4fb-4b94-85f9-11b1ece988e0",
+    "name": "K-푸드로드 92데이",
+    "answers": 1
+   },
+   {
+    "id": "e843c666-c5c9-44e1-a63e-44bfce960946",
+    "name": "가평 아침고요수목원 오색별빛정원전",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/cultural-best-general"
+ },
+ {
+  "slug": "cultural-best-general-3",
+  "text": "벚꽃 축제 어디가 좋아?",
+  "themes": [
+   5,
+   10
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "9d348ab6-a664-4f59-ac9b-85115a6aaba4",
+    "name": "진해군항제",
+    "answers": 5
+   },
+   {
+    "id": "4a639733-38c3-4b9e-9974-2087bf8e0dbc",
+    "name": "보문관광단지",
+    "answers": 3
+   },
+   {
+    "id": "3d8a6def-1172-4643-96d0-a640991c414c",
+    "name": "구례 300리 벚꽃축제",
+    "answers": 2
+   },
+   {
+    "id": "0dddfc2a-92be-4352-82ed-62dc29a5ea48",
+    "name": "석촌호수",
+    "answers": 2
+   },
+   {
+    "id": "9c51503a-99af-4b4f-8cbd-ec26a045cb79",
+    "name": "석촌호수 벚꽃축제",
+    "answers": 2
+   },
+   {
+    "id": "48ded70e-355d-4d1b-97e7-980c132b14d4",
+    "name": "쌍계사",
+    "answers": 2
+   },
+   {
+    "id": "e58acbfb-e657-472b-8f47-701e895db32f",
+    "name": "여의도 벚꽃축제",
+    "answers": 2
+   },
+   {
+    "id": "f89114cc-0b83-4323-886f-bf70f7903b22",
+    "name": "가실벚꽃길",
+    "answers": 1
+   },
+   {
+    "id": "591793f4-d129-4d78-8ead-be39fd09b3a6",
+    "name": "가평 에덴벚꽃길",
+    "answers": 1
+   },
+   {
+    "id": "245ecca1-08e3-4fa3-b35a-7489c190123c",
+    "name": "강릉 경포벚꽃축제",
+    "answers": 1
+   },
+   {
+    "id": "42a7911c-6bd8-40d6-bd24-ddb5b7e2b81d",
+    "name": "경주",
+    "answers": 1
+   },
+   {
+    "id": "2296e487-daea-4f9f-9e5f-6cb73ba0a5b6",
+    "name": "경주 대릉원 돌담길 축제",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/cultural-best-general-3"
+ },
+ {
+  "slug": "cultural-best-general-4",
+  "text": "불꽃축제 어디가 제일 볼 만해?",
+  "themes": [
+   5,
+   8
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "d8eb599f-0c96-4782-8f5c-ad489b1ace8b",
+    "name": "광안리 해수욕장",
+    "answers": 4
+   },
+   {
+    "id": "3db62584-a1c2-4f64-884c-eb09f4efe518",
+    "name": "부산불꽃축제",
+    "answers": 4
+   },
+   {
+    "id": "327d0dea-eda5-4baa-947e-149be8c95302",
+    "name": "서울세계불꽃축제",
+    "answers": 4
+   },
+   {
+    "id": "4695b66b-32a0-4983-88f3-21a10b467d6b",
+    "name": "이촌한강공원",
+    "answers": 4
+   },
+   {
+    "id": "3321a4a0-2063-42fa-b04b-d86b3a13a4e5",
+    "name": "동백섬",
+    "answers": 3
+   },
+   {
+    "id": "1b954f9e-aeb4-4d9a-a030-345ea85c205f",
+    "name": "사육신역사공원",
+    "answers": 3
+   },
+   {
+    "id": "086c00cd-9228-41ac-b9bf-5cb03280c70d",
+    "name": "여의도",
+    "answers": 3
+   },
+   {
+    "id": "0fb6e954-1952-412a-95b4-b5e97ca007ca",
+    "name": "여의도 한강공원",
+    "answers": 2
+   },
+   {
+    "id": "ad632567-098e-4589-b6d7-fdeff25d8621",
+    "name": "이기대",
+    "answers": 2
+   },
+   {
+    "id": "aba69857-9d44-4e00-bfaf-ca7798e63a50",
+    "name": "N서울타워",
+    "answers": 1
+   },
+   {
+    "id": "293695e9-dd71-438b-8e10-1ccb581df330",
+    "name": "검단 로열파크씨티",
+    "answers": 1
+   },
+   {
+    "id": "27c9b419-0128-45ef-9b24-6476bae9a3d7",
+    "name": "광안리",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/cultural-best-general-4"
+ },
+ {
+  "slug": "cultural-best-general-5",
+  "text": "겨울 축제 추천해 줘",
+  "themes": [
+   5
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "39a01750-4bb4-45b7-9948-c086fcc1f7dc",
+    "name": "평창 송어축제",
+    "answers": 5
+   },
+   {
+    "id": "55f3a2aa-593a-45b9-bbeb-949fc4eda3d2",
+    "name": "서울 빛초롱 축제",
+    "answers": 4
+   },
+   {
+    "id": "ddae1159-acf8-4dbe-bd83-dc494354913d",
+    "name": "화천 산천어축제",
+    "answers": 4
+   },
+   {
+    "id": "868e7a79-789a-43cc-a845-6a144abeacd4",
+    "name": "서울윈터페스타",
+    "answers": 3
+   },
+   {
+    "id": "7060c3b9-f156-4851-8a47-db4ba5fefa80",
+    "name": "태백산 눈축제",
+    "answers": 3
+   },
+   {
+    "id": "e843c666-c5c9-44e1-a63e-44bfce960946",
+    "name": "가평 아침고요수목원 오색별빛정원전",
+    "answers": 2
+   },
+   {
+    "id": "3f1335e3-8153-464c-814f-279e7557f8e9",
+    "name": "대관령 눈꽃축제",
+    "answers": 2
+   },
+   {
+    "id": "7d301db6-b941-4180-acb5-47d85069fa88",
+    "name": "청양 알프스마을 얼음분수축제",
+    "answers": 2
+   },
+   {
+    "id": "332fda01-702c-4548-a5de-40c9c8168c4f",
+    "name": "함평 겨울빛축제",
+    "answers": 2
+   },
+   {
+    "id": "b23d2522-e243-4e62-b22f-088a5d87a4a6",
+    "name": "공주 겨울공주 군밤축제",
+    "answers": 1
+   },
+   {
+    "id": "c5268db0-b274-4e9f-b900-58bbef05dd99",
+    "name": "광복로겨울빛트리축제",
+    "answers": 1
+   },
+   {
+    "id": "00c7bb2c-90af-44eb-8323-e31444b8cfa1",
+    "name": "광화문 마켓",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/cultural-best-general-5"
+ },
+ {
+  "slug": "cultural-best-general-6",
+  "text": "요즘 볼 만한 전시회 추천해 줘",
+  "themes": [
+   5
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "71db65f2-ae56-4c70-a1c9-7c71efecec64",
+    "name": "서울시립미술관 본관",
+    "answers": 5
+   },
+   {
+    "id": "eeed9687-8dec-4691-80a3-43decf81d1bc",
+    "name": "국립중앙박물관",
+    "answers": 4
+   },
+   {
+    "id": "7684fc0d-df3f-4af8-8f83-f505aa7f233b",
+    "name": "국립현대미술관 덕수궁관",
+    "answers": 3
+   },
+   {
+    "id": "8b2eb074-c88f-4b4b-963e-38ff49564d9e",
+    "name": "국립현대미술관 서울",
+    "answers": 3
+   },
+   {
+    "id": "26d7de5a-734d-48c1-8920-6982178f627d",
+    "name": "그라운드시소 이스트",
+    "answers": 3
+   },
+   {
+    "id": "9d85c3a1-a3eb-40ee-807c-eac13375f400",
+    "name": "더서울라이티움",
+    "answers": 3
+   },
+   {
+    "id": "9f5ceb20-6274-4705-88c9-2defdd3cdfe6",
+    "name": "모던 아트의 탄생",
+    "answers": 3
+   },
+   {
+    "id": "209bae97-2710-4f7c-a7a7-6b952cd4b894",
+    "name": "북서울미술관",
+    "answers": 3
+   },
+   {
+    "id": "7b517622-a980-4a1f-87d9-4e13daba21e2",
+    "name": "사운드는 언제나 살아있다",
+    "answers": 3
+   },
+   {
+    "id": "70c9229f-f9d7-4ea6-bc71-1a23f6e4db28",
+    "name": "파리의 이방인, 1925년 파리로 건너간 한국 화가들",
+    "answers": 3
+   },
+   {
+    "id": "9b2dc1a5-705c-4d78-8dc5-50eecefd0c90",
+    "name": "해리포터 호그와트 특별전",
+    "answers": 3
+   },
+   {
+    "id": "ab9ca5af-0bb2-48a8-ad3e-82da6c6e3552",
+    "name": "〈룸 포 원더: 상상의 문을 열다〉",
+    "answers": 2
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/cultural-best-general-6"
+ },
+ {
+  "slug": "cultural-best-general-7",
+  "text": "국내 영화제 중에 가볼 만한 거 뭐 있어?",
+  "themes": [
+   5
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "96c526da-5750-4214-b47f-d78fec3703e1",
+    "name": "부산국제영화제",
+    "answers": 6
+   },
+   {
+    "id": "c14dfc63-b241-49ca-9750-625f69f8a93a",
+    "name": "부천국제판타스틱영화제",
+    "answers": 6
+   },
+   {
+    "id": "95233036-7e94-488f-bf2b-9eb56932293f",
+    "name": "전주국제영화제",
+    "answers": 6
+   },
+   {
+    "id": "b5b949d3-cd1a-4ac6-b4cf-38961ef244ff",
+    "name": "서울독립영화제",
+    "answers": 5
+   },
+   {
+    "id": "601bbf04-4283-4450-8cf1-d254cd58b6b9",
+    "name": "제천국제음악영화제",
+    "answers": 4
+   },
+   {
+    "id": "24d7335e-d9e1-4c0c-8814-4dc4833d0a3b",
+    "name": "DMZ국제다큐멘터리영화제",
+    "answers": 3
+   },
+   {
+    "id": "1f7f4ab5-767d-491d-bdb2-dca7559c63f9",
+    "name": "무주산골영화제",
+    "answers": 2
+   },
+   {
+    "id": "329416be-842f-48c4-8942-f3b5cf5563bb",
+    "name": "디아스포라영화제",
+    "answers": 1
+   },
+   {
+    "id": "5e54bd0f-168b-4c29-9062-ed1aa481fc4c",
+    "name": "서울국제영화제",
+    "answers": 1
+   },
+   {
+    "id": "6e425c5d-8768-4c52-8dd0-c07d32112167",
+    "name": "서울국제프라이드영화제",
+    "answers": 1
+   },
+   {
+    "id": "c88fa0cc-c032-4d47-a13c-6ecab801c094",
+    "name": "스웨덴영화제",
+    "answers": 1
+   },
+   {
+    "id": "fc5c8bc4-fe45-49c4-a3bd-22caa3b81739",
+    "name": "울주세계산악영화제",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/cultural-best-general-7"
  },
  {
   "slug": "cultural-best-general-8",
@@ -1534,6 +2836,87 @@
    }
   ],
   "genrank_url": "https://www.genrank.com/ko-kr/q/cultural-landmarks-must-see-destinations-ko"
+ },
+ {
+  "slug": "destinations-sports-recreation-ko",
+  "text": "스포츠와 레저를 즐기기 가장 좋은 곳은?",
+  "themes": [
+   5
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "59b9bddd-5307-4287-973c-2103209584dc",
+    "name": "강원도 양양",
+    "answers": 3
+   },
+   {
+    "id": "3ac3ce7a-c3e8-4344-9567-30ee1b39bea9",
+    "name": "제주",
+    "answers": 3
+   },
+   {
+    "id": "dd15cb4c-c3ea-4f9d-b70e-9a5be3a02c66",
+    "name": "강원도",
+    "answers": 2
+   },
+   {
+    "id": "507ec160-5a5e-41db-98f7-480b7ea9ac15",
+    "name": "스몹 고양 스포츠몬스터",
+    "answers": 2
+   },
+   {
+    "id": "63a920bb-c710-49d3-b4de-1d64e05f0b1b",
+    "name": "VAUNCE UNIVERSE BUSAN",
+    "answers": 1
+   },
+   {
+    "id": "e40d06f8-d03c-463f-ba15-c9a1b77ccc28",
+    "name": "가평",
+    "answers": 1
+   },
+   {
+    "id": "0dcebad8-2fb8-44f8-9a94-99c71bf3a382",
+    "name": "강릉",
+    "answers": 1
+   },
+   {
+    "id": "799b220a-db6b-4995-bab9-16a89c255356",
+    "name": "강원 춘천",
+    "answers": 1
+   },
+   {
+    "id": "f9936884-07d1-41e3-9b7c-0b79f8210552",
+    "name": "강원도 평창",
+    "answers": 1
+   },
+   {
+    "id": "280ce14f-dd2f-450f-ad8a-8a7cc2daaf06",
+    "name": "강촌",
+    "answers": 1
+   },
+   {
+    "id": "fcece6cf-3149-4b59-859d-6d82e5e1a0db",
+    "name": "곤지암리조트",
+    "answers": 1
+   },
+   {
+    "id": "617afcb3-dfaf-47a0-adfc-6891f523cb83",
+    "name": "공항스포렉스",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/destinations-sports-recreation-ko"
  },
  {
   "slug": "dining-best-buffet",
@@ -2269,6 +3652,89 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/dining-best-omakase"
  },
  {
+  "slug": "dining-transactional-omakase",
+  "text": "점심 오마카세 가성비 좋은 곳 추천해 줘",
+  "themes": [
+   4
+  ],
+  "answers": 8,
+  "week_start": "2026-10-25",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.6-flash",
+   "openai/gpt-6-luna",
+   "serpapi/bing-copilot",
+   "serpapi/google-ai-mode",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "7d6ed77a-5d3c-4c7a-8e6f-49c2ac86897c",
+    "name": "스시이찌 (광화문·판교 지점 브랜드)",
+    "answers": 4
+   },
+   {
+    "id": "44ebf15d-7dd1-45b7-b23e-99790188eba1",
+    "name": "세이류",
+    "answers": 3
+   },
+   {
+    "id": "7e8aba56-017b-4e46-9bbb-39c26ed41790",
+    "name": "스담 (중구 신당동)",
+    "answers": 3
+   },
+   {
+    "id": "bc159602-3e1a-4b4b-b841-cd180e219b77",
+    "name": "스시오오모토 (성수·뚝섬점)",
+    "answers": 3
+   },
+   {
+    "id": "e8a0b1e1-6bc2-4bcc-8d8c-d35bd5065338",
+    "name": "오관스시 (동대문구 회기동)",
+    "answers": 3
+   },
+   {
+    "id": "63aedbe3-1c12-4b6b-bfd8-302464131627",
+    "name": "스시다정 (여의도동 일식당)",
+    "answers": 2
+   },
+   {
+    "id": "7a03a284-c61a-4d2c-973a-d6432b19fa46",
+    "name": "가네끼 스시 (동작구 보라매)",
+    "answers": 1
+   },
+   {
+    "id": "9d391d1d-b5ee-4de3-b556-d1dd39eec080",
+    "name": "기후 (성수동 일식당)",
+    "answers": 1
+   },
+   {
+    "id": "664fee33-e95a-428e-9984-0b38a72b3544",
+    "name": "김수사",
+    "answers": 1
+   },
+   {
+    "id": "8d2ca851-7825-4451-a724-678a704a77e1",
+    "name": "니코리 (양천구 초밥집)",
+    "answers": 1
+   },
+   {
+    "id": "639c0b6d-a59d-40d5-a121-a5ad2f219107",
+    "name": "상남스시 (동작구 신대방삼거리)",
+    "answers": 1
+   },
+   {
+    "id": "3b2866c5-6ee3-4a85-b951-ac091304b46d",
+    "name": "서울 오마카세 우미마토 마곡본점",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/dining-transactional-omakase"
+ },
+ {
   "slug": "educational-attractions-families-ko",
   "text": "가족이 가기 좋은 교육적 명소는?",
   "themes": [
@@ -2429,6 +3895,88 @@
    }
   ],
   "genrank_url": "https://www.genrank.com/ko-kr/q/entertainment-best-general-10"
+ },
+ {
+  "slug": "entertainment-best-general-12",
+  "text": "워터파크 어디가 좋아?",
+  "themes": [
+   5,
+   10
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "2bf451a9-0070-447b-a896-71054cee4878",
+    "name": "김해 롯데워터파크",
+    "answers": 5
+   },
+   {
+    "id": "f6a4c77f-daa6-4b0c-8768-39c587985549",
+    "name": "오션월드",
+    "answers": 5
+   },
+   {
+    "id": "0510d5c0-f78c-4e21-b5a2-9a38ec0299b2",
+    "name": "캐리비안베이",
+    "answers": 5
+   },
+   {
+    "id": "291d2a2e-d83c-4033-a3e6-d16426a4bb28",
+    "name": "부산 클럽디오아시스",
+    "answers": 3
+   },
+   {
+    "id": "7fa017a3-0c6a-4a3e-be66-420a23c66d1f",
+    "name": "설악 워터피아",
+    "answers": 3
+   },
+   {
+    "id": "ad0a2bc5-da74-43c7-bbf1-7bddd1f325ec",
+    "name": "스플라스 리솜",
+    "answers": 3
+   },
+   {
+    "id": "3350f9da-bafd-4b61-b7f3-e305f154a3a3",
+    "name": "웅진플레이도시",
+    "answers": 3
+   },
+   {
+    "id": "54180f08-1800-44bf-ac8e-d5aa98aa2944",
+    "name": "원마운트 워터파크",
+    "answers": 2
+   },
+   {
+    "id": "b5923a57-c32e-4c6d-b6d0-4d06c9e3fb8e",
+    "name": "고성 소노캄 델피노 오션플레이",
+    "answers": 1
+   },
+   {
+    "id": "fbe72bce-2a66-4116-9494-e1e26c0270d5",
+    "name": "씨메르",
+    "answers": 1
+   },
+   {
+    "id": "3ddd7996-1e2f-458d-93ee-3d2590481374",
+    "name": "아쿠아필드",
+    "answers": 1
+   },
+   {
+    "id": "ab1039ab-4d56-415c-ae22-6cba50f2fcf1",
+    "name": "아쿠아필드 하남",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/entertainment-best-general-12"
  },
  {
   "slug": "entertainment-best-general-13",
@@ -3319,6 +4867,152 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/hot-springs-good-water"
  },
  {
+  "slug": "hotels-memorable-stay-ko",
+  "text": "기억에 남을 숙박을 위한 최고의 호텔은?",
+  "themes": [
+   9
+  ],
+  "answers": 3,
+  "week_start": "2026-09-27",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.7-flash",
+   "openai/gpt-5.6-luna"
+  ],
+  "top_entities": [
+   {
+    "id": "9a131e89-43c8-429b-ae22-fbb20c77fbb9",
+    "name": "Amangiri",
+    "answers": 1
+   },
+   {
+    "id": "578a0df9-14bd-47a8-aa88-6c1803919428",
+    "name": "Burj Al Arab",
+    "answers": 1
+   },
+   {
+    "id": "2c0df684-1566-4731-a522-b5c260a702be",
+    "name": "Giraffe Manor",
+    "answers": 1
+   },
+   {
+    "id": "6d0a28cc-8df3-4635-8aa0-b7365582fb87",
+    "name": "JW Marriott Jeju Resort & Spa",
+    "answers": 1
+   },
+   {
+    "id": "f8511e9e-a479-4a04-8080-0e9e07c40280",
+    "name": "Patina Osaka",
+    "answers": 1
+   },
+   {
+    "id": "6ea2df37-366a-420e-bc1b-17bdb250d56e",
+    "name": "Signiel Seoul",
+    "answers": 1
+   },
+   {
+    "id": "3ba4aee8-a64d-4bc5-9792-058a7b9b1fae",
+    "name": "소네바 자니 (Soneva Jani)",
+    "answers": 1
+   },
+   {
+    "id": "c24ebd8c-befa-425f-a768-04a0715c7046",
+    "name": "싱기타 레봄보 롯지",
+    "answers": 1
+   },
+   {
+    "id": "0cf46a5c-74d9-4107-ab7a-57bc04fbea5a",
+    "name": "칵슬라우타넨 아틱 리조트",
+    "answers": 1
+   },
+   {
+    "id": "42f27490-b6a8-4ebc-b6bf-e3bd43b378b0",
+    "name": "호텔 뒤 캡 에덴 록 (Hotel du Cap-Eden-Roc)",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/hotels-memorable-stay-ko"
+ },
+ {
+  "slug": "islands-adventure-travel-ko",
+  "text": "모험 여행에 가장 좋은 섬은?",
+  "themes": [
+   6
+  ],
+  "answers": 3,
+  "week_start": "2026-09-27",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.7-flash",
+   "openai/gpt-5.6-luna"
+  ],
+  "top_entities": [
+   {
+    "id": "6db0a08a-5262-4e97-8a2b-143a6f48d0cd",
+    "name": "뉴질랜드 남섬",
+    "answers": 2
+   },
+   {
+    "id": "ce481751-64a5-47df-9d8e-755af6909f35",
+    "name": "발리",
+    "answers": 2
+   },
+   {
+    "id": "ea63deb3-7884-4238-b523-9c59c71d6f89",
+    "name": "아이슬란드",
+    "answers": 2
+   },
+   {
+    "id": "6beb0322-6e99-4749-aa60-986884abbbf1",
+    "name": "팔라완",
+    "answers": 2
+   },
+   {
+    "id": "aeff317e-31fa-42e4-a563-f628922a1ae1",
+    "name": "하와이",
+    "answers": 2
+   },
+   {
+    "id": "fb71807d-4433-40dd-99c0-be91a001aeb2",
+    "name": "마다가스카르",
+    "answers": 1
+   },
+   {
+    "id": "76bf1534-7c7a-48db-afba-667cb3862528",
+    "name": "마데이라",
+    "answers": 1
+   },
+   {
+    "id": "bd893669-9366-41c3-a84c-13bad7aab6e7",
+    "name": "아조레스 제도",
+    "answers": 1
+   },
+   {
+    "id": "d2f9a814-bc21-41c3-a93d-9901919b27ac",
+    "name": "에콰도르 갈라파고스 제도",
+    "answers": 1
+   },
+   {
+    "id": "672f6343-aa2e-4946-8a18-27fefcdc8777",
+    "name": "인도네시아 코모도 섬",
+    "answers": 1
+   },
+   {
+    "id": "95960b82-49f8-4545-ba24-c509c76e3113",
+    "name": "카우아이",
+    "answers": 1
+   },
+   {
+    "id": "7194c377-ab88-4324-97e6-6aac0cf806ae",
+    "name": "코스타리카 근해 코코스 섬",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/islands-adventure-travel-ko"
+ },
+ {
   "slug": "islands-relaxing-getaway-ko",
   "text": "휴양하기 가장 좋은 섬은?",
   "themes": [
@@ -3411,6 +5105,249 @@
   "models": [],
   "top_entities": [],
   "genrank_url": "https://www.genrank.com/ko-kr/q/islands-to-visit-without-a-car"
+ },
+ {
+  "slug": "islands-visit-ko",
+  "text": "여행하기 가장 좋은 섬은 어디인가?",
+  "themes": [
+   6
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "ce481751-64a5-47df-9d8e-755af6909f35",
+    "name": "발리",
+    "answers": 3
+   },
+   {
+    "id": "4af23cb0-a853-4a50-b299-4e7ff6eca430",
+    "name": "울릉도",
+    "answers": 3
+   },
+   {
+    "id": "3ac3ce7a-c3e8-4344-9567-30ee1b39bea9",
+    "name": "제주",
+    "answers": 3
+   },
+   {
+    "id": "98e830a7-e491-4694-b7e5-7268912e9d3e",
+    "name": "강화도",
+    "answers": 2
+   },
+   {
+    "id": "a8b6fba5-b3eb-4ae6-94a0-6a8b5ba7db0d",
+    "name": "거제도",
+    "answers": 2
+   },
+   {
+    "id": "2c28397e-59c3-42c6-8e00-15149aa9da03",
+    "name": "몰디브",
+    "answers": 2
+   },
+   {
+    "id": "74ac0f1e-0551-49d4-aaba-273ab70cb7b5",
+    "name": "소매물도",
+    "answers": 2
+   },
+   {
+    "id": "43099c24-92d3-464d-b67b-a3aa53aa2d58",
+    "name": "오키나와",
+    "answers": 2
+   },
+   {
+    "id": "97ed5722-ea2e-4e76-9c69-6008c40ea758",
+    "name": "우도",
+    "answers": 2
+   },
+   {
+    "id": "942674f8-6be6-459d-9f13-95c2f122db82",
+    "name": "이시가키섬",
+    "answers": 2
+   },
+   {
+    "id": "73b55c04-ae05-4d85-862c-594b5eee42c9",
+    "name": "United States Virgin Islands",
+    "answers": 1
+   },
+   {
+    "id": "d0f8720d-0300-4717-b9da-104f4ab8afdb",
+    "name": "거문도",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/islands-visit-ko"
+ },
+ {
+  "slug": "japanese-dining-ramen",
+  "text": "라멘 맛집 추천해 줘",
+  "themes": [
+   4
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "28b084f1-33b0-49fa-8728-7f6857092cff",
+    "name": "오레노라멘",
+    "answers": 2
+   },
+   {
+    "id": "3efe406c-a4fb-4d3a-b968-0468565bfbf1",
+    "name": "하쿠텐",
+    "answers": 2
+   },
+   {
+    "id": "519e5eb6-e5c2-492c-9182-06e6833a44c7",
+    "name": "교코츠야",
+    "answers": 1
+   },
+   {
+    "id": "95260069-4829-40a7-a103-8ac50c546e0f",
+    "name": "니시무라멘",
+    "answers": 1
+   },
+   {
+    "id": "0d73d8c3-60a7-4db8-8126-057668e9100b",
+    "name": "니시무라멘 연남본점",
+    "answers": 1
+   },
+   {
+    "id": "06f8e594-8111-4028-b79a-ff0329ec11e2",
+    "name": "담택",
+    "answers": 1
+   },
+   {
+    "id": "3ddec3d5-c218-49b2-bce6-5930dfb2e02c",
+    "name": "도마 유즈라멘",
+    "answers": 1
+   },
+   {
+    "id": "720640c5-06d7-4561-9c6b-35a4ac27962c",
+    "name": "라멘 시미즈",
+    "answers": 1
+   },
+   {
+    "id": "6d1b18e8-f095-4df4-a281-b3d7c89f86a6",
+    "name": "라멘바 시코우",
+    "answers": 1
+   },
+   {
+    "id": "a17252f3-ce8f-40b0-ad74-435a2364ea0b",
+    "name": "라멘트럭",
+    "answers": 1
+   },
+   {
+    "id": "09ca79e9-c97f-45b7-a2f2-ff08a5a3a825",
+    "name": "로라멘",
+    "answers": 1
+   },
+   {
+    "id": "96bdab5f-d234-4e38-9e53-d13f256eb9aa",
+    "name": "류센소 사직점",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/japanese-dining-ramen"
+ },
+ {
+  "slug": "japanese-dining-tonkatsu",
+  "text": "돈카츠 맛집 추천해 줘",
+  "themes": [
+   4
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "a43aaa42-4bd0-40b5-b98e-abb48df02e0c",
+    "name": "카츠바이콘반",
+    "answers": 3
+   },
+   {
+    "id": "1adec8a5-c308-4926-b7df-53da0e38e9a5",
+    "name": "헤키",
+    "answers": 3
+   },
+   {
+    "id": "76b399c0-2efe-417a-86e1-245a6a007060",
+    "name": "오제제",
+    "answers": 2
+   },
+   {
+    "id": "1bdc9de2-7539-4f93-8797-a2d443e8572d",
+    "name": "정돈",
+    "answers": 2
+   },
+   {
+    "id": "0d479685-9a70-4d42-8d56-b2c495f844a1",
+    "name": "최강금돈까스",
+    "answers": 2
+   },
+   {
+    "id": "7e3acdfd-c990-41ea-ba36-c811d92929eb",
+    "name": "고인돌돈까스",
+    "answers": 1
+   },
+   {
+    "id": "fbeedfcd-63b8-471d-9036-99e3af37ed18",
+    "name": "긴자 바이린 본점",
+    "answers": 1
+   },
+   {
+    "id": "7a81b71d-3173-43d7-b286-4ecc072aa3a4",
+    "name": "나기카츠",
+    "answers": 1
+   },
+   {
+    "id": "8702830a-f69d-4562-a37d-abb5411734fd",
+    "name": "돈카츠 마루시치",
+    "answers": 1
+   },
+   {
+    "id": "698d6495-5d02-4c21-bd3c-a48a653a3c3a",
+    "name": "돈카츠 타로",
+    "answers": 1
+   },
+   {
+    "id": "82ca5eaf-7ea9-4084-9b03-3c2dc4a23fad",
+    "name": "돈카츠 하세가와 히가시긴자점",
+    "answers": 1
+   },
+   {
+    "id": "55cad87c-69bc-4a12-b5d4-4d2cdcaa2977",
+    "name": "돈카츠 하지메 하나레",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/japanese-dining-tonkatsu"
  },
  {
   "slug": "korean-dining-foreign-guests",
@@ -3575,6 +5512,19 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/korean-dining-gukbap"
  },
  {
+  "slug": "korean-surfing-beaches",
+  "text": "서핑하기 좋은 국내 해변 어디야?",
+  "themes": [
+   6
+  ],
+  "answers": 0,
+  "week_start": null,
+  "this_week": false,
+  "models": [],
+  "top_entities": [],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/korean-surfing-beaches"
+ },
+ {
   "slug": "landmarks-must-see-travelers-ko",
   "text": "여행자가 꼭 봐야 할 랜드마크는?",
   "themes": [
@@ -3654,6 +5604,165 @@
    }
   ],
   "genrank_url": "https://www.genrank.com/ko-kr/q/landmarks-must-see-travelers-ko"
+ },
+ {
+  "slug": "live-music-venues-ko",
+  "text": "가장 좋은 라이브 음악 공연장은?",
+  "themes": [
+   8
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "4e7255b3-1ad9-422c-8eaa-87f3396bec48",
+    "name": "클럽 FF",
+    "answers": 4
+   },
+   {
+    "id": "97677379-8bfe-4ae0-b5ec-d35efcfa60a2",
+    "name": "롤링홀",
+    "answers": 3
+   },
+   {
+    "id": "1f013a4e-971a-432e-b90d-ac7ebf03000b",
+    "name": "올림픽홀",
+    "answers": 3
+   },
+   {
+    "id": "c8cc245d-4163-4183-b54d-0bbae9e19919",
+    "name": "부기우기",
+    "answers": 2
+   },
+   {
+    "id": "6e56e03d-b11f-4323-bc25-d5ffb4b766cb",
+    "name": "예스24 라이브홀",
+    "answers": 2
+   },
+   {
+    "id": "b9fdf892-531c-4f6a-b9f8-36dbb8309904",
+    "name": "올댓재즈",
+    "answers": 2
+   },
+   {
+    "id": "85d0e4ed-b6b9-411d-bbf7-240c899ee976",
+    "name": "Beacon Theatre",
+    "answers": 1
+   },
+   {
+    "id": "0092638c-a363-4ee2-b7e4-e345f41ccdc3",
+    "name": "Blue Note Jazz Club (New York)",
+    "answers": 1
+   },
+   {
+    "id": "67ec68a2-65c4-454a-acb7-55b0d302c4d2",
+    "name": "Bluebird Cafe",
+    "answers": 1
+   },
+   {
+    "id": "98c8dd31-7cc9-47f5-8511-d046bc0fa511",
+    "name": "Club Bbang",
+    "answers": 1
+   },
+   {
+    "id": "fe45ffdc-050e-4e7b-9ece-2ab0053aef3a",
+    "name": "KSPO DOME",
+    "answers": 1
+   },
+   {
+    "id": "d8840be3-4afa-485f-9b84-633345aabd9e",
+    "name": "KT&G 상상마당 라이브홀",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/live-music-venues-ko"
+ },
+ {
+  "slug": "locations-outdoor-adventure-ko",
+  "text": "아웃도어 액티비티에 가장 좋은 장소는?",
+  "themes": [
+   5
+  ],
+  "answers": 3,
+  "week_start": "2026-09-27",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.7-flash",
+   "openai/gpt-5.6-luna"
+  ],
+  "top_entities": [
+   {
+    "id": "dd15cb4c-c3ea-4f9d-b70e-9a5be3a02c66",
+    "name": "강원도",
+    "answers": 1
+   },
+   {
+    "id": "59b9bddd-5307-4287-973c-2103209584dc",
+    "name": "강원도 양양",
+    "answers": 1
+   },
+   {
+    "id": "515e3645-6842-42ec-a7eb-947040350760",
+    "name": "그레이트 스모키 마운틴스 국립공원",
+    "answers": 1
+   },
+   {
+    "id": "21ffa678-140e-4a2e-b7a4-d100e2427652",
+    "name": "글레이셔 국립공원",
+    "answers": 1
+   },
+   {
+    "id": "1b05ac9e-bd60-4396-8c8a-40af9d1638a0",
+    "name": "노르웨이 피오르드 지역",
+    "answers": 1
+   },
+   {
+    "id": "30deb8d7-ea0a-4712-b70d-525e88709573",
+    "name": "뉴리버 고지",
+    "answers": 1
+   },
+   {
+    "id": "06dd1ce1-751f-4116-b2b7-adead10a9301",
+    "name": "뉴질랜드 퀸스타운",
+    "answers": 1
+   },
+   {
+    "id": "c6250f35-ba41-4f83-a0d5-3925f6d56121",
+    "name": "미국 서부",
+    "answers": 1
+   },
+   {
+    "id": "ce481751-64a5-47df-9d8e-755af6909f35",
+    "name": "발리",
+    "answers": 1
+   },
+   {
+    "id": "a381fc74-1f05-4c57-8e33-41e7c8138a85",
+    "name": "아치스 국립공원",
+    "answers": 1
+   },
+   {
+    "id": "ad6ba0f1-778a-45f4-985b-2be736717392",
+    "name": "아카디아 국립공원",
+    "answers": 1
+   },
+   {
+    "id": "2f76ba18-e4dc-410b-a4f6-64f93863a116",
+    "name": "영남알프스",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/locations-outdoor-adventure-ko"
  },
  {
   "slug": "mountain-trails-beginners-ko",
@@ -4003,6 +6112,87 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/national-parks-visit-ko"
  },
  {
+  "slug": "national-parks-wildlife-ko",
+  "text": "야생동물을 보기 좋은 국립공원은?",
+  "themes": [
+   3
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "a2aca7a8-9cea-4107-a455-2c296c9ea9f7",
+    "name": "옐로스톤 국립공원",
+    "answers": 4
+   },
+   {
+    "id": "bbaac6e1-7881-4f80-9f2c-331036eefe53",
+    "name": "지리산",
+    "answers": 4
+   },
+   {
+    "id": "4f01fc6b-e707-43b7-9269-bdc22f858827",
+    "name": "설악산 국립공원",
+    "answers": 3
+   },
+   {
+    "id": "9c0a1f12-2dc3-4e20-a543-565ad3c2a4cb",
+    "name": "세렝게티 국립공원",
+    "answers": 3
+   },
+   {
+    "id": "c9fe68bc-3f3f-4a02-9406-b9e93c1644e3",
+    "name": "그랜드 티턴 국립공원",
+    "answers": 2
+   },
+   {
+    "id": "37dd7d8e-6cce-43a9-9ebf-623ad888f167",
+    "name": "에버글레이즈 국립공원",
+    "answers": 2
+   },
+   {
+    "id": "8a9c130c-e16a-4456-9a0e-3daef2bd2826",
+    "name": "오대산국립공원",
+    "answers": 2
+   },
+   {
+    "id": "9fb99f91-f79c-4a15-b82d-ddd99baa96bd",
+    "name": "카트마이 국립공원",
+    "answers": 2
+   },
+   {
+    "id": "10235e65-46ae-4a09-9b89-53ffbe7df8c4",
+    "name": "태안해안국립공원",
+    "answers": 2
+   },
+   {
+    "id": "51969a1b-e335-4bbd-9519-d976724c9c43",
+    "name": "한려해상 국립공원",
+    "answers": 2
+   },
+   {
+    "id": "7ee3cdd0-29d7-4aaf-a41a-d822f2c38580",
+    "name": "Denali National Park and Preserve",
+    "answers": 1
+   },
+   {
+    "id": "1627e399-441b-46bf-82fc-e198a6c81e75",
+    "name": "그레이트스모키산맥 국립공원",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/national-parks-wildlife-ko"
+ },
+ {
   "slug": "open-air-hot-spring-baths",
   "text": "노천탕 있는 온천 어디가 좋아?",
   "themes": [
@@ -4084,6 +6274,243 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/open-air-hot-spring-baths"
  },
  {
+  "slug": "places-water-sports-ko",
+  "text": "수상 스포츠를 즐기기 가장 좋은 곳은?",
+  "themes": [
+   5
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "59b9bddd-5307-4287-973c-2103209584dc",
+    "name": "강원도 양양",
+    "answers": 3
+   },
+   {
+    "id": "ce481751-64a5-47df-9d8e-755af6909f35",
+    "name": "발리",
+    "answers": 3
+   },
+   {
+    "id": "3ac3ce7a-c3e8-4344-9567-30ee1b39bea9",
+    "name": "제주",
+    "answers": 3
+   },
+   {
+    "id": "e40d06f8-d03c-463f-ba15-c9a1b77ccc28",
+    "name": "가평",
+    "answers": 2
+   },
+   {
+    "id": "cac2e9d9-0479-4f28-b587-f47121ee14ec",
+    "name": "난지한강공원 서울수상레포츠센터",
+    "answers": 2
+   },
+   {
+    "id": "898c1cc2-8e49-45bc-9229-9784504c71c0",
+    "name": "뚝섬",
+    "answers": 2
+   },
+   {
+    "id": "2c28397e-59c3-42c6-8e00-15149aa9da03",
+    "name": "몰디브",
+    "answers": 2
+   },
+   {
+    "id": "2ff0d08d-85cb-49bb-a2b5-068f16e8241f",
+    "name": "반포",
+    "answers": 2
+   },
+   {
+    "id": "671f6ef8-fb68-4f2d-8c6b-fc2434b6c0e5",
+    "name": "북한강",
+    "answers": 2
+   },
+   {
+    "id": "3822e104-343c-4d51-92e9-168f31ebc8c7",
+    "name": "서귀포",
+    "answers": 2
+   },
+   {
+    "id": "2a8f368c-78fe-4eca-ac1f-93d851ee3d26",
+    "name": "푸켓",
+    "answers": 2
+   },
+   {
+    "id": "5a56f927-7cac-4012-897a-e874d269d273",
+    "name": "한강",
+    "answers": 2
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/places-water-sports-ko"
+ },
+ {
+  "slug": "resorts-offer-luxury-experience-ko",
+  "text": "최고의 럭셔리 경험을 주는 리조트는?",
+  "themes": [
+   9
+  ],
+  "answers": 3,
+  "week_start": "2026-09-27",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.7-flash",
+   "openai/gpt-5.6-luna"
+  ],
+  "top_entities": [
+   {
+    "id": "5d87015e-a666-41b9-a74d-4394c44a8e82",
+    "name": "더 브란도",
+    "answers": 2
+   },
+   {
+    "id": "9a131e89-43c8-429b-ae22-fbb20c77fbb9",
+    "name": "Amangiri",
+    "answers": 1
+   },
+   {
+    "id": "a18cbd49-411f-4527-b350-b0923113480b",
+    "name": "Capella Bangkok",
+    "answers": 1
+   },
+   {
+    "id": "c6e1f311-833b-4fae-b029-c67af13c6707",
+    "name": "Dorado Beach, a Ritz-Carlton Reserve",
+    "answers": 1
+   },
+   {
+    "id": "d8379bea-bf4f-4f97-9933-8617865dd6c7",
+    "name": "Guerlain",
+    "answers": 1
+   },
+   {
+    "id": "e45568a5-275d-47b8-85ca-deb8a20b3bca",
+    "name": "LVMH",
+    "answers": 1
+   },
+   {
+    "id": "31cec27b-47f3-4f56-aa4d-7ec5e5863472",
+    "name": "Mandapa, a Ritz-Carlton Reserve (발리)",
+    "answers": 1
+   },
+   {
+    "id": "23b761f7-3bf7-424f-ae84-0f536ce1b9a0",
+    "name": "Nihi Sumba Island",
+    "answers": 1
+   },
+   {
+    "id": "974ed4a8-d924-46a4-a6a8-228229d23e75",
+    "name": "Nujuma, a Ritz-Carlton Reserve (사우디 홍해)",
+    "answers": 1
+   },
+   {
+    "id": "10f3a3e9-0f66-44e7-9796-fbbde6eccd12",
+    "name": "One&Only",
+    "answers": 1
+   },
+   {
+    "id": "509450f0-ef37-4741-b40e-509f2c080ec9",
+    "name": "Rosewood",
+    "answers": 1
+   },
+   {
+    "id": "2c28397e-59c3-42c6-8e00-15149aa9da03",
+    "name": "몰디브",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/resorts-offer-luxury-experience-ko"
+ },
+ {
+  "slug": "restaurants-fine-dining-experience-ko",
+  "text": "최고의 파인다이닝 레스토랑은 어디인가?",
+  "themes": [
+   4
+  ],
+  "answers": 3,
+  "week_start": "2026-09-27",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.7-flash",
+   "openai/gpt-5.6-luna"
+  ],
+  "top_entities": [
+   {
+    "id": "3d424549-fcbd-4520-8a30-a6939903f469",
+    "name": "Maido",
+    "answers": 3
+   },
+   {
+    "id": "f28e8d3f-52fc-49d4-8a01-8ebd905f8810",
+    "name": "Alchemist",
+    "answers": 2
+   },
+   {
+    "id": "67d8bb85-c6f0-4703-835c-5b0e371a94ca",
+    "name": "디스프루타르",
+    "answers": 2
+   },
+   {
+    "id": "e23f27b2-4737-48aa-b727-7deb5754cd9e",
+    "name": "밍글스",
+    "answers": 2
+   },
+   {
+    "id": "457d94b0-9999-46ff-9fdf-e4392477caf4",
+    "name": "아사도르 에체바리",
+    "answers": 2
+   },
+   {
+    "id": "aca143b7-e31e-44af-a64d-6200b6ff140b",
+    "name": "Atomix",
+    "answers": 1
+   },
+   {
+    "id": "b29ab2e1-8386-4967-9713-3c03508da2fb",
+    "name": "Plénitude",
+    "answers": 1
+   },
+   {
+    "id": "a84c2d3b-3757-4408-946d-de20386a23f1",
+    "name": "권숙수",
+    "answers": 1
+   },
+   {
+    "id": "48ea9faf-acc8-40ca-9281-170188e5b6f8",
+    "name": "노마",
+    "answers": 1
+   },
+   {
+    "id": "873248b4-88ba-4908-b66c-930119540130",
+    "name": "라연",
+    "answers": 1
+   },
+   {
+    "id": "f5fdc1a2-12f1-4cdf-9428-55d6e0ac2d3c",
+    "name": "모수",
+    "answers": 1
+   },
+   {
+    "id": "a84b863f-177d-4045-8e6f-2edfbbf5da07",
+    "name": "센트럴",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/restaurants-fine-dining-experience-ko"
+ },
+ {
   "slug": "restaurants-worth-traveling-ko",
   "text": "일부러 찾아갈 만한 맛집은?",
   "themes": [
@@ -4160,6 +6587,88 @@
    }
   ],
   "genrank_url": "https://www.genrank.com/ko-kr/q/restaurants-worth-traveling-ko"
+ },
+ {
+  "slug": "shopping-best-general-3",
+  "text": "대형 쇼핑몰 중에 가볼 만한 곳 추천해 줘",
+  "themes": [
+   1,
+   10
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "c502e2ea-9ce9-4256-88ee-968121ed54ad",
+    "name": "롯데월드몰",
+    "answers": 5
+   },
+   {
+    "id": "82830c76-5048-41d6-83cf-112033f05546",
+    "name": "스타필드 코엑스몰",
+    "answers": 5
+   },
+   {
+    "id": "0445ac63-d106-45e5-a2e2-0295370c16ae",
+    "name": "여의도 더현대 서울",
+    "answers": 5
+   },
+   {
+    "id": "8201a089-8f60-417d-b3c5-5cc602cfe5fd",
+    "name": "IFC몰 여의도",
+    "answers": 2
+   },
+   {
+    "id": "03140561-2341-423e-a4b0-9452036eb441",
+    "name": "미미라인 명동점",
+    "answers": 2
+   },
+   {
+    "id": "50670a34-ef5b-40dc-ac22-a90ff63b7991",
+    "name": "스타필드 고양",
+    "answers": 2
+   },
+   {
+    "id": "63a910b6-d5dd-4b55-85dd-c4e563fdbdb8",
+    "name": "스타필드 수원",
+    "answers": 2
+   },
+   {
+    "id": "92fc3a79-8195-4622-89bf-23d64ab4d16a",
+    "name": "스타필드 하남",
+    "answers": 2
+   },
+   {
+    "id": "08889c53-f3e2-45b2-b6d8-4cd5712dd24b",
+    "name": "HDC아이파크몰",
+    "answers": 1
+   },
+   {
+    "id": "64d03d1b-616c-4595-a586-b462236d388b",
+    "name": "더 샵스 앳 콜럼버스 서클",
+    "answers": 1
+   },
+   {
+    "id": "fa1f0fab-7dbb-421a-a4dd-00a7c8fa1c12",
+    "name": "디큐브시티",
+    "answers": 1
+   },
+   {
+    "id": "ca1c6a10-5f49-411d-af79-c4aa2a9470c0",
+    "name": "롯데월드타워&몰",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/shopping-best-general-3"
  },
  {
   "slug": "shopping-best-general-4",
@@ -4243,6 +6752,248 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/shopping-best-general-4"
  },
  {
+  "slug": "shopping-districts-popular-visitors-ko",
+  "text": "방문객에게 인기 있는 쇼핑 거리는?",
+  "themes": [
+   1,
+   8
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "f86b2a6d-258e-47a9-bec7-4da17eca2eda",
+    "name": "명동",
+    "answers": 5
+   },
+   {
+    "id": "b6d324ae-6cc1-411e-ab82-1fe94f914f4e",
+    "name": "홍대거리",
+    "answers": 3
+   },
+   {
+    "id": "997b59b6-c70a-4089-bc1c-ae347f412255",
+    "name": "강남",
+    "answers": 2
+   },
+   {
+    "id": "e023565d-73e3-4ea2-ba8c-e2f7413a10e5",
+    "name": "신사동 가로수길",
+    "answers": 2
+   },
+   {
+    "id": "dc87455e-5daf-42d9-b640-5cf2655c8f73",
+    "name": "압구정 로데오 거리",
+    "answers": 2
+   },
+   {
+    "id": "1732ce2a-7831-47ec-95bf-56b6991af448",
+    "name": "5번가",
+    "answers": 1
+   },
+   {
+    "id": "b89d262b-c597-4c59-8f42-31d218657ed6",
+    "name": "긴자",
+    "answers": 1
+   },
+   {
+    "id": "02254dee-b15a-4160-8c3c-543e0dcc23e3",
+    "name": "남대문시장",
+    "answers": 1
+   },
+   {
+    "id": "21d067c1-a7c4-4418-81c7-e178681464e6",
+    "name": "노원문화의거리",
+    "answers": 1
+   },
+   {
+    "id": "9ae6d2b1-1031-4811-a84c-d3c979299347",
+    "name": "논현동 가구거리",
+    "answers": 1
+   },
+   {
+    "id": "e11aeae6-6793-4789-8981-81e684a56d0c",
+    "name": "동대문",
+    "answers": 1
+   },
+   {
+    "id": "606bf8a8-2aae-4e96-bf52-6ed97356ce56",
+    "name": "동대문 패션거리",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/shopping-districts-popular-visitors-ko"
+ },
+ {
+  "slug": "sports-best-general-7",
+  "text": "국내 스키장 어디가 좋아?",
+  "themes": [
+   5
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "fcece6cf-3149-4b59-859d-6d82e5e1a0db",
+    "name": "곤지암리조트",
+    "answers": 5
+   },
+   {
+    "id": "bcf81941-8eda-475a-a017-4deeded8a466",
+    "name": "하이원리조트",
+    "answers": 5
+   },
+   {
+    "id": "9cb949bd-2526-4241-985a-d9ea349bdfe9",
+    "name": "휘닉스 리조트 평창",
+    "answers": 5
+   },
+   {
+    "id": "7f8110cc-c044-4add-9cdb-9ff36da91df6",
+    "name": "모나용평 스키장",
+    "answers": 4
+   },
+   {
+    "id": "98abe67d-0f51-458b-9218-386c0548c351",
+    "name": "비발디파크",
+    "answers": 4
+   },
+   {
+    "id": "c6f4ad72-0303-4aee-865c-9f7e1ea6b5b0",
+    "name": "엘리시안 강촌",
+    "answers": 4
+   },
+   {
+    "id": "bc9bff16-73e0-49ca-9506-cc7e4c067746",
+    "name": "알펜시아",
+    "answers": 3
+   },
+   {
+    "id": "5b1debd2-1f23-4544-bb2f-cdb11c5df68a",
+    "name": "지산 포레스트 리조트",
+    "answers": 3
+   },
+   {
+    "id": "7de01526-bf1a-4cec-8751-d70b9aaf8d14",
+    "name": "무주 덕유산 리조트",
+    "answers": 2
+   },
+   {
+    "id": "9ee77ae1-ab7e-4418-993c-eab5c276ea41",
+    "name": "오크밸리",
+    "answers": 2
+   },
+   {
+    "id": "56fc60ca-7288-4461-80cd-4720e1f1eb5d",
+    "name": "경주월드 스노우파크",
+    "answers": 1
+   },
+   {
+    "id": "998508b7-c0da-4ba5-b083-f0febd3436a6",
+    "name": "곤지암",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/sports-best-general-7"
+ },
+ {
+  "slug": "theme-parks-offer-experience-ko",
+  "text": "가장 좋은 경험을 주는 테마파크는?",
+  "themes": [
+   5,
+   10
+  ],
+  "answers": 3,
+  "week_start": "2026-09-27",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.7-flash",
+   "openai/gpt-5.6-luna"
+  ],
+  "top_entities": [
+   {
+    "id": "328d646b-2562-48aa-b806-489fc92a4715",
+    "name": "Europa-Park",
+    "answers": 2
+   },
+   {
+    "id": "7849c36a-f116-41c0-bb11-83a6a57179c4",
+    "name": "도쿄 디즈니리조트",
+    "answers": 2
+   },
+   {
+    "id": "2090e28b-c7fe-4625-93d8-9e1712bf8e5c",
+    "name": "도쿄 디즈니씨",
+    "answers": 2
+   },
+   {
+    "id": "ff6344eb-c49c-490c-a608-bf04dee57dc2",
+    "name": "월트 디즈니 월드",
+    "answers": 2
+   },
+   {
+    "id": "5d61aef5-6c7b-4d4d-bc64-d8e6a67903b5",
+    "name": "유니버설 아일랜드 오브 어드벤처 (Universal Islands of Adventure)",
+    "answers": 2
+   },
+   {
+    "id": "c2343206-aba3-4c50-9d52-2b65ad2733f4",
+    "name": "유니버설의 해그리드 라이드",
+    "answers": 2
+   },
+   {
+    "id": "d32d9d6d-4374-4276-b2b0-aafa7a05cc7e",
+    "name": "쥬라기 월드 벨로시코스터",
+    "answers": 2
+   },
+   {
+    "id": "ea1c6ec2-bc64-4831-b489-0451cecbf82b",
+    "name": "Disneyland",
+    "answers": 1
+   },
+   {
+    "id": "1434c77f-9409-4e52-b248-cd99deb913f9",
+    "name": "Dollywood",
+    "answers": 1
+   },
+   {
+    "id": "75a75065-c634-414e-9c15-580002e0c386",
+    "name": "F.L.Y. (판타지아랜드)",
+    "answers": 1
+   },
+   {
+    "id": "23397e7d-d6a5-4588-81c5-26c116601028",
+    "name": "Walt Disney World Magic Kingdom",
+    "answers": 1
+   },
+   {
+    "id": "d51582de-a66e-4081-89f6-62b44b9d8a73",
+    "name": "도쿄 디즈니랜드",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/theme-parks-offer-experience-ko"
+ },
+ {
   "slug": "travel-attractions-best-general",
   "text": "국내 관광 명소 추천해 줘",
   "themes": [
@@ -4322,6 +7073,87 @@
    }
   ],
   "genrank_url": "https://www.genrank.com/ko-kr/q/travel-attractions-best-general"
+ },
+ {
+  "slug": "travel-attractions-best-general-2",
+  "text": "비 오는 날 가기 좋은 실내 명소 추천해 줘",
+  "themes": [
+   1
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "eeed9687-8dec-4691-80a3-43decf81d1bc",
+    "name": "국립중앙박물관",
+    "answers": 5
+   },
+   {
+    "id": "2229939b-08aa-4e48-992e-ae7831694857",
+    "name": "별마당 도서관 (Starfield Library)",
+    "answers": 4
+   },
+   {
+    "id": "87e1558f-192b-459b-bce9-d8d45dd73de4",
+    "name": "코엑스 아쿠아리움",
+    "answers": 4
+   },
+   {
+    "id": "da3e9e46-0697-4353-a863-a456c0c4c6f4",
+    "name": "빛의 시어터",
+    "answers": 3
+   },
+   {
+    "id": "3257cef7-f0f6-4822-ae03-37c3318ad9b7",
+    "name": "서울식물원",
+    "answers": 3
+   },
+   {
+    "id": "ea522756-0b1c-4eb4-bcb6-d39813859678",
+    "name": "광명동굴",
+    "answers": 2
+   },
+   {
+    "id": "8b2eb074-c88f-4b4b-963e-38ff49564d9e",
+    "name": "국립현대미술관 서울",
+    "answers": 2
+   },
+   {
+    "id": "dcffb5f9-d226-425b-83c8-0a88fc78d647",
+    "name": "롯데월드 아쿠아리움",
+    "answers": 2
+   },
+   {
+    "id": "03042b6b-adf2-4364-8359-21a7c2bc387d",
+    "name": "롯데월드 어드벤처",
+    "answers": 2
+   },
+   {
+    "id": "1f5d894d-c4b0-44cb-b529-ae3ff431f612",
+    "name": "숲속한방랜드",
+    "answers": 2
+   },
+   {
+    "id": "82830c76-5048-41d6-83cf-112033f05546",
+    "name": "스타필드 코엑스몰",
+    "answers": 2
+   },
+   {
+    "id": "0445ac63-d106-45e5-a2e2-0295370c16ae",
+    "name": "여의도 더현대 서울",
+    "answers": 2
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/travel-attractions-best-general-2"
  },
  {
   "slug": "travel-attractions-best-general-3",
@@ -4648,6 +7480,87 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/travel-beaches-best-general-2"
  },
  {
+  "slug": "travel-best-general",
+  "text": "요즘 뜨는 여행지 어디야?",
+  "themes": [
+   1
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "70f445e9-e4a1-4e18-8b28-8f5b9f612f39",
+    "name": "대전",
+    "answers": 3
+   },
+   {
+    "id": "219e26f1-c7a9-4323-ade1-9447b6011b3f",
+    "name": "묵호",
+    "answers": 3
+   },
+   {
+    "id": "0dcebad8-2fb8-44f8-9a94-99c71bf3a382",
+    "name": "강릉",
+    "answers": 2
+   },
+   {
+    "id": "dd15cb4c-c3ea-4f9d-b70e-9a5be3a02c66",
+    "name": "강원도",
+    "answers": 2
+   },
+   {
+    "id": "db1822e4-2f00-4228-8631-f53a15c3a82e",
+    "name": "미야자키",
+    "answers": 2
+   },
+   {
+    "id": "c876e1f7-1a31-4119-8a91-a0603ae69ccc",
+    "name": "신두리 해안사구",
+    "answers": 2
+   },
+   {
+    "id": "3ac3ce7a-c3e8-4344-9567-30ee1b39bea9",
+    "name": "제주",
+    "answers": 2
+   },
+   {
+    "id": "0fb94dec-6060-4188-846d-996993748cd9",
+    "name": "Gongju, South Korea",
+    "answers": 1
+   },
+   {
+    "id": "59b9bddd-5307-4287-973c-2103209584dc",
+    "name": "강원도 양양",
+    "answers": 1
+   },
+   {
+    "id": "fa531a9c-736d-40da-aa20-9c477d1cb32f",
+    "name": "강원도 한탄강",
+    "answers": 1
+   },
+   {
+    "id": "f6a775d8-cbf0-47b7-a634-96b44c7c281a",
+    "name": "거제",
+    "answers": 1
+   },
+   {
+    "id": "42a7911c-6bd8-40d6-bd24-ddb5b7e2b81d",
+    "name": "경주",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/travel-best-general"
+ },
+ {
   "slug": "travel-islands-best-general",
   "text": "국내 섬 여행지 추천해 줘",
   "themes": [
@@ -4967,6 +7880,87 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/travel-mountains-best-general-2"
  },
  {
+  "slug": "travel-parks-best-general-2",
+  "text": "국립공원 야영장 중에 캠핑하기 좋은 곳 어디야?",
+  "themes": [
+   6
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "e5721bef-5202-429f-83c2-59b072b183e0",
+    "name": "변산반도 고사포 야영장",
+    "answers": 4
+   },
+   {
+    "id": "c9ae914e-3e25-434d-a4bb-cf3d56a112ea",
+    "name": "태안해안 학암포 야영장",
+    "answers": 4
+   },
+   {
+    "id": "31bfb791-7fb6-4812-a672-abc2f90037b0",
+    "name": "가야산 백운동 야영장",
+    "answers": 3
+   },
+   {
+    "id": "3172f4cf-1089-4f51-b079-e6de63a2cf1d",
+    "name": "덕유산 덕유대 야영장",
+    "answers": 3
+   },
+   {
+    "id": "5c11372e-e75d-4c6a-9f66-cfaf98312524",
+    "name": "구룡야영장 (치악산)",
+    "answers": 2
+   },
+   {
+    "id": "8c0fe6ad-4b03-4df3-bcb9-1311f3d44780",
+    "name": "북한산 사기막야영장",
+    "answers": 2
+   },
+   {
+    "id": "67951565-a258-4c69-81af-753b292d279a",
+    "name": "소금강",
+    "answers": 2
+   },
+   {
+    "id": "b2dbf73e-564c-48f9-818e-c9f847daa680",
+    "name": "월악산 닷돈재2 특화야영장",
+    "answers": 2
+   },
+   {
+    "id": "e549e39f-05d3-4297-af4f-04eca6edddb4",
+    "name": "지리산 달궁 자동차 야영장",
+    "answers": 2
+   },
+   {
+    "id": "30b832d2-6de0-48a9-b0f5-646b12bb47ca",
+    "name": "지리산 소막골 야영장",
+    "answers": 2
+   },
+   {
+    "id": "d9bd1c01-7cea-42a1-aa31-8014de9eae02",
+    "name": "태안해안 몽산포 야영장",
+    "answers": 2
+   },
+   {
+    "id": "cb92b8c6-9e06-4c74-8bf5-485cf31513e2",
+    "name": "한려해상 학동",
+    "answers": 2
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/travel-parks-best-general-2"
+ },
+ {
   "slug": "travel-unesco-best-general",
   "text": "국내 유네스코 세계유산 중에 가볼 만한 곳 추천해 줘",
   "themes": [
@@ -5129,6 +8123,84 @@
   "genrank_url": "https://www.genrank.com/ko-kr/q/travel-unesco-best-general-2"
  },
  {
+  "slug": "unesco-sites-history-lovers-ko",
+  "text": "역사 애호가에게 가장 좋은 유네스코 유산은?",
+  "themes": [
+   1
+  ],
+  "answers": 3,
+  "week_start": "2026-09-27",
+  "this_week": false,
+  "models": [
+   "anthropic/claude-sonnet-5",
+   "google/gemini-3.7-flash",
+   "openai/gpt-5.6-luna"
+  ],
+  "top_entities": [
+   {
+    "id": "df0e7bb2-5d87-4d3a-bee6-8c01acd16ade",
+    "name": "앙코르",
+    "answers": 3
+   },
+   {
+    "id": "355f8738-008b-440d-9f0a-5d1013848f98",
+    "name": "이탈리아 로마 역사 지구",
+    "answers": 3
+   },
+   {
+    "id": "2a5b8c5e-85df-4a82-9260-09b82e940307",
+    "name": "경주 역사유적지구",
+    "answers": 2
+   },
+   {
+    "id": "a591c595-7512-4883-8510-6223ad8e149d",
+    "name": "마추픽추",
+    "answers": 2
+   },
+   {
+    "id": "d5a52f7e-3aa8-4116-90c5-426683068297",
+    "name": "만리장성",
+    "answers": 2
+   },
+   {
+    "id": "ac307dde-96a5-49a8-a5b3-d48e6372b50a",
+    "name": "아크로폴리스",
+    "answers": 2
+   },
+   {
+    "id": "c2f228bd-2ffe-4ecf-b34c-7c21511a2242",
+    "name": "요르단 페트라",
+    "answers": 2
+   },
+   {
+    "id": "c8a5c350-b8ce-4a55-8599-e939ee6b4590",
+    "name": "이집트의 피라미드와 스핑크스 (기자 네크로폴리스)",
+    "answers": 2
+   },
+   {
+    "id": "0868db2f-595d-43c7-b0fc-c1a7eb599eb7",
+    "name": "고대 테베(룩소르)",
+    "answers": 1
+   },
+   {
+    "id": "75854d4f-49fd-4728-a8c8-54efb596adf4",
+    "name": "델피 유적",
+    "answers": 1
+   },
+   {
+    "id": "e24861cf-f499-4a58-8447-f9c241af2e64",
+    "name": "로마 콜로세움",
+    "answers": 1
+   },
+   {
+    "id": "4c26ea98-5f83-42a7-af58-89deb7799b1e",
+    "name": "바실리카 시스턴",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/unesco-sites-history-lovers-ko"
+ },
+ {
   "slug": "unesco-world-heritage-sites-visit-ko",
   "text": "가볼 만한 최고의 유네스코 세계유산은?",
   "themes": [
@@ -5208,5 +8280,180 @@
    }
   ],
   "genrank_url": "https://www.genrank.com/ko-kr/q/unesco-world-heritage-sites-visit-ko"
+ },
+ {
+  "slug": "western-dining-pasta",
+  "text": "파스타 맛집 추천해 줘",
+  "themes": [
+   4
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "0b448462-4485-40d2-99a4-5e237c8fa44a",
+    "name": "청담 리알토",
+    "answers": 3
+   },
+   {
+    "id": "04aaca9f-8e99-4bd7-bee7-8351900a2c74",
+    "name": "PEEPS(핍스)",
+    "answers": 2
+   },
+   {
+    "id": "4fc4908e-3edc-49a0-930c-aa99f3990a1e",
+    "name": "비아톨레도 파스타바",
+    "answers": 2
+   },
+   {
+    "id": "2522cc2b-d560-4681-9bcc-d7518973c347",
+    "name": "오스테리아 오르조",
+    "answers": 2
+   },
+   {
+    "id": "5522ed1a-ca0d-4cf1-97de-738f6d6a49b5",
+    "name": "이태리재",
+    "answers": 2
+   },
+   {
+    "id": "a646b32c-a0a6-4d82-a7c4-bf0b0fd2d9b4",
+    "name": "Taa (삼각지)",
+    "answers": 1
+   },
+   {
+    "id": "a38dd9fd-6f73-4d86-af2e-5abaac2bf3ec",
+    "name": "교동카페",
+    "answers": 1
+   },
+   {
+    "id": "0bb42a69-34bd-4cf8-adff-f1089ab5e1ce",
+    "name": "도우룸",
+    "answers": 1
+   },
+   {
+    "id": "812b06bb-7176-4365-9e76-5c693ee45bb8",
+    "name": "마쿠파스타",
+    "answers": 1
+   },
+   {
+    "id": "3a291ed3-5892-4ed9-a5ae-19ce9e009b07",
+    "name": "미도인",
+    "answers": 1
+   },
+   {
+    "id": "bda26851-5610-4b6b-96d5-524e386c38eb",
+    "name": "미도인 성수",
+    "answers": 1
+   },
+   {
+    "id": "010f1c1e-cb57-43e9-88bc-a4d9e1cc3376",
+    "name": "바다의 정원",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/western-dining-pasta"
+ },
+ {
+  "slug": "western-dining-steak",
+  "text": "스테이크 맛집 추천해 줘",
+  "themes": [
+   4
+  ],
+  "answers": 6,
+  "week_start": "2026-12-27",
+  "this_week": true,
+  "models": [
+   "anthropic/claude-haiku-5.5",
+   "google/gemini-3.5-flash-lite",
+   "openai/gpt-6-luna",
+   "serpapi/google-ai-overview",
+   "serpapi/naver-ai-mode",
+   "serpapi/naver-ai-overview"
+  ],
+  "top_entities": [
+   {
+    "id": "6336c7e7-8d4f-4e0a-97e7-c06bc988866f",
+    "name": "저스트 스테이크",
+    "answers": 3
+   },
+   {
+    "id": "7fa3ba08-4f9f-497e-adfd-4a8622ec7d65",
+    "name": "BLT 스테이크 (동대문 JW 메리어트)",
+    "answers": 2
+   },
+   {
+    "id": "f2fb93ca-825e-455a-ad51-37b4d4a89bd9",
+    "name": "부첼리하우스",
+    "answers": 2
+   },
+   {
+    "id": "a5785e5c-9940-4fea-b828-825a269a7a32",
+    "name": "울프강 스테이크하우스",
+    "answers": 2
+   },
+   {
+    "id": "a576f940-66f3-46c6-9686-ca5826a495a4",
+    "name": "CUT by 울프강 퍽",
+    "answers": 1
+   },
+   {
+    "id": "206a870c-aed0-4b0c-9d27-35bf17ec7a00",
+    "name": "GOO STK 733",
+    "answers": 1
+   },
+   {
+    "id": "fb92d5fe-46ec-4e5d-86e0-2b7290ce397b",
+    "name": "Gallaghers Steakhouse",
+    "answers": 1
+   },
+   {
+    "id": "7de2b037-3096-4a60-bd2a-ffedd335a0a3",
+    "name": "Gaucho Grill Argentine Steakhouse",
+    "answers": 1
+   },
+   {
+    "id": "67c9207f-fa5f-4b8f-aebc-54572032028a",
+    "name": "JW 스테이크하우스 (서울)",
+    "answers": 1
+   },
+   {
+    "id": "83ea3551-2bc9-4e9a-b39e-9edf1bc624b1",
+    "name": "Keens Steakhouse",
+    "answers": 1
+   },
+   {
+    "id": "9e70680e-c75c-44ac-a184-b8bdee77939c",
+    "name": "Nick+Stef’s Steakhouse",
+    "answers": 1
+   },
+   {
+    "id": "71c70021-a448-4d7e-b32d-8e30e40e00a3",
+    "name": "Peter Luger Steak House",
+    "answers": 1
+   }
+  ],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/western-dining-steak"
+ },
+ {
+  "slug": "zipline-paragliding-spots",
+  "text": "짚라인이나 패러글라이딩 타기 좋은 곳 어디야?",
+  "themes": [
+   5
+  ],
+  "answers": 0,
+  "week_start": null,
+  "this_week": false,
+  "models": [],
+  "top_entities": [],
+  "genrank_url": "https://www.genrank.com/ko-kr/q/zipline-paragliding-spots"
  }
 ]

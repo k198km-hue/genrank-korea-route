@@ -337,7 +337,7 @@
         st = Math.max(st, 900);
         if (prev && lg) st = Math.max(st, prev._end + lg[2]);
         pick = { s: s, st: st, lg: lg };
-        if (blockStay && s.id === blockStay.id) break;
+        break;   // candidates are sorted best-first: the first valid stay is the best stay
       }
       if (pick) {
         var en = pick.st + 20;

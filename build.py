@@ -113,8 +113,8 @@ UI = {
  "finding_repro_h": "다시 세어 보기 (재현)", "notfound_h": "찾는 페이지가 없습니다", "notfound_p": "주소를 다시 확인하시거나 첫 화면으로 돌아가세요.",
  "about_k": "안내", "about_h": "이 서비스는 무엇이고, 무엇을 하지 않는가", "about_lede": "「열 가지 한국」은 외국인이 한국 여행 코스를 짤 때 AI 6곳(GenRank.com)의 추천을 근거로 쓰되, 그 추천이 ‘외국인으로서 실제로 예약·통화할 수 있는지’의 빈칸을 공공데이터와 전화·통역 카드로 채우는 무료 정적 웹사이트입니다.",
  "about_how_h": "코스가 나오는 산식", "about_how_1": "테마별 가중치 w(장소, 테마) = 그 테마 질문들의 AI 답변 348건 중 그 장소를 답으로 꼽은 답변 수 ÷ 그 테마의 최댓값(0~1).",
- "about_how_2": "사용자 배분 pct(10테마, 합계 100%로 환산)로 슬롯(days×3)을 최대잔여법으로 배정합니다. 하루 3칸은 테마가 겹치지 않게 라운드로빈으로 펼칩니다.",
- "about_how_3": "하루 안에서 장소를 고를 때는 그날 이미 고른 곳과의 직선거리(35km 이내 그대로, 90km 이내 0.35배, 밖 0.12배)로 가깝고 근거가 강한 곳을 먼저 고릅니다.",
+ "about_how_2": "사용자 배분 pct(10테마, 합계 100%로 환산)로 권역과 날짜 블록을 먼저 고릅니다. 한 날은 한 구역(zone) 안에서만 움직이고, 섬(제주·울릉도·남해안)은 통째 블록으로만 넣습니다. 날마다 오전·점심·오후·숙소·저녁 슬롯을 시간표(체크인 15시 이후, 체크아웃 11시 이전, 22:30 전 종료)에 맞춰 채웁니다.",
+ "about_how_3": "장소 점수 = Σ(테마 % × 장소의 테마 가중치). GenRank AI 추천은 답변 언급으로 잰 가중치(0~1)를, 확충한 OpenStreetMap 로컬 장소는 업종 적합도(최대 0.30)를 씁니다. 같은 구역에서 연속 이동이 45분을 넘으면 넣지 않고, 확인된 영업시간 밖이면 그 슬롯에서 뺍니다. 이동 줄에는 직선거리 기준 도보/대중교통 추정 시간을 적습니다.",
  "about_how_4": "‘AI 1등 피하기’를 켜면 6개 AI 중 5개 이상이 한 질문에서 똑같이 꼽은 ‘AI 만장일치’ 장소를 뺍니다. 이는 품질 순위가 아니라 ‘이 코스’의 정렬 기준입니다.",
  "about_sources_h": "데이터와 라이선스", "th_data": "데이터", "th_what": "무엇", "th_link": "링크",
  "src_genrank_row": "한국어 질문 67개(이번 주 58개) · AI 답변 376건(이번 주 348건) · 카테고리 순위 17개",
@@ -128,7 +128,9 @@ UI = {
  "about_limit_3": "좋아요는 서버에 쌓이지 않고 내 브라우저에만 저장됩니다. 가짜 ‘N명 좋아요’를 만들지 않았고, 공유 링크로도 좋아요 수 집계는 하지 않습니다.",
  "about_limit_4": "이동 거리·시간은 직선거리 추정입니다. 실제 길찾기는 카카오맵·네이버지도·구글지도 링크로 넘깁니다.",
  "about_limit_5": "GenRank.com 측정은 주 1회 갱신(2026-12-27 주). AI 언급 횟수는 품질·판매 순위가 아닙니다.",
- "about_limit_6": "농어촌 마을의 대표전화번호·프로그램은 공공데이터 기준일(2026-09-22)의 값이라 바뀌었을 수 있습니다. 전화 전에 마을 페이지에서 확인하세요.",
+ "about_limit_6": "농어촌 마을의 대표전화번호·프로그램은 공공데이터 기준일(2026-09-22)의 값이라 바뀌었을 수 있습니다. 전화 전에 마을 페이지에서 확인하세요. OpenStreetMap 로컬 장소의 영업시간·전화·홈페이지는 지도 기여자가 적은 태그라 실제와 다를 수 있습니다.",
+ "src_local_row": "한국 실제 장소 — 상호·주소·전화·홈페이지·영업시간·좌표(OpenStreetMap 기여자 태그, ODbL). 상호·주소·전화·홈페이지가 기록된 곳만 구역별 상한 안에서 골랐습니다.",
+ "about_local_h": "한국 실제 장소 확충 (Local verified)",
  "about_ai_h": "AI 도구와 제작", "about_ai_1": "히어로 배경영상(10번 테마, 8초 무음)은 이미지 생성 → 영상 생성 AI 도구로 자사 제작했습니다(저작권 0건, 외부 스톡 없음).",
  "about_ai_2": "화면·문장·코드·테스트는 AI 어시스턴트(아이비)가 작성했고, 숫자·링크는 GenRank.com API v2 실제 응답과 공공데이터로 검증했습니다.",
  "about_ai_3": "출처 표기: GenRank.com · 공공데이터포털(한국농어촌공사) · © OpenStreetMap contributors (ODbL) · Pretendard (SIL OFL 1.1).",
@@ -220,8 +222,8 @@ UI = {
  "finding_repro_h": "Count it again (reproduce)", "notfound_h": "Page not found", "notfound_p": "Check the address or go back to the home page.",
  "about_k": "About", "about_h": "What this service is — and what it does not do", "about_lede": "Ten Flavors is a free static website that uses six AI models' recommendations (GenRank.com) as the evidence for a Korea itinerary, then fills the gap with public data and call cards: can a foreigner actually book and talk on the phone?",
  "about_how_h": "How the route is calculated", "about_how_1": "Weight w(place, theme) = number of AI answers (out of this theme's answers) that named the place ÷ the theme's maximum (0–1).",
- "about_how_2": "Your percentages pct (rescaled to 100%) fill days×3 slots by the largest-remainder method; each day's three slots are dealt round-robin so themes do not pile up on one day.",
- "about_how_3": "Within a day, places are picked with a distance factor to the places already chosen (within 35 km ×1, within 90 km ×0.35, beyond ×0.12): close and well-evidenced first.",
+ "about_how_2": "Your percentages pct (rescaled to 100%) first pick the regions and day blocks. Each day stays inside one zone, and islands (Jeju, Ulleungdo, the south coast) only come as whole blocks. Each day is filled on a timetable: morning, lunch, afternoon, stay, dinner — check-in from 15:00, check-out by 11:00, day ends before 22:30.",
+ "about_how_3": "Place score = Σ(theme % × theme weight). GenRank AI picks carry a weight measured from answer mentions (0–1); the added OpenStreetMap local places carry a category fit (max 0.30). A leg over 45 minutes inside a zone is skipped, and a slot is dropped when it falls outside a verified opening time. Travel lines show walking/transit estimates from straight-line distance.",
  "about_how_4": "‘Skip the AI #1s’ removes places that 5 of 6 AIs named together in one question. That is a sorting rule for this route, not a quality ranking.",
  "about_sources_h": "Data and licences", "th_data": "Data", "th_what": "What", "th_link": "Link",
  "src_genrank_row": "67 Korean questions (58 this week) · 376 AI answers (348 this week) · 17 category rankings",
@@ -235,7 +237,9 @@ UI = {
  "about_limit_3": "Likes do not accumulate on a server; they are stored in your browser only. We did not invent a ‘N people liked’ count and do not count likes across share links.",
  "about_limit_4": "Travel distances/times are straight-line estimates. Real directions are handed to Kakao Map, Naver Map and Google Maps links.",
  "about_limit_5": "GenRank.com measurements refresh weekly (week of 2026-12-27). AI mention counts are not quality or sales rankings.",
- "about_limit_6": "Rural village phone numbers and programmes come from public data with a reference date of 2026-09-22 and may have changed — check before calling.",
+ "about_limit_6": "Rural village phone numbers and programmes come from public data with a reference date of 2026-09-22 and may have changed — check before calling. Opening hours, phones and websites of OpenStreetMap local places are contributor tags and may differ from reality.",
+ "src_local_row": "Real Korean places — name, address, phone, website, opening hours and coordinates from OpenStreetMap contributors (ODbL). Only entries with a name/address/phone/website are kept, under a per-zone cap.",
+ "about_local_h": "Real Korean places added (Local verified)",
  "about_ai_h": "AI tools and production", "about_ai_1": "The hero background video (theme 10, 8 s, silent) was generated in-house with an image-generation then a video-generation AI tool (no third-party stock, no rights issues).",
  "about_ai_2": "The interface, copy, code and tests were written by an AI assistant and verified against real GenRank.com API v2 responses and public data.",
  "about_ai_3": "Credits: GenRank.com · Public Data Portal (Korea Rural Community Corporation) · © OpenStreetMap contributors (ODbL) · Pretendard (SIL OFL 1.1).",
@@ -360,7 +364,7 @@ UI["ko"].update({
  "g_src_h": "출처 (2026-12-31 확인)",
  "g_src_note": "가격·요금·지원 범위는 기관 공식 안내를, 일부 보도 수치는 출처를 함께 적었습니다. 제도가 바뀌면 이 표가 낡을 수 있습니다.",
  "img_credit_h": "장소 사진 출처와 라이선스",
- "img_credit_note": "장소 사진은 Wikimedia Commons 의 자유 라이선스 사진(무료 확인)이고, 실제 장소 사진이 없으면 'Representative photo'(테마 대표 사진)로 표기했습니다. 실제 사진은 출처·저자를, 대표 사진은 라이선스를 적었습니다.",
+ "img_credit_note": "장소 사진은 Wikimedia Commons 의 자유 라이선스 사진 중 2026-12-31 눈으로 검수한 것만 씁니다(장소 일치·한국 확인). 맞는 실제 사진이 없으면 해외 사진을 대신 붙이지 않고, 장소 이름과 지역을 새긴 타이포 카드를 'Representative photo · typographic card (not a photo of this place)' 로 정직하게 표기합니다. 농어촌 마을은 모두 타이포 카드입니다.",
 })
 
 UI["en"]["nav_guide"] = "Getting around"
@@ -462,7 +466,7 @@ UI["en"].update({
  "g_src_h": "Sources (checked 2026-12-31)",
  "g_src_note": "Prices, fares and coverage come from official pages; where a figure is from reporting it is named. This page can go stale when rules change.",
  "img_credit_h": "Place photo credits and licences",
- "img_credit_note": "Place photos are free-licence photos from Wikimedia Commons. Where no photo of the actual place exists, the thumbnail says 'Representative photo' (a theme photo) and names its licence; actual photos name the author and licence.",
+ "img_credit_note": "Photos are free-licence Wikimedia Commons images that passed a visual check on 2026-12-31 (same place, in Korea). Where no matching real photo exists we do not substitute a foreign photo: we draw a typographic card with the place name and region, labelled 'Representative photo · typographic card (not a photo of this place)'. Every rural village uses such a card.",
 })
 
 def now_kst() -> str:
@@ -496,13 +500,19 @@ class Site:
         self.findings = self.snap["findings"]
         self.default_pct = {int(k): v for k, v in self.cfg["default_preset"]["pct"].items()}
         self.geo = json.loads((ROOT / "data" / "geocode.json").read_text(encoding="utf-8"))
-        self.place_by_id = {p["id"]: p for p in self.places_raw}
-        self.place_by_slug = {p["slug"]: p for p in self.places_raw}
+        # 2026-12-31 확충: OpenStreetMap 로컬 장소(local_places.json) — AI 추천과 정직하게 구분한다
+        snap_dir = SNAP_ROOT / self.week
+        lp = snap_dir / "local_places.json"
+        self.local_raw = json.loads(lp.read_text(encoding="utf-8")) if lp.exists() else []
+        self.places_all_raw = self.places_raw + self.local_raw
+        self.local_slugs = {p["slug"] for p in self.local_raw}
+        self.place_by_id = {p["id"]: p for p in self.places_all_raw}
+        self.place_by_slug = {p["slug"]: p for p in self.places_all_raw}
         self.q_by_slug = {q["slug"]: q for q in self.questions_raw}
         self.village_by_id = {v["id"]: v for v in self.villages_raw}
         # 동선 엔진(2026-12-31 재설계): 권역·구역·영업시간 메타
         self.regions, self.place_meta = planner.load_config(ROOT)
-        self.places, self.villages = planner.enrich(self.places_raw, self.villages_raw, self.regions, self.place_meta)
+        self.places, self.villages = planner.enrich(self.places_all_raw, self.villages_raw, self.regions, self.place_meta)
         self.place_m = {p["id"]: p for p in self.places}
         self.village_m = {v["id"]: v for v in self.villages}
         self.villages_by_anchor = {}
@@ -522,6 +532,67 @@ class Site:
         # 장소 썸네일(2026-12-31): Wikimedia Commons 자유 라이선스 실제 사진 + 테마 대표 사진
         img_path = ROOT / "data" / "place_images.json"
         self.images = json.loads(img_path.read_text(encoding="utf-8")) if img_path.exists() else {"places": {}, "villages": {}, "reps": {}}
+
+        # 발견 숫자를 UI 문장에 반영(하드코딩된 예전 숫자를 실제 findings 값으로 치환)
+        self._localize_ui_numbers()
+        # 지도(Leaflet) 설정
+        self.map_tile = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        self.map_attrib = "&copy; OpenStreetMap contributors"
+
+    def _localize_ui_numbers(self):
+        f = self.findings
+        qt, at = f["questions_this_week"], f["answers_this_week"]
+        qT, aT = f["questions_total"], f["answers_total"]
+        qo, qz = f["questions_old_week"], f["questions_zero"]
+        aOld = aT - at
+        fo, fex = f["foreigner_answers"], f["foreigner_answers_ex_foreign_question"]
+        resv = f["reservation_answers"]
+        reps = {
+            "ko": [("질문 58개", f"질문 {qt}개"), ("답변 348건", f"답변 {at}건"), ("답변 348개", f"답변 {at}개"),
+                   ("348건", f"{at}건"), ("58개", f"{qt}개"), ("질문 67개", f"질문 {qT}개"), ("67개", f"{qT}개"),
+                   ("376건", f"{aT}건"), ("6개는", f"{qo}개는"), ("3개는", f"{qz}개는"), ("답변 23건", f"답변 {aOld}건"),
+                   ("103건", f"{resv}건"), ("13건", f"{fo}건"), ("6건이", f"{fex}건이"), ("‘외국인’ 16건", f"‘외국인’ {f['overall']['terms']['foreigner']['answers']}건")],
+            "en": [("58 Korean", f"{qt} Korean"), ("348 AI", f"{at} AI"), ("348 answers", f"{at} answers"),
+                   ("58 questions", f"{qt} questions"), ("67 questions", f"{qT} questions"), ("67 Korean", f"{qT} Korean"),
+                   ("376 AI", f"{aT} AI"), ("376 answers", f"{aT} answers"), ("6 were not run", f"{qo} were not run"),
+                   ("3 had no answers", f"{qz} had no answers"), ("23 answers", f"{aOld} answers"),
+                   ("‘foreigner’ 16", f"‘foreigner’ {f['overall']['terms']['foreigner']['answers']}"), ("0 of 348", f"0 of {at}")],
+        }
+        def walk(o, rr):
+            if isinstance(o, str):
+                for a, b in rr:
+                    o = o.replace(a, b)
+                return o
+            if isinstance(o, list):
+                return [walk(x, rr) for x in o]
+            if isinstance(o, dict):
+                return {k: walk(v, rr) for k, v in o.items()}
+            return o
+        for lang in ("ko", "en"):
+            UI[lang] = walk(UI[lang], reps[lang])
+        # 2026-12-31 확충 UI 키
+        UI["ko"].update({
+            "local_tag": "한국 실제 장소 · Local verified", "local_src": "OpenStreetMap(ODbL) 현지 태그",
+            "local_official": "한국 공식 데이터 / Local verified", "local_block_h": "한국 실제 장소 (로컬 검증 · OpenStreetMap)",
+            "local_block_sub": "GenRank AI 추천과 섞지 않고 따로 둡니다. OpenStreetMap 에 상호·주소·전화·홈페이지가 적힌 한국의 실제 식당·카페·바·명소·박물관·공원·호텔입니다. 출처: © OpenStreetMap contributors (ODbL)",
+            "local_osm_hours": "OSM 영업시간", "local_phone": "전화", "local_website": "홈페이지", "local_osm_link": "OpenStreetMap에서 보기 ↗",
+            "local_grade": "Locally verified", "local_place_k": "한국 실제 장소 · Local verified",
+            "local_info_h": "장소 정보 · 출처 (OpenStreetMap)",
+            "map_h": "동선 지도", "map_sub": "색 핀은 DAY 별 순서입니다. 핀을 누르면 아래 일정 카드로 이동하고, 선은 그날의 이동 순서를 잇습니다. 지도 타일 © OpenStreetMap contributors.",
+            "map_all": "전체", "map_zoom_hint": "지도를 크게 보려면 핀치·스크롤",
+            "local_note_about": "로컬 장소는 OpenStreetMap(ODbL)의 상호·주소·전화·홈페이지·영업시간 태그가 있는 곳만 골랐고, 테마 점수는 AI 추천이 아니라 업종에 따른 분류 적합도입니다(최대 0.30). 영업시간은 OSM 원문 태그를 그대로 보여 주며 바뀌었을 수 있습니다.",
+        })
+        UI["en"].update({
+            "local_tag": "Local verified · OpenStreetMap", "local_src": "OpenStreetMap (ODbL) local tags",
+            "local_official": "Official Korean data / Local verified", "local_block_h": "Real Korean places (local verified · OpenStreetMap)",
+            "local_block_sub": "Kept apart from the GenRank AI picks. Real Korean restaurants, cafés, bars, sights, museums, parks and hotels that carry a name, address, phone or website in OpenStreetMap. Source: © OpenStreetMap contributors (ODbL)",
+            "local_osm_hours": "OSM opening hours", "local_phone": "Phone", "local_website": "Website", "local_osm_link": "View on OpenStreetMap ↗",
+            "local_grade": "Locally verified", "local_place_k": "Real Korean place · Local verified",
+            "local_info_h": "Place details & source (OpenStreetMap)",
+            "map_h": "Route map", "map_sub": "Colour pins are in DAY order. Tap a pin to jump to its timeline card; the line joins that day's stops. Map tiles © OpenStreetMap contributors.",
+            "map_all": "All days", "map_zoom_hint": "Pinch or scroll to zoom",
+            "local_note_about": "Local places are OpenStreetMap (ODbL) entries that carry a name, address, phone, website or opening-hours tag. Their theme score is a category fit, not an AI recommendation (max 0.30). Opening hours are shown as the raw OSM tag and may have changed.",
+        })
 
     # ── helpers ──────────────────────────────────────────────────
     def _load_categories(self):
@@ -556,7 +627,8 @@ class Site:
 
     def theme_for_place(self, p: dict) -> int:
         # 첫 번째(가장 강한) 테마
-        return max(p["theme_ids"], key=lambda tid: p["w"].get(str(tid), 0))
+        tids = p.get("theme_ids") or [1]
+        return max(tids, key=lambda tid: p["w"].get(str(tid), 0))
 
     def img_info(self, rec: dict | None, lang: str, alt: str) -> dict | None:
         """place_images.json 기록 → 화면용 썸네일 정보(루트 기준 상대경로·표기·출처)."""
@@ -568,8 +640,8 @@ class Site:
             who = who if len(who) <= 30 else who[:29] + "…"
             short = f"{who} · {lic}"
         else:
-            short = f"{UI[lang]['hp']['rep_photo']} · {lic}"
-        return {"src": rec["src"], "kind": rec.get("kind", "representative"), "alt": alt,
+            short = f"{UI[lang]['hp']['rep_photo']} · typographic card"
+        return {"src": rec["src"], "kind": rec.get("kind", "card"), "alt": alt,
                 "short": short, "source_url": rec.get("source_url", ""), "license": lic, "author": rec.get("author", "")}
 
     def transfer_text(self, d: dict, lang: str) -> str:
@@ -604,7 +676,9 @@ class Site:
                         tid = self.theme_for_place(p)
                         base["place"] = p
                         base["theme"] = tmap[tid]
-                        base["hit"] = p["theme_hits"].get(str(tid))
+                        base["source"] = p.get("source") or ("osm" if p["slug"] in self.local_slugs else "genrank")
+                        base["cat_label"] = self.local_cat_label(p.get("category", ""), lang) if base["source"] == "osm" else ""
+                        base["hit"] = (p.get("theme_hits") or {}).get(str(tid))
                         base["quote_model_short"] = short_model(p.get("quote_model", ""))
                         alt = p["name_en"] if (lang == "en" and p.get("name_en")) else p["name"]
                         base["img"] = self.img_info(self.images["places"].get(p["slug"]), lang, alt)
@@ -641,7 +715,8 @@ class Site:
     def planner_payload(self, lang: str = "en") -> dict:
         ui = UI[lang]
         return {
-            "ui": {k: ui[k] for k in ("notes", "mode", "role", "hp", "village_tag", "village_public", "call_card_link", "call_now", "open_call_card", "unanimous_badge", "evidence_k", "evidence_k2", "day_n", "week_short", "default_course_note", "hero_cap")},
+            "ui": {k: ui[k] for k in ("notes", "mode", "role", "hp", "village_tag", "village_public", "call_card_link", "call_now", "open_call_card", "unanimous_badge", "evidence_k", "evidence_k2", "day_n", "week_short", "default_course_note", "hero_cap", "local_official", "local_src", "local_osm_hours", "local_phone", "local_website", "map_all")},
+            "map_tile": self.map_tile, "map_attrib": self.map_attrib,
             "week_start": self.week_start,
             "default_pct": {str(k): v for k, v in self.default_pct.items()},
             "themes": [
@@ -653,7 +728,10 @@ class Site:
                 dict({k: p.get(k) for k in ("id", "slug", "name", "name_en", "theme_ids", "w", "unanimous", "mention_answers",
                                             "rank", "rank_category", "theme_hits", "genrank_url", "quote", "quote_model",
                                             "lat", "lon", "sido_ko", "sido_en", "zone", "kind", "duration", "hours",
-                                            "hours_note_ko", "hours_note_en")},
+                                            "hours_note_ko", "hours_note_en", "source", "category", "address", "district",
+                                            "phone", "website", "opening_hours", "osm_url")},
+                     source=(p.get("source") or ("osm" if p["slug"] in self.local_slugs else "genrank")),
+                     mention_answers=p.get("mention_answers", 0),
                      img=self.img_info(self.images["places"].get(p["slug"]), lang,
                                        p["name_en"] if (lang == "en" and p.get("name_en")) else p["name"]))
                 for p in self.places
@@ -794,6 +872,9 @@ class Site:
         for f in (ROOT / "static").iterdir():
             if f.is_file():
                 shutil.copy2(f, out / f.name)
+        lf = ROOT / "static" / "leaflet"
+        if lf.exists():
+            shutil.copytree(lf, out / "leaflet", dirs_exist_ok=True)
         for name in ("hero.webm", "hero.mp4", "hero-480.webm", "hero-480.mp4", "hero-poster.webp", "hero-poster-480.webp"):
             shutil.copy2(ROOT / "assets" / name, out / name)
         for n in (2, 3, 4):   # 히어로 회전 클립(서울 야경 · 설악산 · 야시장)
@@ -832,11 +913,14 @@ class Site:
                     if st["kind"] == "note" or not st.get("place"):
                         continue
                     p = st["place"]
-                    h = st["hit"]
+                    h = st.get("hit")
+                    is_loc = (p.get("source") == "osm")
                     why_rows.append({
                         "slug": p["slug"], "name": p["name"], "theme": st["theme"]["name"],
-                        "evidence": (f"{h['answers']}/{h['of']} 답변 · {h['pct']}%" if lang == "ko" else f"{h['answers']}/{h['of']} answers · {h['pct']}%"),
-                        "genrank_url": p["genrank_url"],
+                        "evidence": ((f"{h['answers']}/{h['of']} 답변 · {h['pct']}%" if lang == "ko" else f"{h['answers']}/{h['of']} answers · {h['pct']}%") if h else
+                                     (ui.get("local_tag", "Local verified") if is_loc else "")),
+                        "genrank_url": p.get("genrank_url") or p.get("osm_url") or "",
+                        "src_label": ("OpenStreetMap ↗" if is_loc else "GenRank.com ↗"),
                     })
             ctx = self.base_ctx(
                 lang, root, alt, title, desc, self.abs(prefix), SITE + og,
@@ -883,8 +967,16 @@ class Site:
                 desc = (f"GenRank.com 2026-12-27 주 측정. {th['desc']} 질문 {len(qs)}개·답변 {th['answers']}건 근거. 출처: GenRank.com" if lang == "ko"
                         else f"GenRank.com measurement week 2026-12-27. {th['desc']} {len(qs)} questions · {th['answers']} answers. Source: GenRank.com")
                 og = self.make_og(f"og/theme-{tid}-{lang}.jpg", f"{ui['theme_n']} {tid} · {ui['status_label'][th['status']]}", th["name"], th["desc"])
+                local_list = []
+                for p in self.places:
+                    if p.get("source") != "osm" or str(tid) not in (p.get("w") or {}):
+                        continue
+                    local_list.append({"slug": p["slug"], "name": p["name"], "name_en": p.get("name_en", ""), "place": p,
+                                       "w": p["w"][str(tid)], "cat": self.local_cat_label(p.get("category", ""), lang)})
+                local_list.sort(key=lambda x: (-x["w"], x["place"].get("local_score", 0), x["name"]))
                 ctx = self.base_ctx(lang, root, alt, title, desc, self.abs(f"{prefix}theme/{tid}/"), SITE + og,
-                                    theme=th, places=places, questions=qs, categories=cats,
+                                    theme=th, places=places, questions=qs, categories=cats, local_places=local_list[:80],
+                                    local_total=len(local_list),
                                     products=self.products if tid == 7 else None, body_class="page-theme")
                 ctx["jsonld"] = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": th["name"],
                                             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": p["name"], "url": self.abs(f"place/{p['slug']}/")} for i, p in enumerate(places[:10])]}, ensure_ascii=False)
@@ -895,39 +987,65 @@ class Site:
     def build_places(self):
         for lang in ("ko", "en"):
             prefix = "" if lang == "en" else "ko/"
-            for p in self.places_raw:
+            for p in self.places_all_raw:
+                is_local = p["slug"] in self.local_slugs
                 tid = self.theme_for_place(p)
                 th = self.theme(tid, lang)
                 ui = UI[lang]
                 root = "../../" if lang == "en" else "../../../"
                 alt = f"../../ko/place/{p['slug']}/" if lang == "en" else f"../../../place/{p['slug']}/"
-                hit = p["theme_hits"][str(tid)]
-                hits = []
-                for h in p["hits"]:
-                    q = self.q_by_slug[h["q"]]
-                    hits.append({"q": h["q"], "text": q["text"], "answers": h["answers"], "of": h["of"], "week": q["week_start"], "this_week": q["this_week"]})
-                p2 = dict(p)
-                p2["hits"] = hits
-                p2["quote_model_short"] = short_model(p.get("quote_model", ""))
-                villages = self.villages_by_anchor.get(p["id"], []) if tid == 6 else []
-                cat_name = ""
-                if p.get("rank_category") and p["rank_category"] in self.categories:
-                    c = self.categories[p["rank_category"]]
-                    cat_name = c["name_ko"] if lang == "ko" else (c["name_en"] or c["name_ko"])
-                nm = p["name"] + (f" ({p['name_en']})" if lang == "en" and p["name_en"] else "")
-                title = (f"{p['name']}{' — ' + p['name_en'] if p['name_en'] else ''} — {th['name']} · AI 답변 {hit['answers']}/{hit['of']} | {ui['site_name']}" if lang == "ko"
-                         else f"{p['name_en'] or p['name']} — {th['name']} · {hit['answers']}/{hit['of']} AI answers | {ui['site_name']}")
-                desc = (f"GenRank.com 2026-12-27 주 측정. {th['name']} 테마에서 AI 답변 {hit['answers']}/{hit['of']}건({hit['pct']}%)이 꼽은 {p['name']}. 근거 질문·원문·지도·전화·1330 카드. 출처: GenRank.com" if lang == "ko"
-                        else f"GenRank.com week 2026-12-27: {p['name_en'] or p['name']} named in {hit['answers']}/{hit['of']} AI answers ({hit['pct']}%) for {th['name']}. Evidence, maps, call card.")
-                og = self.make_og(f"og/place-{p['slug']}-{lang}.jpg", f"{th['name']} · {ui['evidence_k']} {hit['answers']}/{hit['of']}", nm, f"{hit['pct']}% · GenRank.com 2026-12-27")
+                nm = p["name"] + (f" ({p['name_en']})" if lang == "en" and p.get("name_en") else "")
+                catname = self.local_cat_label(p.get("category", ""), lang) if is_local else ""
+                if not is_local:
+                    hit = p["theme_hits"][str(tid)]
+                    hits = []
+                    for h in p["hits"]:
+                        q = self.q_by_slug[h["q"]]
+                        hits.append({"q": h["q"], "text": q["text"], "answers": h["answers"], "of": h["of"], "week": q["week_start"], "this_week": q["this_week"]})
+                    p2 = dict(p)
+                    p2["hits"] = hits
+                    p2["quote_model_short"] = short_model(p.get("quote_model", ""))
+                    p2["source"] = "genrank"
+                    title = (f"{p['name']}{' — ' + p['name_en'] if p['name_en'] else ''} — {th['name']} · AI 답변 {hit['answers']}/{hit['of']} | {ui['site_name']}" if lang == "ko"
+                             else f"{p['name_en'] or p['name']} — {th['name']} · {hit['answers']}/{hit['of']} AI answers | {ui['site_name']}")
+                    desc = (f"GenRank.com 2026-12-27 주 측정. {th['name']} 테마에서 AI 답변 {hit['answers']}/{hit['of']}건({hit['pct']}%)이 꼽은 {p['name']}. 근거 질문·원문·지도·전화·1330 카드. 출처: GenRank.com" if lang == "ko"
+                            else f"GenRank.com week 2026-12-27: {p['name_en'] or p['name']} named in {hit['answers']}/{hit['of']} AI answers ({hit['pct']}%) for {th['name']}. Evidence, maps, call card.")
+                    og = self.make_og(f"og/place-{p['slug']}-{lang}.jpg", f"{th['name']} · {ui['evidence_k']} {hit['answers']}/{hit['of']}", nm, f"{hit['pct']}% · GenRank.com 2026-12-27")
+                    villages = self.villages_by_anchor.get(p["id"], []) if tid == 6 else []
+                    cat_name = ""
+                    if p.get("rank_category") and p["rank_category"] in self.categories:
+                        c = self.categories[p["rank_category"]]
+                        cat_name = c["name_ko"] if lang == "ko" else (c["name_en"] or c["name_ko"])
+                else:
+                    hit = None
+                    p2 = dict(p)
+                    p2["source"] = "osm"
+                    p2["img"] = self.img_info(self.images["places"].get(p["slug"]), lang, nm)
+                    villages = []
+                    cat_name = ""
+                    title = (f"{p['name']} — {th['name']} · 한국 실제 장소 (OpenStreetMap) | {ui['site_name']}" if lang == "ko"
+                             else f"{p['name_en'] or p['name']} — {th['name']} · Local verified (OpenStreetMap) | {ui['site_name']}")
+                    desc = (f"{p['name']} ({catname}) — {p.get('address') or ''} OpenStreetMap에 기록된 {catname}의 실제 장소. 전화·홈페이지·영업시간 태그와 지도·택시 카드. 한국 공식 데이터 / Local verified." if lang == "ko"
+                            else f"{p['name_en'] or p['name']} ({catname}) — a real Korean place in OpenStreetMap. Local verified: phone, website, opening-hours tags, maps and taxi card.")[:300]
+                    og = self.make_og(f"og/place-{p['slug']}-{lang}.jpg", f"{ui['local_grade']} · {th['name']}", nm, f"{catname} · OpenStreetMap")
                 ctx = self.base_ctx(lang, root, alt, title, desc, self.abs(f"{prefix}place/{p['slug']}/"), SITE + og,
-                                    place=p2, theme=th, hit=hit, villages=villages, category_name=cat_name,
-                                    qurl=lambda slug: f"https://www.genrank.com/ko-kr/q/{slug}", body_class="page-place")
+                                    place=p2, theme=th, hit=hit, villages=villages, category_name=cat_name, local_cat=catname,
+                                    qurl=lambda slug: f"https://www.genrank.com/ko-kr/q/{slug}",
+                                    is_local=is_local, body_class="page-place")
                 ctx["jsonld"] = json.dumps({"@context": "https://schema.org", "@type": "TouristAttraction", "name": p["name"],
-                                            "address": p.get("display_name", ""), "url": self.abs(f"{prefix}place/{p['slug']}/"),
+                                            "address": p.get("display_name", "") or p.get("address", ""), "url": self.abs(f"{prefix}place/{p['slug']}/"),
                                             "geo": ({"@type": "GeoCoordinates", "latitude": p["lat"], "longitude": p["lon"]} if p.get("lat") is not None else None)}, ensure_ascii=False)
                 self.write(f"{prefix}place/{p['slug']}/index.html", self.env.get_template("place.html").render(**ctx))
                 self.log_meta(f"/{prefix}place/{p['slug']}/", title, desc, og)
+
+    def local_cat_label(self, cat: str, lang: str) -> str:
+        ko = {"restaurant": "음식점", "bakery": "빵집", "cafe": "카페", "bar": "바·펍", "museum": "박물관", "gallery": "미술관",
+              "heritage": "유적·궁궐", "attraction": "명소", "park": "공원", "mall": "쇼핑몰", "themepark": "테마파크",
+              "zoo": "동물원", "aquarium": "아쿠아리움", "stay": "숙소"}
+        en = {"restaurant": "Restaurant", "bakery": "Bakery", "cafe": "Café", "bar": "Bar · pub", "museum": "Museum",
+              "gallery": "Gallery", "heritage": "Heritage site", "attraction": "Attraction", "park": "Park", "mall": "Mall",
+              "themepark": "Theme park", "zoo": "Zoo", "aquarium": "Aquarium", "stay": "Hotel"}
+        return (ko if lang == "ko" else en).get(cat, cat)
 
     # 질문 ───────────────────────────────────────────
     def build_questions(self):
@@ -1046,8 +1164,8 @@ class Site:
                                 body_class="page-call")
             self.write(f"ko/call/{v['id']}/index.html", self.env.get_template("call.html").render(**ctx))
             self.log_meta(f"/ko/call/{v['id']}/", title, desc, og)
-        # 장소 카드
-        for p in self.places_raw:
+        # 장소 카드 (GenRank AI 추천 + OpenStreetMap 로컬 장소 모두)
+        for p in self.places_all_raw:
             tid = self.theme_for_place(p)
             th = self.theme(tid, "ko")
             ko_taxi = f"기사님, {p['name']}으로 가 주세요."
@@ -1058,7 +1176,7 @@ class Site:
             ]
             card = dict(p)
             card["theme"] = th
-            card["sido"] = p.get("sido_ko", "")
+            card["sido"] = p.get("sido_ko", "") or p.get("address", "")
             card["sigungu"] = ""
             title = f"{p['name']} 전화·통역 카드 — 택시·식당 제시 문장과 1330 | {ui['site_name']}"
             desc = f"{p['name']}에서 쓸 한국어 제시 카드(택시·주문·예약 확인)와 큰 글씨 문장, 듣기, 1330 관광통역안내 연결."

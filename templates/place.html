@@ -2,9 +2,34 @@
 {% block content %}
 <article class="page">
   <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.nav_themes }} › <a href="{{ root }}{{ lang_prefix }}theme/{{ theme.id }}/">{{ theme.name }}</a> › {{ place.name }}</p>
-  <p class="kicker">{{ ui.place_k }}</p>
+  <p class="kicker">{% if is_local %}{{ ui.local_place_k }}{% else %}{{ ui.place_k }}{% endif %}</p>
   <h1 class="page__h">{{ place.name }}{% if place.name_en %} <span class="page__en">{{ place.name_en }}</span>{% endif %}</h1>
 
+  {% if is_local %}
+  <p class="statline"><span class="tag tag--local">{{ ui.local_official }}</span> {{ local_cat }}{% if place.address %} · {{ place.address }}{% endif %}</p>
+  {% if place.description %}<p class="lede lede--ink">{{ place.description }}</p>{% endif %}
+  <div class="acts-row">
+    <a class="btn btn--accent" href="{{ root }}ko/call/{{ place.slug }}/">{{ ui.call_card_link }}</a>
+    <a class="btn" href="https://map.naver.com/p/search/{{ place.name|urlencode }}" target="_blank" rel="noopener">네이버지도</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query={{ place.name|urlencode }}" target="_blank" rel="noopener">Google Maps</a>
+    <a class="btn btn--ghost" href="{{ place.osm_url }}" target="_blank" rel="noopener">{{ ui.local_osm_link }}</a>
+  </div>
+  <h2 class="sec-h">{{ ui.local_info_h }}</h2>
+  <table class="ledger">
+    <tbody>
+      <tr><th scope="row">{{ ui.place_k }}</th><td>{{ local_cat }}</td></tr>
+      {% if place.address %}<tr><th scope="row">{{ ui.place_where_h }}</th><td>{{ place.address }}</td></tr>{% endif %}
+      {% if place.phone %}<tr><th scope="row">{{ ui.local_phone }}</th><td><a href="tel:{{ place.phone }}">{{ place.phone }}</a></td></tr>{% endif %}
+      {% if place.website %}<tr><th scope="row">{{ ui.local_website }}</th><td><a href="{{ place.website }}" target="_blank" rel="noopener nofollow">{{ place.website }}</a></td></tr>{% endif %}
+      {% if place.opening_hours %}<tr><th scope="row">{{ ui.local_osm_hours }}</th><td>{{ place.opening_hours }}</td></tr>{% endif %}
+      {% if place.cuisine %}<tr><th scope="row">Cuisine</th><td>{{ place.cuisine }}</td></tr>{% endif %}
+      <tr><th scope="row">{{ ui.src_label }}</th><td><a href="{{ place.osm_url }}" target="_blank" rel="noopener">OpenStreetMap contributors (ODbL)</a></td></tr>
+    </tbody>
+  </table>
+  <p class="honest">{{ ui.local_note_about }}</p>
+  <p class="honest">{{ ui.place_geo_note }}</p>
+  <p class="cta-row"><a class="btn" href="{{ root }}{{ lang_prefix }}theme/{{ theme.id }}/">{{ ui.back_to_theme }} {{ theme.name }}</a> <a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}#course">{{ ui.use_theme }}</a></p>
+  {% else %}
   <p class="statline">{% if place.rank %}{{ category_name }} {{ ui.rank_word }} {{ place.rank }}{% endif %}
   {% if lang == 'ko' %}{{ ui.evidence_k }} {{ hit.answers }}/{{ hit.of }}{{ ui.evidence_k2 }} · {{ ui.evidence_q }} {{ hit.questions }}/{{ hit.questions_of }} · {{ hit.pct }}%{% else %}{{ hit.answers }}/{{ hit.of }} AI answers · {{ hit.questions }}/{{ hit.questions_of }} questions · {{ hit.pct }}%{% endif %}</p>
   {% if place.unanimous %}<p class="note note--warn">{{ ui.unanimous_note }}</p>{% endif %}
@@ -54,5 +79,6 @@
   <p class="honest">{{ ui.place_geo_note }}</p>
   <p class="honest">{{ ui.place_honest }}</p>
   <p class="cta-row"><a class="btn" href="{{ root }}{{ lang_prefix }}theme/{{ theme.id }}/">{{ ui.back_to_theme }} {{ theme.name }}</a> <a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}#course">{{ ui.use_theme }}</a></p>
+  {% endif %}
 </article>
 {% endblock %}

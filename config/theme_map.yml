@@ -37,6 +37,11 @@ themes:
       - cultural-landmarks-must-see-destinations-ko
       - heritage-sites-culturally-significant-ko
       - travel-unesco-best-general-2
+      - travel-attractions-best-general-2
+      - unesco-sites-history-lovers-ko
+      - shopping-best-general-3
+      - shopping-districts-popular-visitors-ko
+      - travel-best-general
 
   - id: 2
     key: future
@@ -70,6 +75,7 @@ themes:
       - national-parks-have-stunning-scenery-ko
       - national-parks-for-autumn-leaves
       - national-parks-for-beginner-hikers
+      - national-parks-wildlife-ko
 
   - id: 4
     key: food
@@ -96,6 +102,14 @@ themes:
       - cafes-best-general-4
       - cafes-best-general-3
       - cafes-best-general-7
+      - chinese-dining-jjajangmyeon
+      - japanese-dining-tonkatsu
+      - western-dining-pasta
+      - western-dining-steak
+      - chinese-dining-dim-sum
+      - japanese-dining-ramen
+      - restaurants-fine-dining-experience-ko
+      - dining-transactional-omakase
 
   - id: 5
     key: experience
@@ -113,6 +127,19 @@ themes:
       - hot-spring-water-parks-kids
       - accommodations-best-hanok-stay
       - cultural-best-general-9
+      - entertainment-best-general-12
+      - sports-best-general-7
+      - zipline-paragliding-spots
+      - places-water-sports-ko
+      - destinations-sports-recreation-ko
+      - locations-outdoor-adventure-ko
+      - cultural-best-general-6
+      - cultural-best-general
+      - cultural-best-general-3
+      - cultural-best-general-4
+      - cultural-best-general-5
+      - cultural-best-general-7
+      - theme-parks-offer-experience-ko
 
   - id: 6
     key: farm
@@ -131,6 +158,14 @@ themes:
       - campsites-best-general
       - campsites-best-general-3
       - islands-relaxing-getaway-ko
+      - travel-parks-best-general-2
+      - campsites-best-general-4
+      - campsites-best-general-5
+      - campsites-best-general-6
+      - beach-destinations-relaxation-ko
+      - korean-surfing-beaches
+      - islands-visit-ko
+      - islands-adventure-travel-ko
     note_ko: "GenRank.com 에는 '농어촌체험' 질문이 없습니다. 대신 한적한 해변·섬·캠핑장 답변을 앵커로 삼고, 반경 30km 안의 농어촌체험휴양마을을 공공데이터포털 「전국농어촌체험휴양마을표준데이터」에서 붙였습니다."
     note_en: "GenRank.com has no rural-experience question. Its quiet-beach, island and campsite answers are the anchors; rural experience villages within 30 km come from the official Public Data Portal dataset."
 
@@ -165,6 +200,11 @@ themes:
       - travel-attractions-best-general-3
       - dining-best-date-dining
       - accommodations-best-pool-villa
+      - cultural-best-general-4
+      - live-music-venues-ko
+      - accommodations-best-hocance
+      - accommodations-best-spa-pension
+      - shopping-districts-popular-visitors-ko
 
   - id: 9
     key: solo
@@ -179,6 +219,12 @@ themes:
       - islands-to-visit-without-a-car
       - accommodations-budget-travelers-ko
       - accommodations-best-general
+      - accommodations-best-hocance
+      - hotels-memorable-stay-ko
+      - accommodations-transactional-hocance
+      - resorts-offer-luxury-experience-ko
+      - accommodations-best-spa-pension
+      - accommodations-transactional-pool-villa
     note_ko: "GenRank.com 에 '혼자 다니기 좋은 여행지' 질문은 없습니다. '차 없이 뚜벅이로 다니기 좋은 섬' 질문은 이번 주 답변이 0건이었고, 답이 있는 '가성비 좋은 숙소'·'가성비 좋은 비즈니스호텔' 두 질문의 숙소만 근거로 씁니다."
     note_en: "GenRank.com has no 'solo travel' question. The car-free islands question returned no answers this week, so only the two value-stay questions are used as evidence."
 
@@ -202,6 +248,11 @@ themes:
       - educational-attractions-families-ko
       - campsites-best-general-2
       - entertainment-best-general-13
+      - shopping-best-general-3
+      - entertainment-best-general-12
+      - theme-parks-offer-experience-ko
+      - campsites-best-general-4
+      - cultural-best-general-3
 
 # 기본 배분 (첫 화면 무입력 기본 코스: 3일 · 첫 방문)
 default_preset:
@@ -257,14 +308,101 @@ exclude_names:
   - 도요코인 신주쿠 가부키초
   - 슈퍼 호텔 신주쿠 니시구치
   - 호텔 리브맥스 신주쿠 이스트
+  - 난지캠핑장
+  - 노을캠핑장
+  - 제주도
+  - 두바이
+  - 싱가포르
+  - 치앙마이
+  - 방콕
+  - 푸꾸옥
+  - 나트랑
+  - 다낭
+  - 코타키나발루
+  - 세부
+  - 괌
+  - 사이판
+  - 보라카이
+  - 독도
+  - 부산
+  - 담양 금성산성 캠핑장
+  - 샤브올데이
+  - 라화쿵푸
+  - 본죽&비빔밥
+  - 한솥도시락
+  - 두찜
+  - 아웃백 스테이크하우스
+  - 갓덴스시
+  - 폴바셋
+  - 테라로사
+  - 느린마을
+  - 담은
+  - One&Only
+  - Maido
+  - 무등산
+  - 강원도 (홍천)
+  - Ansan
+  - 거제
+  - 가평
+  - 아크로폴리스
+  - 고메스퀘어
+  - 강릉
+  - 로운 샤브샤브
+  - 제주 (우도)
+  - 스타벅스
+  - 컴포즈커피
+  - 이디야
+  - 빽다방
+  - 메가커피
+  - 더벤티
+  - 빕스
+  - 뚜레쥬르
+  - 쿠우쿠우
+  - 애슐리 퀸즈
+  - 명륜진사갈비
+  - 탕화쿵푸마라탕
+  - 스시로
+  - 블루보틀
+  - 계룡산
+  - 태백산
+  - 오대산
+  - 소백산
+  - 주왕산
+  - 강원도
+  - 강원도 양양
+  - 경주
+  - 강남
+  - 여의도
+  - 명동
+  - 홍대거리
+  - 성수동
+  - 하와이
+  - 마우이
+  - 앙코르
+  - 부천국제판타스틱영화제
+  - 진해군항제
+  - 청산도
+  - Signiel Seoul
+  - 김밥천국
+  - 파리바게뜨
+  - 투썸플레이스
+  - 교촌치킨
+  - bhc
+  - BBQ
+  - 도미노피자
+  - 서브웨이
+  - 맥도날드
+  - 버거킹
+  - KFC
+  - 롯데리아
 
 # 테마별 후보 상한 (답변 언급 수 상위 N 개체를 후보로 → 좌표 조회 → 상위 M 개 장소 채택)
-candidate_top_n: 16
-places_per_theme: 9
+candidate_top_n: 60
+places_per_theme: 24
 
 # 농어촌(테마 6): GenRank 앵커 좌표 반경(km) 안의 마을
 village_radius_km: 30
-villages_per_anchor: 3
+villages_per_anchor: 5
 # 2026-12-31: 구역별 보강 — 농어촌 100% 코스가 어느 권역에서도 나오도록 구역 대표 장소 반경 35km 안 마을을 구역마다 3곳까지
-village_radius_zone_km: 35
-villages_per_zone: 3
+village_radius_zone_km: 45
+villages_per_zone: 8

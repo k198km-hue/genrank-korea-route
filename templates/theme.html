@@ -27,6 +27,21 @@
   </ol>
   {% endif %}
 
+  {% if local_places %}
+  <h2 class="sec-h">{{ ui.local_block_h }} <span class="sec-count">({{ local_total }})</span></h2>
+  <p class="sec-sub">{{ ui.local_block_sub }}</p>
+  <ol class="plist plist--local">
+    {% for p in local_places %}
+    <li class="plist__item">
+      <a href="{{ root }}{{ lang_prefix }}place/{{ p.slug }}/"><span class="plist__n">{{ loop.index }}</span><span class="plist__name">{{ p.name }}</span>{% if p.name_en %}<span class="plist__en">{{ p.name_en }}</span>{% endif %}</a>
+      <span class="plist__w">{{ p.cat }}{% if p.place.address %} · {{ p.place.address }}{% endif %}</span>
+      <span class="badge badge--local">{{ ui.local_grade }}</span>
+      <span class="plist__src"><a href="{{ p.place.osm_url }}" target="_blank" rel="noopener">OSM ↗</a></span>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
   {% if theme.id == 7 and products %}
   <h2 class="sec-h">{{ ui.products_h }}</h2>
   <p class="sec-sub">{{ ui.products_sub }}</p>

@@ -23,8 +23,8 @@ regions:
     transit_en: "Metropolitan rail about 05:30–24:00."
   gangwon:
     order: 2
-    name_ko: 강원 (설악산 · 속초)
-    name_en: Gangwon (Seoraksan · Sokcho)
+    name_ko: "강원 (설악산 · 속초 · 평창 · 춘천)"
+    name_en: "Gangwon (Seoraksan · Sokcho · Pyeongchang · Chuncheon)"
     island: false
     typical: 1
     transfer:
@@ -36,8 +36,8 @@ regions:
     transit_en: "Sokcho city buses about 06:00–22:00."
   chungcheong:
     order: 3
-    name_ko: 충청 (대전 · 예산 · 충주)
-    name_en: Chungcheong (Daejeon · Yesan · Chungju)
+    name_ko: "충청 (대전 · 예산 · 충주 · 부여 · 태안)"
+    name_en: "Chungcheong (Daejeon · Yesan · Chungju · Buyeo · Taean)"
     island: false
     typical: 1
     transfer:
@@ -49,8 +49,8 @@ regions:
     transit_en: "Daejeon metro about 05:30–23:30."
   jeolla:
     order: 4
-    name_ko: 전라 (전주 · 군산 · 정읍 · 남원)
-    name_en: Jeolla (Jeonju · Gunsan · Jeongeup · Namwon)
+    name_ko: "전라 (전주 · 군산 · 부안 · 정읍 · 남원)"
+    name_en: "Jeolla (Jeonju · Gunsan · Buan · Jeongeup · Namwon)"
     island: false
     typical: 1
     transfer:
@@ -62,8 +62,8 @@ regions:
     transit_en: "Jeonju/Gunsan city buses about 06:00–22:00."
   gyeongbuk:
     order: 5
-    name_ko: 경북 (경주 · 울진)
-    name_en: Gyeongbuk (Gyeongju · Uljin)
+    name_ko: "경북 (경주 · 안동 · 울진)"
+    name_en: "Gyeongbuk (Gyeongju · Andong · Uljin)"
     island: false
     typical: 1
     transfer:
@@ -75,8 +75,8 @@ regions:
     transit_en: "Gyeongju city buses about 06:00–22:00."
   gyeongnam:
     order: 6
-    name_ko: 경남 · 남해안 (통영 욕지도 · 여수 거문도)
-    name_en: Gyeongnam coast (Tongyeong Yokjido · Yeosu Geomundo)
+    name_ko: "남해안 (통영 · 여수 · 완도 · 거제)"
+    name_en: "South coast (Tongyeong · Yeosu · Wando · Geoje)"
     island: true
     min_days: 1
     max_days: 2
@@ -132,16 +132,43 @@ regions:
     transit_ko: "울릉도 섬 안내: 렌터카·택시 위주, 시내버스 06:00~21:00 내외."
     transit_en: "On Ulleungdo: rental car/taxi mostly; local buses about 06:00–21:00."
 
+  daegu:
+    order: 5.5
+    name_ko: 대구
+    name_en: Daegu
+    island: false
+    typical: 1
+    transfer:
+      mode: rail
+      minutes: 105
+      ko: "서울 → 동대구: KTX 약 1시간 50분"
+      en: "Seoul → Dongdaegu: KTX about 1 h 50 min"
+    transit_ko: "대구 도시철도 05:30~24:00 내외."
+    transit_en: "Daegu metro about 05:30–24:00."
+  gwangju:
+    order: 4.5
+    name_ko: 광주
+    name_en: Gwangju
+    island: false
+    typical: 1
+    transfer:
+      mode: rail
+      minutes: 100
+      ko: "서울 → 광주송정: KTX 약 1시간 50분"
+      en: "Seoul → Gwangju-Songjeong: KTX about 1 h 50 min"
+    transit_ko: "광주 도시철도 05:30~24:00 내외."
+    transit_en: "Gwangju metro about 05:30–24:00."
+
 # zone → region (장소별 zone 은 config/place_meta.yml 에 있음)
 zones:
   seoul-jongno:
     region: seoul
-    name_ko: 종로 · 중구 · 용산 · 마포 (도심)
-    name_en: Jongno · Jung-gu · Yongsan · Mapo (old town)
+    name_ko: "서울 도심·서부 (종로 · 중구 · 용산 · 마포 · 영등포 · 강서)"
+    name_en: "Central & west Seoul (Jongno · Jung · Yongsan · Mapo · Yeouido · Gangseo)"
   seoul-gangnam:
     region: seoul
-    name_ko: 강남 · 서초 · 송파 · 광진
-    name_en: Gangnam · Seocho · Songpa · Gwangjin
+    name_ko: "서울 강남·동부 (강남 · 서초 · 송파 · 광진 · 성동)"
+    name_en: "Gangnam & east Seoul (Gangnam · Seocho · Songpa · Gwangjin · Seongdong)"
   gyeonggi-south:
     region: gyeonggi
     name_ko: 과천 · 수원 · 용인
@@ -204,8 +231,8 @@ zones:
     name_en: Yeosu Geomundo
   busan-haeundae:
     region: busan
-    name_ko: 해운대 · 광안리 · 기장
-    name_en: Haeundae · Gwangalli · Gijang
+    name_ko: "부산 (해운대 · 광안리 · 감천 · 중구 · 기장)"
+    name_en: "Busan (Haeundae · Gwangalli · Gamcheon · Jung-gu · Gijang)"
   jeju-west:
     region: jeju
     name_ko: 제주 서부 (협재 · 금능 · 한라산)
@@ -218,3 +245,57 @@ zones:
     region: ulleungdo
     name_ko: 울릉도
     name_en: Ulleungdo
+
+# 2026-12-31: 확충 장소(GenRank 추가 질문)를 구역으로 묶는다
+  gyeonggi-west:
+    region: gyeonggi
+    name_ko: "경기 서부 (부천 · 김포 · 화성)"
+    name_en: "West Gyeonggi (Bucheon · Gimpo · Hwaseong)"
+  gangwon-pyeongchang:
+    region: gangwon
+    name_ko: "평창 · 정선 · 횡성"
+    name_en: "Pyeongchang · Jeongseon · Hoengseong"
+  gangwon-hongcheon:
+    region: gangwon
+    name_ko: "홍천"
+    name_en: "Hongcheon"
+  gangwon-chuncheon:
+    region: gangwon
+    name_ko: "춘천"
+    name_en: "Chuncheon"
+  chungnam-coast:
+    region: chungcheong
+    name_ko: "충남 서해안 (태안 · 보령)"
+    name_en: "Chungnam coast (Taean · Boryeong)"
+  chungnam-buyeo:
+    region: chungcheong
+    name_ko: "부여"
+    name_en: "Buyeo"
+  gyeongbuk-andong:
+    region: gyeongbuk
+    name_ko: "안동"
+    name_en: "Andong"
+  daegu:
+    region: daegu
+    name_ko: "대구"
+    name_en: "Daegu"
+  gwangju:
+    region: gwangju
+    name_ko: "광주"
+    name_en: "Gwangju"
+  wando:
+    region: gyeongnam
+    name_ko: "완도 · 청산도"
+    name_en: "Wando · Cheongsando"
+  geoje:
+    region: gyeongnam
+    name_ko: "거제"
+    name_en: "Geoje"
+  gimhae:
+    region: gyeongnam
+    name_ko: "김해"
+    name_en: "Gimhae"
+  buan:
+    region: jeolla
+    name_ko: "부안 (변산)"
+    name_en: "Buan (Byeonsan)"

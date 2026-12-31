@@ -101,7 +101,7 @@ def build_sites(places: list, villages: list, regions: dict) -> list:
             "kind": p["kind"], "duration": p["duration"], "lat": p.get("lat"), "lon": p.get("lon"),
             "theme_ids": p.get("theme_ids", []), "w": p.get("w", {}),
             "unanimous": bool(p.get("unanimous")), "mention": int(p.get("mention_answers", 0)),
-            "hours": p.get("hours"), "source": "genrank", "village": None,
+            "hours": p.get("hours"), "source": p.get("source") or "genrank", "village": None,
         })
     for v in villages:
         zone = v.get("zone")
@@ -477,8 +477,7 @@ def build_day_items(zone_sites, role, used, block_stay, scores, avoid, transfer,
             if prev is not None and leg is not None:
                 st = max(st, prev["_end"] + leg[2])
             pick = (s, st, leg)
-            if block_stay is not None and s["id"] == block_stay["id"]:
-                break
+            break   # 후보는 점수 내림차순 — 조건(45분·체크인 15:00)을 만족하는 첫 숙소가 가장 좋은 숙소다
         if pick:
             s, st, leg = pick
             en = st + 20
@@ -668,9 +667,9 @@ def enrich(places: list, villages: list, regions: dict, meta: dict):
     for p in places:
         m = meta.get(p["slug"], {})
         q = dict(p)
-        q["zone"] = m.get("zone")
-        q["kind"] = m.get("kind")
-        q["duration"] = m.get("duration")
+        q["zone"] = m.get("zone") or p.get("zone")
+        q["kind"] = m.get("kind") or p.get("kind")
+        q["duration"] = m.get("duration") or p.get("duration")
         q["hours"] = m.get("hours")
         q["hours_note_ko"] = m.get("hours_note_ko")
         q["hours_note_en"] = m.get("hours_note_en")
@@ -685,6 +684,8 @@ def enrich(places: list, villages: list, regions: dict, meta: dict):
             z = "jeju-west" if float(v["lon"]) < 126.6 else "jeju-east"
         else:
             z = anchor_zone.get(v["anchor"])
+        if z and z.startswith("seoul-"):
+            z = None   # 서울 구역 앵커에 붙은 경기 마을은 '서울' 코스로 넣지 않는다(농어촌 테마는 서울 밖에서)
         q["zone"] = z
         q["region"] = regions["zones"].get(z, {}).get("region") if z else None
         via.append(q)

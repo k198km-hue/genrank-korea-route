@@ -1,7 +1,7 @@
 {
- "base": "https://k198km-hue.github.io/genrank-korea-route",
- "passed": 48,
- "total": 48,
+ "base": "http://127.0.0.1:42139",
+ "passed": 56,
+ "total": 56,
  "checks": [
   {
    "name": "7개 폭 × 11쪽 콘솔 오류 0",
@@ -61,7 +61,7 @@
   {
    "name": "데스크톱 첫 화면(900px)에 기간·슬라이더·기본 코스 요약",
    "ok": true,
-   "detail": "{'sumBottom': 851.6, 'dialsTop': 303.1}"
+   "detail": "{'sumBottom': 885.2, 'dialsTop': 303.1}"
   },
   {
    "name": "맑은 고딕 우선 글꼴",
@@ -71,22 +71,22 @@
   {
    "name": "기본 3일 코스 SSR 렌더 (영문)",
    "ok": true,
-   "detail": "DAY 1 / Jongno · Jung-gu · Yongsan · Mapo (old town) / National Museum of Korea → Mongtan → Jo"
+   "detail": "DAY 1 / Central & west Seoul (Jongno · Jung · Yongsan · Mapo · Yeouido · Gangseo) / National M"
   },
   {
    "name": "CLS ≤ 0.02",
    "ok": true,
-   "detail": "{'lcp': 172, 'cls': 0}"
+   "detail": "{'lcp': 164, 'cls': 0}"
   },
   {
    "name": "LCP 기록됨",
    "ok": true,
-   "detail": "{'lcp': 172, 'cls': 0}"
+   "detail": "{'lcp': 164, 'cls': 0}"
   },
   {
    "name": "히어로 영상 로드·재생(데스크톱)",
    "ok": true,
-   "detail": "{'src': 'https://k198km-hue.github.io/genrank-korea-route/assets/hero.webm', 'paused': False, 'disp': 'block', 'ready': 4}"
+   "detail": "{'src': 'http://127.0.0.1:42139/assets/hero.webm', 'paused': False, 'disp': 'block', 'ready': 4}"
   },
   {
    "name": "히어로 영상 다중 로테이션 (8초 뒤 다른 클립으로 교체)",
@@ -121,7 +121,7 @@
   {
    "name": "모바일 첫 화면에 기간·기본 코스 요약",
    "ok": true,
-   "detail": "806.0"
+   "detail": "827.0"
   },
   {
    "name": "모바일은 480본 영상",
@@ -161,7 +161,7 @@
   {
    "name": "AI 1등 피하기 토글 → 코스 갱신",
    "ok": true,
-   "detail": "{'hash': '#trip=d5-p25.0.15.70.15.10.0.0.0.10-a1', 'n': 15}"
+   "detail": "{'hash': '#trip=d5-p25.0.15.70.15.10.0.0.0.10-a1', 'n': 21}"
   },
   {
    "name": "공유 링크 복사 → 안내 문구",
@@ -176,7 +176,7 @@
   {
    "name": "일정 1장 PNG 저장(다운로드)",
    "ok": true,
-   "detail": "('ten-flavors-d5-p25.0.15.70.15.10.0.0.0.10-a1.png', 230760)"
+   "detail": "('ten-flavors-d5-p25.0.15.70.15.10.0.0.0.10-a1.png', 268620)"
   },
   {
    "name": "상호작용 중 콘솔 오류 0",
@@ -201,22 +201,52 @@
   {
    "name": "농어촌 100%: 서울이 아닌 농어촌체험휴양마을 코스 + 음식 0% 자유 식사 문구",
    "ok": true,
-   "detail": "['제암', '유동어촌체험휴양마을', '저지마을', '와흘메밀마을']"
+   "detail": "['학일마을', '장촌마을', '종생마을', '제암']"
   },
   {
    "name": "등산 100%: 산(북한산·인왕산·아차산·설악산) 코스",
    "ok": true,
-   "detail": "['Bukhansan', 'Inwangsan', 'Roynet Hotel Seoul Mapo', 'Achasan', 'Roynet Hotel Seoul Mapo']"
+   "detail": "['Bukhansan', 'Inwangsan', 'Toyoko Inn', 'Hotel Tirol', 'Jirisan']"
   },
   {
    "name": "가장 한국적인 100%: 궁궐·박물관·한옥마을 코스",
    "ok": true,
-   "detail": "['National Museum of Korea', 'Jongmyo Shrine', 'Roynet Hotel Seoul Mapo', 'Gyeongbokgung Palace', 'Gwangjang Market']"
+   "detail": "['National Museum of Korea', 'Jongmyo Shrine', 'Toyoko Inn', 'Lotte World Mall', 'Sejong University']"
+  },
+  {
+   "name": "혼자 100%: 로컬 검증 장소로 빈 껍데기 없이 채워진 코스(≥4곳)",
+   "ok": true,
+   "detail": "['Kumho Museum of Art', 'Korean National Police Heritage Museum', 'Toyoko Inn', '양달석미술관', '남명갤러리', '율하 유적 전시관']"
+  },
+  {
+   "name": "Leaflet 지도 렌더: 타일·DAY 핀·이동 선·DAY 필터",
+   "ok": true,
+   "detail": "{'leaflet': True, 'tiles': 10, 'pins': 11, 'paths': 5, 'chips': 4, 'h': 460, 'w': 1014, 'attrib': ' Leaflet | © OpenStreetMap contributors'}"
+  },
+  {
+   "name": "지도 출처 표기 © OpenStreetMap contributors",
+   "ok": true,
+   "detail": " Leaflet | © OpenStreetMap contributors"
+  },
+  {
+   "name": "지도 핀 클릭 → 타임라인 카드로 이동·강조",
+   "ok": true,
+   "detail": "{'hl': 1, 'y': 2061}"
+  },
+  {
+   "name": "지도 DAY 필터: DAY 1 핀만 표시",
+   "ok": true,
+   "detail": "(4, 11)"
+  },
+  {
+   "name": "지도 조작 중 콘솔 오류 0",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "name": "KO: 농어촌 100% + 음식 0% → '음식 테마를 0%' 자유 식사 문구",
    "ok": true,
-   "detail": "DAY 1 도착일  경남 · 남해안 (통영 욕지도 · 여수 거문도)  구역 · 통영 · 욕지도  09:30 09:50  도착 · 호텔에 짐 맡기"
+   "detail": "DAY 1 도착일  경기 · 인천  구역 · 과천 · 수원 · 용인  09:30 09:50  도착 · 호텔에 짐 맡기기(체크인 15:00부터, "
   },
   {
    "name": "슬라이더 조작 중 콘솔 오류 0",
@@ -226,7 +256,7 @@
   {
    "name": "데스크톱 코스: 장소마다 썸네일 1장·깨짐(naturalWidth 0) 0건",
    "ok": true,
-   "detail": "{'n': 12, 'names': 12, 'broken': [], 'sized': 0, 'credit': 12, 'first': {'w': 480, 'h': 360}}"
+   "detail": "{'n': 13, 'names': 13, 'broken': [], 'sized': 0, 'credit': 13, 'first': {'w': 480, 'h': 360}}"
   },
   {
    "name": "이동·교통 가이드(EN): 교통카드·환승·택시·한국어 카드",
@@ -236,10 +266,20 @@
   {
    "name": "모바일 코스: 장소마다 썸네일 1장·깨짐 0건",
    "ok": true,
-   "detail": "{'n': 12, 'names': 12, 'broken': [], 'sized': 0, 'credit': 12, 'first': {'w': 480, 'h': 360}}"
+   "detail": "{'n': 13, 'names': 13, 'broken': [], 'sized': 0, 'credit': 13, 'first': {'w': 480, 'h': 360}}"
   },
   {
    "name": "모바일 콘솔 오류 0(썸네일 포함)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "모바일 Leaflet 지도 렌더(핀·타일·높이)",
+   "ok": true,
+   "detail": "{'leaflet': True, 'pins': 11, 'tiles': 4, 'w': 352, 'h': 320}"
+  },
+  {
+   "name": "모바일 콘솔 오류 0(지도·슬라이더 포함)",
    "ok": true,
    "detail": "[]"
   }

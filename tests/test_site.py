@@ -28,6 +28,8 @@ def load(name):
 META = load("meta")
 THEMES = load("themes")
 PLACES = load("places")
+LOCAL = load("local_places")
+PLACES_ALL = PLACES + LOCAL
 QUESTIONS = load("questions")
 VILLAGES = load("villages")
 FINDINGS = load("findings")
@@ -41,7 +43,7 @@ def default_pct():
 
 
 REGIONS, PLACE_META = planner.load_config(ROOT)
-PLACES_M, VILLAGES_M = planner.enrich(PLACES, VILLAGES, REGIONS, PLACE_META)
+PLACES_M, VILLAGES_M = planner.enrich(PLACES_ALL, VILLAGES, REGIONS, PLACE_META)
 SITES = {s["id"]: s for s in planner.build_sites(PLACES_M, VILLAGES_M, REGIONS)}
 
 
@@ -79,14 +81,17 @@ def test_place_weights_valid():
 
 
 def test_quotes_present_for_almost_all():
-    assert sum(1 for p in PLACES if p["quote"]) >= len(PLACES) - 2
+    # 확충한 장소까지 포함해 90% 이상이 AI 답변 원문 인용을 가진다(호텔 등 일부는 원문이 짧아 없음)
+    assert sum(1 for p in PLACES if p["quote"]) >= len(PLACES) * 0.9
 
 
 def test_question_week_honesty():
     tw = [q for q in QUESTIONS if q["this_week"]]
     old = [q for q in QUESTIONS if not q["this_week"] and q["week_start"]]
     zero = [q for q in QUESTIONS if not q["week_start"] or q["answers"] == 0]
-    assert len(tw) == 58 and len(old) == 6 and len(zero) == 3
+    assert len(tw) == FINDINGS["questions_this_week"]
+    assert len(old) == FINDINGS["questions_old_week"] and len(zero) == FINDINGS["questions_zero"]
+    assert len(QUESTIONS) == len(tw) + len(old) + len(zero)
     assert sum(q["answers"] for q in tw) == FINDINGS["answers_this_week"]
     assert sum(q["answers"] for q in QUESTIONS) == FINDINGS["answers_total"]
 
@@ -124,7 +129,7 @@ def test_finding_numbers_recomputed_from_raw():
     res = _raw_results()
     week = META["week_start"]
     tw = [q["slug"] for q in QUESTIONS if q["this_week"]]
-    assert len(tw) == 58
+    assert len(tw) == FINDINGS["questions_this_week"]
     n_ans = 0
     hits = {"외국인": 0, "통역": 0, "영어": 0, "1330": 0}
     for s in tw:
@@ -136,13 +141,12 @@ def test_finding_numbers_recomputed_from_raw():
             for k, v in c.items():
                 if v > 0:
                     hits[k] += 1
-    assert n_ans == 348 == FINDINGS["answers_this_week"]
+    assert n_ans == FINDINGS["answers_this_week"] == FINDINGS["answers_total"] - sum(q["answers"] for q in FINDINGS["old_week_questions"])
     assert hits["통역"] == 0 == FINDINGS["terms"]["interpreter"]["answers"]
     assert hits["1330"] == 0 == FINDINGS["terms"]["tourist_help_1330"]["answers"]
     assert hits["영어"] == 2 == FINDINGS["terms"]["english"]["answers"]
-    assert hits["외국인"] == 13 == FINDINGS["terms"]["foreigner"]["answers"]
-    # '외국인' 13건 중 6건이 '외국인 친구…' 질문
-    assert FINDINGS["foreigner_answers_ex_foreign_question"] == 7
+    assert hits["외국인"] == FINDINGS["terms"]["foreigner"]["answers"]
+    assert hits["외국인"] - FINDINGS["foreigner_answers_ex_foreign_question"] == 6   # '외국인 친구…' 질문의 '외국인' 6건
 
 
 def test_raw_fingerprint_stable():
@@ -204,15 +208,21 @@ def test_every_day_has_a_place_except_ulleungdo_transfer_days():
         pool = [s for s in SITES.values() if planner.usable(s) and s["kind"] not in ("food", "cafe", "stay")
                 and planner.site_score(s, pct_norm) > 0 and not (avoid and s["unanimous"])]
         c = build(days, PRESETS[name], avoid)
+        used = set()
         for d in c["itinerary"]:
             has = any(i["place_id"] and i["key"] != "stay" for i in d["items"])
             if has:
+                used.update(i["place_id"] for i in d["items"] if i["place_id"])
                 continue
             if d["region"] == "ulleungdo" and d["role"] in ("travel_in", "final", "normal", "travel_in_final"):
                 continue          # 울릉도는 섬 장소 1곳 + 여객선 3시간 → 이동일·귀국일은 자유 시간으로 둔다
             if name == "solo" and any(i["place_id"] and i["key"] == "stay" for i in d["items"]):
                 continue          # '혼자' 테마의 GenRank 근거는 숙소뿐
-            assert len(pool) < 2 * days, (name, days, avoid, d["day"], d["region"], d["role"], len(pool))
+            # 그날 구역(zone)에 아직 쓰지 않은, 테마에 맞는 활동 장소가 남아 있지 않으면 '자유 시간'이 정직한 결과다
+            left = [s for s in SITES.values() if s["zone"] == d["zone"] and planner.usable(s)
+                    and s["kind"] not in ("food", "cafe", "stay") and planner.site_score(s, pct_norm) > 0
+                    and not (avoid and s["unanimous"]) and s["id"] not in used]
+            assert (len(pool) < 2 * days) or (len(left) == 0), (name, days, avoid, d["day"], d["region"], d["role"], d["zone"], len(pool), len(left))
 
 
 def test_hard_rule_no_mixed_regions_in_a_day():
@@ -363,7 +373,7 @@ def test_dist_exists_and_page_kinds():
         if k == "en":
             k = "en/" + (rel[1] if len(rel) > 2 else "home")
         kinds[k] = kinds.get(k, 0) + 1
-    assert kinds.get("theme") == 10 and kinds.get("place") == 70
+    assert kinds.get("theme") == 10 and kinds.get("place") == len(PLACES_ALL)
     assert kinds.get("course") == 8 and kinds.get("finding") == 1 and kinds.get("about") == 1
     assert kinds.get("guide") == 1 and kinds.get("ko") >= 1
     ko = {}
@@ -371,8 +381,8 @@ def test_dist_exists_and_page_kinds():
         rel = p.relative_to(DIST).parts
         if rel[0] == "ko" and len(rel) > 1:
             ko[rel[1]] = ko.get(rel[1], 0) + 1
-    assert ko.get("theme") == 10 and ko.get("place") == 70 and ko.get("question") == 67 and ko.get("category") == 17
-    assert ko.get("call") == 70 + len(VILLAGES) and ko.get("course") == 8 and ko.get("guide") == 1
+    assert ko.get("theme") == 10 and ko.get("place") == len(PLACES_ALL) and ko.get("question") == len(QUESTIONS) and ko.get("category") == 17
+    assert ko.get("call") == len(PLACES_ALL) + len(VILLAGES) and ko.get("course") == 8 and ko.get("guide") == 1
 
 
 def test_every_page_has_meta_and_unique_titles():
@@ -473,7 +483,8 @@ def test_call_pages_have_real_phone_and_1330():
 
 def test_finding_page_states_numbers():
     html = (DIST / "finding" / "index.html").read_text(encoding="utf-8")
-    assert "348" in html and "0" in html and "13" in html
+    assert str(FINDINGS["answers_this_week"]) in html and "0" in html
+    assert str(FINDINGS["terms"]["foreigner"]["answers"]) in html
     # 재현 명령·해시
     assert "raw_fingerprint_sha256" in html
     assert FINDINGS["raw_fingerprint_sha256"][:16] in html
@@ -638,19 +649,26 @@ def test_transit_card_taxi_guide_pages_exist_both_languages():
 # ── 8. 장소 썸네일 — 누락·깨짐 0건 ────────────────────────────────────
 def test_every_timeline_place_has_thumbnail_and_file_exists():
     imgs = json.loads((ROOT / "data" / "place_images.json").read_text(encoding="utf-8"))
-    for p in PLACES:
+    for p in PLACES_ALL:
         if PLACE_META.get(p["slug"], {}).get("kind") == "hub":
             continue
         rec = imgs["places"].get(p["slug"])
         assert rec, p["name"]
         f = DIST / rec["src"]
         assert f.exists() and f.stat().st_size > 2500, rec["src"]
-        assert rec.get("license") and rec.get("source_url", "").startswith("https://commons.wikimedia.org/"), rec
-        assert rec.get("kind") in ("photo", "representative")
+        assert rec.get("license")
+        assert rec.get("kind") in ("photo", "card")
+        if rec["kind"] == "photo":
+            assert rec.get("verified_korea") is True, rec
+            assert rec.get("source_url", "").startswith("https://commons.wikimedia.org/"), rec
+        else:
+            assert rec.get("source_url", "") == "", rec
+            assert "Typographic card" in rec["license"]
+            assert "Representative photo" in rec.get("credit", "")
     for v in VILLAGES:
         rec = imgs["villages"].get(v["id"])
         assert rec and (DIST / rec["src"]).exists(), v["id"]
-    import os
+        assert rec["kind"] == "card" and "Representative photo" in rec["credit"]
     from urllib.parse import unquote
     for lang, path in (("en", DIST / "index.html"), ("ko", DIST / "ko" / "index.html")):
         html = path.read_text(encoding="utf-8")
@@ -664,3 +682,139 @@ def test_every_timeline_place_has_thumbnail_and_file_exists():
     # 대표 사진은 'Representative photo' 로 정직하게 표기된다
     assert "Representative photo" in (DIST / "index.html").read_text(encoding="utf-8")
     assert "대표 사진" in (DIST / "ko" / "index.html").read_text(encoding="utf-8")
+
+
+# ── 9. 2026-12-31 전면 재구축: 진짜 한국 DB · 사진 정책 · Leaflet 지도 ──────
+def test_place_count_massively_expanded():
+    """장소 수: 직전 70곳(GenRank) + 마을 56 → GenRank 확충 + OpenStreetMap 로컬 + 마을 확충."""
+    assert len(PLACES) >= 140, len(PLACES)            # GenRank AI 추천 (70 → 140+)
+    assert len(LOCAL) >= 300, len(LOCAL)              # 한국 실제 장소 (OpenStreetMap)
+    assert len(VILLAGES) >= 150, len(VILLAGES)        # 농어촌체험휴양마을 (공공데이터)
+    assert len(PLACES_ALL) + len(VILLAGES) >= 650
+    assert META["counts"]["local_places"] == len(LOCAL)
+    assert META["counts"]["places"] == len(PLACES)
+
+
+def test_local_places_are_real_korean_and_well_formed():
+    zones = REGIONS["zones"]
+    for p in LOCAL:
+        assert p["source"] == "osm" and p["id"].startswith("osm:")
+        assert p["osm_url"].startswith("https://www.openstreetmap.org/")
+        assert re.search(r"[\uac00-\ud7a3]", p["name"]), p["name"]          # 한국어 상호
+        assert 33.0 <= p["lat"] <= 39.0 and 124.0 <= p["lon"] <= 132.5, p  # 대한민국 범위
+        assert p["zone"] in zones, p["zone"]
+        assert p["kind"] in ("food", "cafe", "heritage", "experience", "attraction", "themepark", "stay")
+        assert p["duration"] in ("half", "full", "meal", "stay")
+        assert max(p["w"].values()) <= 0.30, p["name"]                       # AI 추천보다 낮은 로컬 가중치
+        # 식당·카페·바·숙소는 근거 태그(홈페이지·전화·영업시간·위키데이터)가 하나 이상 실제로 있다
+        if p["category"] in ("restaurant", "bakery", "cafe", "bar", "stay"):
+            assert p.get("website") or p.get("phone") or p.get("opening_hours") or p.get("wikidata"), p["name"]
+    # 종류가 고루 있다 (식당·카페·바·명소·박물관·호텔)
+    cats = {p["category"] for p in LOCAL}
+    for c in ("restaurant", "cafe", "bar", "museum", "heritage", "attraction", "park", "stay"):
+        assert c in cats, c
+
+
+def test_genrank_places_inside_korea():
+    for p in PLACES:
+        if p.get("lat") is None:
+            continue
+        assert 33.0 <= p["lat"] <= 39.0 and 124.0 <= p["lon"] <= 132.5, (p["name"], p["lat"], p["lon"])
+        assert p["display_name"], p["name"]     # 수동 보정 포함 — 좌표는 대한민국 범위 안
+
+
+def test_photo_policy_no_foreign_or_wrong_standins():
+    """대표 사진 원칙: 실제 한국 장소 사진(검수됨) 아니면 타이포 카드. 해외·엉뚱한 사진 0건."""
+    imgs = json.loads((ROOT / "data" / "place_images.json").read_text(encoding="utf-8"))
+    audited = {"deokgu-hot-spring", "lotte-world-adventure", "seokchon-lake", "jongmyo-shrine", "bukhansan", "seoraksan",
+               "deogyusan", "hallasan", "changdeokgung-palace", "ulleungdo-island", "seoraksan-national-park",
+               "inwangsan", "jeonju-hanok-village", "gwangan-bridge", "mmca-deoksugung", "bulguksa-temple", "coex-aquarium",
+               "seoul-children-s-grand-park", "suwon-hwaseong-fortress", "everland", "taegeukdang", "aqua-planet-jeju",
+               "naejangsan", "jirisan", "donggung-palace-and-wolji-pond", "gyeongju-world", "geomundo-island",
+               "iseongdang-bakery", "gyeongbokgung-palace", "daereungwon-tomb-complex", "national-museum-of-korea",
+               "naksan-park", "lotte-world-tower", "gwangjang-market", "achasan", "leeum-museum-of-art", "seongsimdang"}
+    photos = []
+    for slug, rec in imgs["places"].items():
+        assert rec["kind"] in ("photo", "card"), rec
+        if rec["kind"] == "photo":
+            photos.append(slug)
+            assert rec.get("verified_korea") is True
+            assert rec["source_url"].startswith("https://commons.wikimedia.org/wiki/File:"), rec["source_url"]
+            assert rec.get("license") and rec.get("author") and rec.get("file")
+            assert DIST.joinpath(rec["src"]).exists()
+        else:
+            assert rec["source_url"] == ""
+            assert "not a photo of this place" in rec["credit"]
+    assert len(photos) >= 50
+    for s in audited:
+        assert imgs["places"][s]["kind"] == "photo", s
+    # 검수에서 거른 사진은 카드가 됐다 (기차·버스정류장·딴 호텔 사진)
+    for s in ("gwacheon-national-science-museum", "changgyeonggung-palace", "busan-business-hotel", "songdo-central-park-hotel"):
+        assert imgs["places"][s]["kind"] == "card", s
+    # 폐기한 해외 대표 사진 파일이 남아 있지 않다
+    assert not list((ROOT / "assets" / "places").glob("_rep-*.webp"))
+    all_src = {rec["src"] for rec in imgs["places"].values()} | {rec["src"] for rec in imgs["villages"].values()}
+    for slug, rec in imgs["places"].items():
+        if rec["kind"] == "photo":
+            assert "Wikimedia Commons" in rec["credit"]
+        for other in ("Wada_beach", "HaLongBay", "Ötlingen", "Disney", "Hansik"):
+            assert other not in rec.get("file", "") or rec["kind"] == "photo", (slug, rec)
+
+
+def test_every_theme_page_likely_has_local_places_and_map_assets_shipped():
+    for name in ("leaflet.js", "leaflet.css", "images/marker-icon.png"):
+        assert (DIST / "assets" / "leaflet" / name).exists(), name
+    leaf = (DIST / "assets" / "leaflet" / "leaflet.js").read_text(encoding="utf-8", errors="ignore")
+    assert "Leaflet 1.9.4" in leaf
+    for path in (DIST / "index.html", DIST / "ko" / "index.html", DIST / "course" / "3d-first" / "index.html", DIST / "ko" / "course" / "3d-first" / "index.html"):
+        html = path.read_text(encoding="utf-8")
+        assert 'assets/leaflet/leaflet.css' in html and 'assets/leaflet/leaflet.js' in html, path
+        assert 'id="tf-map"' in html and 'id="map-days"' in html, path
+        assert "tile.openstreetmap.org/{z}/{x}/{y}.png" in html, path
+        assert "OpenStreetMap contributors" in html, path
+    app = (DIST / "assets" / "app.js").read_text(encoding="utf-8")
+    assert "L.map(" in app and "L.tileLayer(" in app and "L.polyline(" in app and "L.marker(" in app
+    # 테마 페이지에 로컬 장소 목록이 있다
+    th = (DIST / "theme" / "4" / "index.html").read_text(encoding="utf-8")
+    assert "plist--local" in th and "OpenStreetMap" in th
+    # 로컬 장소 페이지가 있다
+    lp = DIST / "place" / LOCAL[0]["slug"] / "index.html"
+    assert lp.exists()
+    h = lp.read_text(encoding="utf-8")
+    assert "Local verified" in h and "openstreetmap.org" in h
+
+
+def test_each_of_8_themes_100pct_gives_rich_real_course():
+    """슬라이더 8개 테마 100% → 3일 코스가 빈 껍데기 없이(하루 ≥1곳, 전체 ≥4곳) 바뀐다."""
+    base = ids_of(build(3, default_pct()))
+    for tid in PLACEABLE:
+        pct = {i: 0 for i in range(1, 11)}
+        pct[tid] = 100
+        c = build(3, pct)
+        placed = [i["place_id"] for d in c["itinerary"] for i in d["items"] if i["place_id"] and i["key"] != "stay"]
+        assert len(placed) >= 3, (tid, placed)
+        assert len(placed) == len(set(placed)), tid
+        assert set(placed) != set(base) or tid == 9, tid
+        for d in c["itinerary"]:
+            assert any(i["place_id"] for i in d["items"]), (tid, d["day"], d["region"])
+        # 테마에 맞는 장소만 (마을은 6, 숙소는 그날 밤)
+        for sid in placed:
+            if sid in VILLAGE_IDS:
+                assert tid == 6
+                continue
+            site = SITES[sid]
+            assert float(site["w"].get(str(tid), 0)) > 0, (tid, site["name"])
+        # AI 추천(GenRank)이 최소 1곳 이상 들어간다
+        #  (혼자 9 = GenRank 근거가 숙소뿐, 농어촌 6 = 공공데이터 마을이 테마의 본체라 예외)
+        if tid not in (6, 9):
+            assert any(sid in {p["id"] for p in PLACES} for sid in placed), (tid, placed)
+
+
+def test_local_places_only_fill_when_ai_pick_ranks_lower():
+    """GenRank AI 추천 가중치(0~1)가 로컬(≤0.30)보다 항상 우선한다."""
+    for p in LOCAL:
+        assert max(p["w"].values()) <= 0.30
+    top = build(3, default_pct())
+    ids = ids_of(top)
+    gen_ids = {p["id"] for p in PLACES}
+    assert sum(1 for i in ids if i in gen_ids) >= 6    # 기본 3일 코스는 AI 추천 중심

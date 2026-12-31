@@ -105,7 +105,8 @@
   "lat": 37.54359,
   "lon": 127.04474,
   "display_name": "서울숲, 왕십리로, 성수동1가, 성수1가1동, 성동구, 서울특별시, 04778, 대한민국",
-  "source": "seed:genrank-nalssi(data/geocache.json)"
+  "source": "seed:genrank-nalssi(data/geocache.json)",
+  "weak_match": false
  },
  "에펠탑": {
   "lat": 48.85826,
@@ -117,7 +118,8 @@
   "lat": 37.57107,
   "lon": 126.83466,
   "display_name": "서울식물원, 가양1동, 강서구, 서울특별시, 07789, 대한민국",
-  "source": "seed:genrank-nalssi(data/geocache.json)"
+  "source": "seed:genrank-nalssi(data/geocache.json)",
+  "weak_match": false
  },
  "제주-화산섬과-용암동굴": {
   "lat": 33.52825,
@@ -181,7 +183,8 @@
   "lat": 33.50726,
   "lon": 126.955,
   "display_name": "우도 (제주시 우도면)",
-  "source": "seed:genrank-nalssi(data/geocache.json)"
+  "source": "seed:genrank-nalssi(data/geocache.json)",
+  "weak_match": false
  },
  "연곡해변-솔향기캠핑장": {
   "lat": 37.85755,
@@ -211,7 +214,8 @@
   "lat": 37.57473,
   "lon": 126.87173,
   "display_name": "노을캠핑장, 노을사면길, 상암동, 마포구, 서울특별시, 03906, 대한민국",
-  "source": "seed:genrank-nalssi(data/geocache.json)"
+  "source": "seed:genrank-nalssi(data/geocache.json)",
+  "weak_match": false
  },
  "에버랜드": {
   "lat": 37.29197,
@@ -224,7 +228,8 @@
   "lat": 37.29712,
   "lon": 127.20068,
   "display_name": "캐리비안 베이 (용인)",
-  "source": "seed:genrank-nalssi(data/geocache.json)"
+  "source": "seed:genrank-nalssi(data/geocache.json)",
+  "weak_match": false
  },
  "롯데월드-어드벤처": {
   "lat": 37.51108,
@@ -242,13 +247,15 @@
   "lat": 37.33462,
   "lon": 127.28748,
   "display_name": "곤지암스키장",
-  "source": "seed:genrank-nalssi(data/geocache.json)"
+  "source": "seed:genrank-nalssi(data/geocache.json)",
+  "weak_match": false
  },
  "하이원리조트": {
   "lat": 37.2117,
   "lon": 128.82125,
   "display_name": "하이원리조트 크리스탈라운지, 하이원길, 사북리, 사북읍, 정선군, 강원특별자치도, 26154, 대한민국",
-  "source": "seed:genrank-nalssi(data/geocache.json)"
+  "source": "seed:genrank-nalssi(data/geocache.json)",
+  "weak_match": false
  },
  "한강-자전거길": {
   "lat": 37.58394,
@@ -1330,5 +1337,3000 @@
   "missing": true,
   "source": "nominatim",
   "fetched_at": "2026-12-31T08:32:47+09:00"
+ },
+ "599맨션 밀양감성숙소 자쿠지스파 가족펜션": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:40+09:00"
+ },
+ "Amangiri": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:41+09:00"
+ },
+ "Burj Al Arab": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:43+09:00"
+ },
+ "Capella Bangkok": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:44+09:00"
+ },
+ "Dorado Beach, a Ritz-Carlton Reserve": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:46+09:00"
+ },
+ "Giraffe Manor": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:47+09:00"
+ },
+ "Glad Hotel": {
+  "lat": 37.5088624,
+  "lon": 127.0645737,
+  "display_name": "글래드호텔, 610, 테헤란로, 대치2동, 강남구, 서울특별시, 06174, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:49+09:00",
+  "weak_match": false
+ },
+ "Grand Canyon": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:50+09:00"
+ },
+ "Grand Hyatt Incheon": {
+  "lat": 37.4406252,
+  "lon": 126.4574944,
+  "display_name": "그랜드 하얏트 인천, 영종해안남로321번길, 운서동, 영종구, 인천광역시, 22382, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:51+09:00",
+  "weak_match": false
+ },
+ "Guerlain": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:53+09:00"
+ },
+ "Henann Resort Alona Beach": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:54+09:00"
+ },
+ "Hotel Naru Seoul MGallery": {
+  "lat": 37.5372038,
+  "lon": 126.9443228,
+  "display_name": "호텔 나루 서울 엠갤러리, 마포대로4가길, 19통, 도화동, 마포구, 서울특별시, 04176, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:56+09:00",
+  "weak_match": false
+ },
+ "JW Marriott Jeju Resort & Spa": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:57+09:00"
+ },
+ "Maido": {
+  "lat": 37.540355,
+  "lon": 127.0676137,
+  "display_name": "스시 마이도, 8, 아차산로30길, 건대 맛의거리, 자양4동, 광진구, 서울특별시, 05072, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:57:58+09:00",
+  "weak_match": false
+ },
+ "Signiel Seoul": {
+  "lat": 37.5125735,
+  "lon": 127.1028174,
+  "display_name": "시그니엘 서울, 잠실로, 신천동, 잠실6동, 송파구, 서울특별시, 05551, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:00+09:00",
+  "weak_match": false
+ },
+ "Swiss Grand Hotel Seoul": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:01+09:00"
+ },
+ "Sydney Opera House": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:03+09:00"
+ },
+ "The주막": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:04+09:00"
+ },
+ "가야산 백운동 야영장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:05+09:00"
+ },
+ "감사": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:07+09:00"
+ },
+ "감홍로": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:08+09:00"
+ },
+ "감홍로 화이트 선물 세트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:09+09:00"
+ },
+ "갓덴스시": {
+  "lat": 37.5694447,
+  "lon": 126.9856562,
+  "display_name": "갓덴스시, 종로12길, 종로2가, 관철동, 종로1·2·3·4가동, 종로구, 서울특별시, 03190, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:11+09:00",
+  "weak_match": false
+ },
+ "강남": {
+  "lat": 37.4970196,
+  "lon": 127.0280069,
+  "display_name": "강남, 강남대로, 서초2동, 서초구, 서울특별시, 06620, 대한민국",
+  "osm_class": "railway",
+  "osm_type": "station",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:12+09:00",
+  "weak_match": false
+ },
+ "강남 시그니처 막걸리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:14+09:00"
+ },
+ "강릉": {
+  "lat": 37.76452,
+  "lon": 128.8993979,
+  "display_name": "강릉, 176, 용지로, 교2동, 강릉시, 강원특별자치도, 25491, 대한민국",
+  "osm_class": "railway",
+  "osm_type": "station",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:15+09:00",
+  "weak_match": false
+ },
+ "강릉 세인트존스 호텔": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:17+09:00"
+ },
+ "강산소곡주 앉은뱅이술": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:18+09:00"
+ },
+ "강산소곡주 한산 생주": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:19+09:00"
+ },
+ "강원도": {
+  "lat": 37.7725252,
+  "lon": 128.3820739,
+  "display_name": "강원특별자치도, 대한민국",
+  "osm_class": "boundary",
+  "osm_type": "administrative",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:20+09:00",
+  "weak_match": false
+ },
+ "강원도 양양": {
+  "lat": 38.0598167,
+  "lon": 128.6672466,
+  "display_name": "양양국제공항, 201, 공항로, 학포리, 손양면, 양양군, 강원특별자치도, 25042, 대한민국",
+  "osm_class": "aeroway",
+  "osm_type": "aerodrome",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:21+09:00",
+  "weak_match": false
+ },
+ "강화도": {
+  "lat": 37.7104303,
+  "lon": 126.4347054,
+  "display_name": "강화도, 대한민국",
+  "osm_class": "place",
+  "osm_type": "island",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:23+09:00",
+  "weak_match": false
+ },
+ "개네집캠핑장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:24+09:00"
+ },
+ "거제도": {
+  "lat": 34.8710764,
+  "lon": 128.5901214,
+  "display_name": "거제도, 경상남도, 대한민국",
+  "osm_class": "place",
+  "osm_type": "island",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:26+09:00",
+  "weak_match": false
+ },
+ "경북 영덕 블루로드": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:27+09:00"
+ },
+ "경탁주": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:29+09:00"
+ },
+ "계룡산": {
+  "lat": 34.8710942,
+  "lon": 128.6075904,
+  "display_name": "계룡산, 거제시, 경상남도, 53269, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:30+09:00",
+  "weak_match": false
+ },
+ "고메스퀘어": {
+  "lat": 36.6654538,
+  "lon": 127.4957654,
+  "display_name": "고메스퀘어, 율량로190번길, 율량동, 율량·사천동, 청원구, 청주시, 충청북도, 28319, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:31+09:00",
+  "weak_match": false
+ },
+ "고창천진 복분자주 복나래": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:33+09:00"
+ },
+ "고흥 유자주": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:35+09:00"
+ },
+ "과천미주": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:36+09:00"
+ },
+ "국립부여박물관": {
+  "lat": 36.2763114,
+  "lon": 126.919051,
+  "display_name": "국립부여박물관, 5, 금성로, 부여읍, 부여군, 충청남도, 33156, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "museum",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:37+09:00",
+  "weak_match": false
+ },
+ "국순당": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:39+09:00"
+ },
+ "국순당 려 2013 本": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:40+09:00"
+ },
+ "국순당 법고창신 세트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:42+09:00"
+ },
+ "국제시장 (시장)": {
+  "lat": 35.1011643,
+  "lon": 129.0281945,
+  "display_name": "국제시장, 신창동4가, 광복동, 중구, 부산광역시, 대한민국",
+  "osm_class": "landuse",
+  "osm_type": "retail",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:43+09:00",
+  "weak_match": false
+ },
+ "권숙수": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:45+09:00"
+ },
+ "그라운드시소 이스트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:46+09:00"
+ },
+ "그랜드 워커힐 서울": {
+  "lat": 37.5553271,
+  "lon": 127.1101533,
+  "display_name": "그랜드 워커힐 서울, 177, 워커힐로, 워커힐아파트, 광장동, 광진구, 서울특별시, 04963, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:47+09:00",
+  "weak_match": false
+ },
+ "그랜드 티턴 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:49+09:00"
+ },
+ "그레이트스모키산맥 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:51+09:00"
+ },
+ "김포탁주 금쌀 선호 생 막걸리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:52+09:00"
+ },
+ "김해 롯데워터파크": {
+  "lat": 35.1802985,
+  "lon": 128.8286066,
+  "display_name": "김해 롯데워터파크, 555, 장유로, 장유, 김해시, 경상남도, 51011, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "theme_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:53+09:00",
+  "weak_match": false
+ },
+ "나이서 생막걸리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:54+09:00"
+ },
+ "남대문시장": {
+  "lat": 37.55817,
+  "lon": 126.97763,
+  "display_name": "남대문시장, 퇴계로, 남창동, 회현동, 중구, 서울특별시, 04528, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "bus_stop",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:55+09:00",
+  "weak_match": false
+ },
+ "남산": {
+  "lat": 37.552206,
+  "lon": 126.9879609,
+  "display_name": "남산, 서울특별시, 04340, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:57+09:00",
+  "weak_match": false
+ },
+ "너드 바질 스파클링 막걸리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:58:58+09:00"
+ },
+ "너디호프": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:00+09:00"
+ },
+ "네이버 전통주 스마트스토어": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:01+09:00"
+ },
+ "노보텔 앰베서더 서울 용산": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:02+09:00"
+ },
+ "누사 렘봉안": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:04+09:00"
+ },
+ "다도해해상국립공원": {
+  "lat": 34.2195769,
+  "lon": 126.7884514,
+  "display_name": "다도해해상국립공원, 전남광주통합특별시, 대한민국",
+  "osm_class": "boundary",
+  "osm_type": "national_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:05+09:00",
+  "weak_match": false
+ },
+ "대구 이월드": {
+  "lat": 35.8521679,
+  "lon": 128.5660265,
+  "display_name": "이월드, 야외음악당로49안길, 두류동, 두류1·2동, 달서구, 대구광역시, 42659, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "theme_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:06+09:00",
+  "weak_match": false
+ },
+ "대전": {
+  "lat": 36.3322464,
+  "lon": 127.4346482,
+  "display_name": "대전, 215, 중앙로, 정동, 중앙동, 동구, 대전광역시, 34626, 대한민국",
+  "osm_class": "railway",
+  "osm_type": "station",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:08+09:00",
+  "weak_match": false
+ },
+ "대전 오월드": {
+  "lat": 36.2899392,
+  "lon": 127.3955241,
+  "display_name": "오월드, 사정공원로, 사정동, 산성동, 중구, 대전광역시, 34989, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "bus_stop",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:09+09:00",
+  "weak_match": false
+ },
+ "더 브란도": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:11+09:00"
+ },
+ "더벤티": {
+  "lat": 37.5722097,
+  "lon": 126.9825786,
+  "display_name": "더벤티, 삼봉로, 종로1가, 공평동, 종로1·2·3·4가동, 종로구, 서울특별시, 03158, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:12+09:00",
+  "weak_match": false
+ },
+ "더서울라이티움": {
+  "lat": 37.545749,
+  "lon": 127.0426796,
+  "display_name": "더서울라이티움, 32-14, 서울숲2길, 성수1가2동, 성동구, 서울특별시, 04769, 대한민국",
+  "osm_class": "building",
+  "osm_type": "commercial",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:13+09:00",
+  "weak_match": false
+ },
+ "덕유산 덕유대 야영장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:14+09:00"
+ },
+ "동백섬": {
+  "lat": 35.1540639,
+  "lon": 129.1520862,
+  "display_name": "동백섬, 부산광역시, 48118, 대한민국",
+  "osm_class": "place",
+  "osm_type": "island",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:16+09:00",
+  "weak_match": false
+ },
+ "뚜레쥬르": {
+  "lat": 37.5569473,
+  "lon": 126.9171777,
+  "display_name": "뚜레쥬르, 18, 월드컵북로5나길, 홍대, 서교동, 마포구, 서울특별시, 04002, 대한민국",
+  "osm_class": "shop",
+  "osm_type": "bakery",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:17+09:00",
+  "weak_match": false
+ },
+ "뚜르 드 몽블랑 (TMB)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:19+09:00"
+ },
+ "롤링홀": {
+  "lat": 37.5484886,
+  "lon": 126.9201356,
+  "display_name": "롤링홀, 35, 어울마당로, 홍대, 서교동, 마포구, 서울특별시, 04048, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "theatre",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:20+09:00",
+  "weak_match": false
+ },
+ "롯데리조트 속초": {
+  "lat": 38.1806824,
+  "lon": 128.6121477,
+  "display_name": "롯데리조트 속초, 186, 대포항길 (동해안 자전거길), 대포동, 속초시, 강원특별자치도, 24900, 대한민국",
+  "osm_class": "leisure",
+  "osm_type": "resort",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:22+09:00",
+  "weak_match": false
+ },
+ "롯데월드몰": {
+  "lat": 37.5137422,
+  "lon": 127.1042466,
+  "display_name": "롯데월드몰, 300, 올림픽로, 신천동, 잠실6동, 송파구, 서울특별시, 05551, 대한민국",
+  "osm_class": "shop",
+  "osm_type": "mall",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:23+09:00",
+  "weak_match": false
+ },
+ "마우이": {
+  "lat": 37.5564727,
+  "lon": 127.090793,
+  "display_name": "마우이, 38, 영화사로, 중곡동, 중곡4동, 광진구, 서울특별시, 04950, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:24+09:00",
+  "weak_match": false
+ },
+ "메가커피": {
+  "lat": 37.4974926,
+  "lon": 127.1473998,
+  "display_name": "메가커피, 1, 마천로41길, 마천동, 마천2동, 송파구, 서울특별시, 05755, 대한민국",
+  "osm_class": "shop",
+  "osm_type": "pastry",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:26+09:00",
+  "weak_match": false
+ },
+ "메이필드호텔 서울": {
+  "lat": 37.5479397,
+  "lon": 126.8183413,
+  "display_name": "메이필드호텔, 94, 방화대로, 외발산동, 발산1동, 강서구, 서울특별시, 07506, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:27+09:00",
+  "weak_match": false
+ },
+ "명동": {
+  "lat": 37.5613134,
+  "lon": 126.9850861,
+  "display_name": "명동, 중구, 서울특별시, 대한민국",
+  "osm_class": "boundary",
+  "osm_type": "administrative",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:28+09:00",
+  "weak_match": false
+ },
+ "명륜진사갈비": {
+  "lat": 37.507343,
+  "lon": 126.910725,
+  "display_name": "명륜진사갈비, 169-1, 신길로, 신길3동, 영등포구, 서울특별시, 07386, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:29+09:00",
+  "weak_match": false
+ },
+ "모나용평 스키장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:31+09:00"
+ },
+ "무등산": {
+  "lat": 35.15719,
+  "lon": 128.50915,
+  "display_name": "무등산, 창원시, 경상남도, 51790, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:32+09:00",
+  "weak_match": false
+ },
+ "미야코지마": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:33+09:00"
+ },
+ "변산반도 고사포 야영장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:34+09:00"
+ },
+ "보네떼르 가평 풀빌라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:36+09:00"
+ },
+ "보라보라섬": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:37+09:00"
+ },
+ "보문관광단지": {
+  "lat": 35.8436334,
+  "lon": 129.287022,
+  "display_name": "보문관광단지, 신평동, 보덕동, 경주시, 경상북도, 38117, 대한민국",
+  "osm_class": "place",
+  "osm_type": "locality",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:39+09:00",
+  "weak_match": false
+ },
+ "본죽&비빔밥": {
+  "lat": 37.5688281,
+  "lon": 126.9776128,
+  "display_name": "본죽&비빔밥(시청점), 78, 세종대로, 태평로1가, 명동, 중구, 서울특별시, 04520, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:40+09:00",
+  "weak_match": false
+ },
+ "부기우기": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:42+09:00"
+ },
+ "부산 클럽디오아시스": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:43+09:00"
+ },
+ "부산국제영화제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:45+09:00"
+ },
+ "부산불꽃축제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:46+09:00"
+ },
+ "부천국제판타스틱영화제": {
+  "lat": 37.5027517,
+  "lon": 126.7652417,
+  "display_name": "부천국제판타스틱영화제 판타스틱오피스, 210, 길주로, 중동, 원미구, 부천시, 경기도, 14547, 대한민국",
+  "osm_class": "building",
+  "osm_type": "office",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:47+09:00",
+  "weak_match": false
+ },
+ "북서울미술관": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:49+09:00"
+ },
+ "북악스카이웨이 팔각정": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:50+09:00"
+ },
+ "브룩5 풀빌라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:51+09:00"
+ },
+ "블루보틀": {
+  "lat": 37.5544219,
+  "lon": 126.9701824,
+  "display_name": "블루보틀, 405, 한강대로, 봉래동2가, 남영동, 용산구, 서울특별시, 04320, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:52+09:00",
+  "weak_match": false
+ },
+ "빕스": {
+  "lat": 37.5585261,
+  "lon": 126.8421925,
+  "display_name": "빕스, 311, 공항대로, 등촌3동, 강서구, 서울특별시, 07591, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:54+09:00",
+  "weak_match": false
+ },
+ "빽다방": {
+  "lat": 37.4934757,
+  "lon": 127.0154789,
+  "display_name": "빽다방, 25, 서초중앙로22길, 서초동, 서초1동, 서초구, 서울특별시, 06634, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:55+09:00",
+  "weak_match": false
+ },
+ "사육신역사공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:57+09:00"
+ },
+ "샤브올데이": {
+  "lat": 37.5389881,
+  "lon": 126.8908777,
+  "display_name": "샤브올데이, 8, 양평로, 양평동5가, 양평2동, 영등포구, 서울특별시, 07204, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:58+09:00",
+  "weak_match": false
+ },
+ "서울 빛초롱 축제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T11:59:59+09:00"
+ },
+ "서울 신라호텔": {
+  "lat": 37.5584479,
+  "lon": 127.0054995,
+  "display_name": "신라호텔, 장충단로, 장충동1가, 장충동, 중구, 서울특별시, 04605, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "bus_stop",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:01+09:00",
+  "weak_match": false
+ },
+ "서울대공원 동물원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:02+09:00"
+ },
+ "서울독립영화제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:03+09:00"
+ },
+ "서울세계불꽃축제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:04+09:00"
+ },
+ "선유도": {
+  "lat": 35.8184605,
+  "lon": 126.4245216,
+  "display_name": "선유도, 옥도면, 군산시, 전북특별자치도, 대한민국",
+  "osm_class": "place",
+  "osm_type": "island",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:06+09:00",
+  "weak_match": false
+ },
+ "선자령": {
+  "lat": 37.7224224,
+  "lon": 128.7451558,
+  "display_name": "선자령, 대관령면, 평창군, 강원특별자치도, 25341, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "saddle",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:08+09:00",
+  "weak_match": false
+ },
+ "성남 율동공원 오토캠핑장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:09+09:00"
+ },
+ "성산일출봉": {
+  "lat": 33.4588891,
+  "lon": 126.9408178,
+  "display_name": "성산일출봉, 284-12, 서귀포시, 제주특별자치도, 63643, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:10+09:00",
+  "weak_match": false
+ },
+ "성수동": {
+  "lat": 33.480952,
+  "lon": 126.412802,
+  "display_name": "성수동, 하귀동남2길, 하귀1리, 애월읍, 제주시, 제주특별자치도, 63052, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "bus_stop",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:11+09:00",
+  "weak_match": false
+ },
+ "성판악 코스": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:12+09:00"
+ },
+ "세이류": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:14+09:00"
+ },
+ "소네바 자니 (Soneva Jani)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:15+09:00"
+ },
+ "소매물도": {
+  "lat": 34.6266153,
+  "lon": 128.549357,
+  "display_name": "소매물도, 통영시, 경상남도, 대한민국",
+  "osm_class": "place",
+  "osm_type": "island",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:17+09:00",
+  "weak_match": false
+ },
+ "소피텔 앰배서더 서울 호텔 & 서비스드 레지던스": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:18+09:00"
+ },
+ "스시로": {
+  "lat": 37.6084135,
+  "lon": 127.0284866,
+  "display_name": "스시로, 동소문로43가길, 길음2동, 성북구, 서울특별시, 02732, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:19+09:00",
+  "weak_match": false
+ },
+ "스시이찌 (광화문·판교 지점 브랜드)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:21+09:00"
+ },
+ "스카이베이 호텔 경포": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:23+09:00"
+ },
+ "스타벅스": {
+  "lat": 37.5656397,
+  "lon": 126.9835223,
+  "display_name": "스타벅스, 50, 을지로, 을지로2가, 명동, 중구, 서울특별시, 04534, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:24+09:00",
+  "weak_match": false
+ },
+ "스타필드 코엑스몰": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:25+09:00"
+ },
+ "시그니엘 부산": {
+  "lat": 35.1598007,
+  "lon": 129.169609,
+  "display_name": "시그니엘 부산, 30, 달맞이길, 중동, 중1동, 해운대구, 부산광역시, 48099, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:27+09:00",
+  "weak_match": false
+ },
+ "신라호텔 제주": {
+  "lat": 33.247476,
+  "lon": 126.406888,
+  "display_name": "신라호텔, 올레길 8코스(월평-대평 올레), 중문동, 서귀포시, 제주특별자치도, 63546, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "bus_stop",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:28+09:00",
+  "weak_match": false
+ },
+ "아웃백 스테이크하우스": {
+  "lat": 37.5590988,
+  "lon": 126.9387657,
+  "display_name": "아웃백 스테이크하우스, 33, 연세로12길, 신촌동, 서대문구, 서울특별시, 03776, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:29+09:00",
+  "weak_match": false
+ },
+ "아쿠아플라넷 광교": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:31+09:00"
+ },
+ "아쿠아플라넷 일산": {
+  "lat": 37.6639187,
+  "lon": 126.7556899,
+  "display_name": "아쿠아플라넷 일산, 보행자길, 대화동, 일산서구, 고양시, 경기도, 10392, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "aquarium",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:32+09:00",
+  "weak_match": false
+ },
+ "아크로폴리스": {
+  "lat": 37.5597331,
+  "lon": 126.9305921,
+  "display_name": "아크로폴리스, 신촌로7안길, 신촌동, 서대문구, 서울특별시, 03783, 대한민국",
+  "osm_class": "landuse",
+  "osm_type": "residential",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:34+09:00",
+  "weak_match": false
+ },
+ "앙코르": {
+  "lat": 37.5761404,
+  "lon": 127.0260675,
+  "display_name": "소일, 22, 라마다 앙코르 동대문 호텔 20층 (신설동), 왕산로, 신설동, 용신동, 동대문구, 서울특별시, 02582, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:35+09:00",
+  "weak_match": false
+ },
+ "애슐리 퀸즈": {
+  "lat": 36.6564074,
+  "lon": 127.4908761,
+  "display_name": "애슐리 퀸즈, 안덕벌로, 내덕동, 청원구, 청주시, 충청북도, 28500, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:37+09:00",
+  "weak_match": false
+ },
+ "양주르 글램핑 캠핑장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:38+09:00"
+ },
+ "에버글레이즈 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:39+09:00"
+ },
+ "에베레스트 베이스캠프": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:40+09:00"
+ },
+ "여의도": {
+  "lat": 37.5256731,
+  "lon": 126.9252171,
+  "display_name": "여의도, 영등포구, 서울특별시, 대한민국",
+  "osm_class": "place",
+  "osm_type": "island",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:42+09:00",
+  "weak_match": false
+ },
+ "여의도 더현대 서울": {
+  "lat": 37.5259638,
+  "lon": 126.9284184,
+  "display_name": "더현대 서울, 108, 여의대로, 여의도동, 여의동, 영등포구, 서울특별시, 07335, 대한민국",
+  "osm_class": "shop",
+  "osm_type": "department_store",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:43+09:00",
+  "weak_match": false
+ },
+ "연곡해변 솔향기캠핑장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:45+09:00"
+ },
+ "영실 코스": {
+  "lat": 33.3591245,
+  "lon": 126.501873,
+  "display_name": "영실-윗세 코스, 광령리, 중문동, 서귀포시, 제주특별자치도, 63077, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "path",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:46+09:00",
+  "weak_match": false
+ },
+ "예술의전당 한가람미술관": {
+  "lat": 37.4802407,
+  "lon": 127.0144397,
+  "display_name": "한가람미술관, 남부순환로328길, 서초3동, 서초구, 서울특별시, 06757, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "gallery",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:47+09:00",
+  "weak_match": false
+ },
+ "오대산국립공원": {
+  "lat": 37.7700937,
+  "lon": 128.5929221,
+  "display_name": "오대산국립공원, 평창군, 강원특별자치도, 대한민국",
+  "osm_class": "boundary",
+  "osm_type": "national_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:49+09:00",
+  "weak_match": false
+ },
+ "오션월드": {
+  "lat": 37.6491952,
+  "lon": 127.6859369,
+  "display_name": "오션월드, 한치골길, 팔봉리, 서면, 홍천군, 강원특별자치도, 25101, 대한민국",
+  "osm_class": "leisure",
+  "osm_type": "water_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:50+09:00",
+  "weak_match": false
+ },
+ "오아후": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:52+09:00"
+ },
+ "올림픽 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:53+09:00"
+ },
+ "올림픽홀": {
+  "lat": 37.514747,
+  "lon": 127.1275894,
+  "display_name": "올림픽홀, 424, 올림픽로, 오륜동, 잠실4동, 송파구, 서울특별시, 05540, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "theatre",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:55+09:00",
+  "weak_match": false
+ },
+ "완도 청산도": {
+  "lat": 34.1834269,
+  "lon": 126.8811435,
+  "display_name": "청산도, 청계리, 완도군, 전남광주통합특별시, 59151, 대한민국",
+  "osm_class": "place",
+  "osm_type": "island",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:56+09:00",
+  "weak_match": false
+ },
+ "용마산": {
+  "lat": 37.573993,
+  "lon": 127.0865798,
+  "display_name": "용마산, 18, 면목로28길, 면목도시개발아파트, 면목4동, 중랑구, 서울특별시, 02254, 대한민국",
+  "osm_class": "railway",
+  "osm_type": "station",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:58+09:00",
+  "weak_match": false
+ },
+ "울산바위 코스": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:00:59+09:00"
+ },
+ "웅진플레이도시": {
+  "lat": 37.4994031,
+  "lon": 126.7440606,
+  "display_name": "웅진플레이도시, 2, 조마루로, 상동, 원미구, 부천시, 경기도, 14592, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "theme_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:01+09:00",
+  "weak_match": false
+ },
+ "이디야": {
+  "lat": 37.5833127,
+  "lon": 127.0548163,
+  "display_name": "이디야(시립대점), 164 (전농동), 서울시립대로, 전농동, 전농2동, 동대문구, 서울특별시, 02505, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:02+09:00",
+  "weak_match": false
+ },
+ "이시가키섬": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:04+09:00"
+ },
+ "이집트의 피라미드와 스핑크스 (기자 네크로폴리스)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:05+09:00"
+ },
+ "이촌한강공원": {
+  "lat": 37.518507,
+  "lon": 126.9673584,
+  "display_name": "이촌한강공원, 이촌1동, 용산구, 서울특별시, 대한민국",
+  "osm_class": "leisure",
+  "osm_type": "park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:06+09:00",
+  "weak_match": false
+ },
+ "이탈리아 로마 역사 지구": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:08+09:00"
+ },
+ "이화백주": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:09+09:00"
+ },
+ "익선동 한옥거리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:10+09:00"
+ },
+ "일엽편주 약주": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:12+09:00"
+ },
+ "전주국제영화제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:13+09:00"
+ },
+ "제주 신화월드": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:15+09:00"
+ },
+ "제주 올레길": {
+  "lat": 33.3336227,
+  "lon": 126.2549244,
+  "display_name": "올레길 14 (Ollegil 14), 저지리, 한경면, 제주시, 제주특별자치도, 63005, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "residential",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:16+09:00",
+  "weak_match": false
+ },
+ "지장수 막걸리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:18+09:00"
+ },
+ "진해군항제": {
+  "lat": 35.1493872,
+  "lon": 128.6596063,
+  "display_name": "진해군항제, 백구로, 수송동, 여좌동, 진해구, 창원시, 경상남도, 51679, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "attraction",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:19+09:00",
+  "weak_match": false
+ },
+ "청계산": {
+  "lat": 37.421899,
+  "lon": 127.0432171,
+  "display_name": "청계산, 과천시, 경기도, 13451, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:20+09:00",
+  "weak_match": false
+ },
+ "청산도": {
+  "lat": 34.1834269,
+  "lon": 126.8811435,
+  "display_name": "청산도, 양중리, 완도군, 전남광주통합특별시, 59151, 대한민국",
+  "osm_class": "place",
+  "osm_type": "island",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:22+09:00",
+  "weak_match": false
+ },
+ "춘천 리버노스 풀빌라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:23+09:00"
+ },
+ "카트마이 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:25+09:00"
+ },
+ "컴포즈커피": {
+  "lat": 37.5011272,
+  "lon": 127.0112392,
+  "display_name": "컴포즈커피, 서초중앙로33길, 반포4동, 서초구, 서울특별시, 06593, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:26+09:00",
+  "weak_match": false
+ },
+ "콘래드 서울": {
+  "lat": 37.5253892,
+  "lon": 126.9266335,
+  "display_name": "콘래드 서울, 10, 국제금융로, 여의도동, 여의동, 영등포구, 서울특별시, 07326, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:28+09:00",
+  "weak_match": false
+ },
+ "쿠라스시": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:29+09:00"
+ },
+ "쿠우쿠우": {
+  "lat": 37.5966307,
+  "lon": 127.0874333,
+  "display_name": "쿠우쿠우, 316, 망우로, 상봉2동, 중랑구, 서울특별시, 02148, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:31+09:00",
+  "weak_match": false
+ },
+ "클럽 FF": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:32+09:00"
+ },
+ "탕화쿵푸마라탕": {
+  "lat": 37.547261,
+  "lon": 127.073418,
+  "display_name": "탕화쿵푸마라탕, 394, 광나루로, 화양동, 광진구, 서울특별시, 05009, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:33+09:00",
+  "weak_match": false
+ },
+ "태기산": {
+  "lat": 37.6021238,
+  "lon": 128.285217,
+  "display_name": "태기산, 둔내면, 횡성군, 강원특별자치도, 25261, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:35+09:00",
+  "weak_match": false
+ },
+ "태백산 눈축제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:36+09:00"
+ },
+ "태안해안 학암포 야영장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:38+09:00"
+ },
+ "태안해안국립공원": {
+  "lat": 36.668417,
+  "lon": 126.1508236,
+  "display_name": "태안해안국립공원, 태안군, 충청남도, 대한민국",
+  "osm_class": "boundary",
+  "osm_type": "national_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:40+09:00",
+  "weak_match": false
+ },
+ "테라로사": {
+  "lat": 37.5617187,
+  "lon": 126.8247837,
+  "display_name": "테라로사, 마곡중앙3로, 공항동, 강서구, 서울특별시, 07800, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:41+09:00",
+  "weak_match": false
+ },
+ "통인시장": {
+  "lat": 37.5807552,
+  "lon": 126.9699963,
+  "display_name": "통인시장, 18, 자하문로15길, 통인동, 청운효자동, 종로구, 서울특별시, 03036, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "marketplace",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:42+09:00",
+  "weak_match": false
+ },
+ "파라다이스 호텔 부산": {
+  "lat": 35.1602041,
+  "lon": 129.1652071,
+  "display_name": "파라다이스 호텔 부산, 296, 해운대해변로298번길, 중동, 중1동, 해운대구, 부산광역시, 48095, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:44+09:00",
+  "weak_match": false
+ },
+ "파라다이스시티": {
+  "lat": 37.4370969,
+  "lon": 126.4599193,
+  "display_name": "파라다이스시티, 공항로424번길, 인천국제공항 제1국제업무단지, 운서동, 영종구, 인천광역시, 22382, 대한민국",
+  "osm_class": "railway",
+  "osm_type": "station",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:45+09:00",
+  "weak_match": false
+ },
+ "파리바게뜨": {
+  "lat": 37.5024183,
+  "lon": 127.0119329,
+  "display_name": "파리바게뜨, 고무래로, 반포1동, 서초구, 서울특별시, 06599, 대한민국",
+  "osm_class": "shop",
+  "osm_type": "bakery",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:46+09:00",
+  "weak_match": false
+ },
+ "평창 송어축제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:47+09:00"
+ },
+ "포시즌스 호텔 서울": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:49+09:00"
+ },
+ "포천 더 케이즈": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:51+09:00"
+ },
+ "폴바셋": {
+  "lat": 37.5632439,
+  "lon": 126.9753696,
+  "display_name": "폴바셋, 124, 서소문로, 서소문동, 소공동, 중구, 서울특별시, 04514, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:52+09:00",
+  "weak_match": false
+ },
+ "하와이": {
+  "lat": 37.5639568,
+  "lon": 126.926783,
+  "display_name": "하와이, 4-3, 동교로52길, 연남동, 마포구, 서울특별시, 03981, 대한민국",
+  "osm_class": "shop",
+  "osm_type": "hairdresser",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:54+09:00",
+  "weak_match": false
+ },
+ "한국의 갯벌": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:55+09:00"
+ },
+ "한려해상 국립공원": {
+  "lat": 34.724857,
+  "lon": 127.983224,
+  "display_name": "한려해상 국립공원, 상주면, 남해군, 경상남도, 52440, 대한민국",
+  "osm_class": "leisure",
+  "osm_type": "nature_reserve",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:57+09:00",
+  "weak_match": false
+ },
+ "한산소곡주 (18도)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:01:58+09:00"
+ },
+ "한솥도시락": {
+  "lat": 37.5983888,
+  "lon": 127.0558084,
+  "display_name": "한솥도시락, 36, 1층 (이문동), 천장산로7길, 이문동, 이문2동, 동대문구, 서울특별시, 02449, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:00+09:00",
+  "weak_match": false
+ },
+ "한탄강관광지 오토캠핑장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:01+09:00"
+ },
+ "해창 막걸리 (12도)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:02+09:00"
+ },
+ "홍대거리": {
+  "lat": 37.5544418,
+  "lon": 126.9225125,
+  "display_name": "홍대거리, 서교동, 마포구, 서울특별시, 04055, 대한민국",
+  "osm_class": "place",
+  "osm_type": "neighbourhood",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:04+09:00",
+  "weak_match": false
+ },
+ "화천 산천어축제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:05+09:00"
+ },
+ "휘닉스 리조트 평창": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:06+09:00"
+ },
+ "5번가": {
+  "lat": 36.9761654,
+  "lon": 126.9977199,
+  "display_name": "5번가, 당거리, 평택시, 경기도, 17927, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "tertiary",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:30+09:00",
+  "weak_match": false
+ },
+ "Alchemist": {
+  "lat": 36.5658611,
+  "lon": 128.7327232,
+  "display_name": "Alchemist, 서동문로, 목성동, 안동시, 경상북도, 36701, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:31+09:00",
+  "weak_match": false
+ },
+ "Ansan": {
+  "lat": 37.3217152,
+  "lon": 126.8308604,
+  "display_name": "안산시, 경기도, 대한민국",
+  "osm_class": "boundary",
+  "osm_type": "administrative",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:32+09:00",
+  "weak_match": false
+ },
+ "BLT 스테이크 (동대문 JW 메리어트)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:34+09:00"
+ },
+ "Beacon Theatre": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:36+09:00"
+ },
+ "Blue Note Jazz Club (New York)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:37+09:00"
+ },
+ "Bluebird Cafe": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:38+09:00"
+ },
+ "Club Bbang": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:40+09:00"
+ },
+ "DMZ국제다큐멘터리영화제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:41+09:00"
+ },
+ "Denali National Park and Preserve": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:43+09:00"
+ },
+ "Eatanic Garden (Josun Palace Seoul)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:44+09:00"
+ },
+ "Europa-Park": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:45+09:00"
+ },
+ "Flavors (JW Marriott Hotel Seoul)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:47+09:00"
+ },
+ "Gongju, South Korea": {
+  "lat": 36.47257,
+  "lon": 127.09124,
+  "display_name": "공주시, 충청남도, 대한민국",
+  "osm_class": "boundary",
+  "osm_type": "administrative",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:48+09:00",
+  "weak_match": false
+ },
+ "Grand Kitchen (Grand InterContinental Seoul Parnas)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:50+09:00"
+ },
+ "IFC몰 여의도": {
+  "lat": 37.525249,
+  "lon": 126.926033,
+  "display_name": "렌위치, 10, 국제금융로, 여의도동, 여의동, 영등포구, 서울특별시, 07326, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "fast_food",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:51+09:00",
+  "weak_match": false
+ },
+ "L7 해운대 바이 롯데호텔": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:52+09:00"
+ },
+ "LVMH": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:54+09:00"
+ },
+ "Mandapa, a Ritz-Carlton Reserve (발리)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:55+09:00"
+ },
+ "Nihi Sumba Island": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:56+09:00"
+ },
+ "Nujuma, a Ritz-Carlton Reserve (사우디 홍해)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:58+09:00"
+ },
+ "One&Only": {
+  "lat": 37.5523852,
+  "lon": 126.914308,
+  "display_name": "Only One 갈비, 46, 양화로11길, 서교동, 마포구, 서울특별시, 04035, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:02:59+09:00",
+  "weak_match": false
+ },
+ "PEEPS(핍스)": {
+  "lat": 37.5468859,
+  "lon": 127.0424409,
+  "display_name": "핍스(PEEPS), 16-25, 서울숲4길, 성수1가2동, 성동구, 서울특별시, 04768, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:01+09:00",
+  "weak_match": false
+ },
+ "Patina Osaka": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:02+09:00"
+ },
+ "Rosewood": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:04+09:00"
+ },
+ "Sofitel Ambassador Seoul Hotel & Serviced Residences": {
+  "lat": 37.5137796,
+  "lon": 127.1062154,
+  "display_name": "소피텔 앰배서더, 잠실로, 신천동, 잠실6동, 송파구, 서울특별시, 05552, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:05+09:00",
+  "weak_match": false
+ },
+ "Songdo Central Park Hotel": {
+  "lat": 37.3905549,
+  "lon": 126.6374941,
+  "display_name": "송도센트럴파크호텔, 193, 테크노파크로, 송도4동, 연수구, 인천광역시, 22009, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "hotel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:06+09:00",
+  "weak_match": false
+ },
+ "United States Virgin Islands": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:08+09:00"
+ },
+ "Vinpearl Resort & Spa Phu Quoc": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:09+09:00"
+ },
+ "가야고분군": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:11+09:00"
+ },
+ "가평": {
+  "lat": 37.8145183,
+  "lon": 127.5107625,
+  "display_name": "가평, 제2경춘국도, 덕현리, 가평읍, 가평군, 경기도, 12449, 대한민국",
+  "osm_class": "railway",
+  "osm_type": "station",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:13+09:00",
+  "weak_match": false
+ },
+ "가평 JH풀빌라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:14+09:00"
+ },
+ "가평 더큐24 풀빌라펜션": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:16+09:00"
+ },
+ "가평 마이다스 호텔 앤 리조트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:17+09:00"
+ },
+ "가평 미라몬티 풀빌라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:18+09:00"
+ },
+ "가평 산바라기 캠핑장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:20+09:00"
+ },
+ "가평 세인트21 독채 풀빌라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:21+09:00"
+ },
+ "가평 아디엘 풀빌라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:22+09:00"
+ },
+ "가평 아침고요수목원 오색별빛정원전": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:23+09:00"
+ },
+ "가평 애림 감성풀빌라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:25+09:00"
+ },
+ "가평 이뜨랜리조트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:26+09:00"
+ },
+ "가평 펫트리 캠핑파크": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:28+09:00"
+ },
+ "갈라파고스 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:29+09:00"
+ },
+ "갓포이든": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:30+09:00"
+ },
+ "강릉 바우길": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:31+09:00"
+ },
+ "강원 인제 원대리 자작나무 숲": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:33+09:00"
+ },
+ "강원도 (홍천)": {
+  "lat": 37.6983221,
+  "lon": 127.891168,
+  "display_name": "홍천고등학교, 석화안길2길, 갈마곡리, 홍천읍, 홍천군, 강원특별자치도, 25125, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "school",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:34+09:00",
+  "weak_match": false
+ },
+ "개똥이네애견캠핑장": {
+  "lat": 37.7201683,
+  "lon": 127.7605909,
+  "display_name": "개똥이네애견캠핑장, 원소길, 전치곡리, 북방면, 홍천군, 강원특별자치도, 25111, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "camp_site",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:35+09:00",
+  "weak_match": false
+ },
+ "거제": {
+  "lat": 35.1896664,
+  "lon": 129.0744559,
+  "display_name": "거제, 17, 법원남로9번길, 거제1동, 연제구, 부산광역시, 47511, 대한민국",
+  "osm_class": "railway",
+  "osm_type": "station",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:36+09:00",
+  "weak_match": false
+ },
+ "격포해수욕장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:38+09:00"
+ },
+ "경기도어린이박물관": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:39+09:00"
+ },
+ "경주 남산": {
+  "lat": 36.0252,
+  "lon": 129.2244083,
+  "display_name": "남산, 경주시, 경상북도, 38009, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:40+09:00",
+  "weak_match": false
+ },
+ "계룡산 수통골 코스": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:42+09:00"
+ },
+ "고성 성인대": {
+  "lat": 38.2177631,
+  "lon": 128.4651893,
+  "display_name": "성인대, 토성면, 고성군, 강원특별자치도, 24768, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:44+09:00",
+  "weak_match": false
+ },
+ "고성 신선대": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:45+09:00"
+ },
+ "고성 아야진 해수욕장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:46+09:00"
+ },
+ "공룡능선": {
+  "lat": 38.1460729,
+  "lon": 128.4534165,
+  "display_name": "공룡능선, 대포동, 속초시, 인제군, 강원특별자치도, 24903, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "path",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:48+09:00",
+  "weak_match": false
+ },
+ "공주 겨울공주 군밤축제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:49+09:00"
+ },
+ "관음사 코스": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:50+09:00"
+ },
+ "광교산": {
+  "lat": 37.3342636,
+  "lon": 127.0170687,
+  "display_name": "광교산, 광교산로, 상광교동, 장안구, 수원시, 경기도, 16211, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "bus_stop",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:52+09:00",
+  "weak_match": false
+ },
+ "광덕산": {
+  "lat": 36.6875578,
+  "lon": 127.0275761,
+  "display_name": "광덕산, 천안시, 충청남도, 31220, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:53+09:00",
+  "weak_match": false
+ },
+ "광명동굴": {
+  "lat": 37.4268147,
+  "lon": 126.8655162,
+  "display_name": "광명동굴, 142, 가학로85번길, 학온동, 광명시, 경기도, 14341, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "attraction",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:55+09:00",
+  "weak_match": false
+ },
+ "괴레메": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:56+09:00"
+ },
+ "교토의 역사 유적": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:57+09:00"
+ },
+ "구례 300리 벚꽃축제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:03:59+09:00"
+ },
+ "구룡야영장 (치악산)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:00+09:00"
+ },
+ "국립고궁박물관": {
+  "lat": 37.5765671,
+  "lon": 126.9749691,
+  "display_name": "국립고궁박물관, 12, 효자로, 창성동, 청운효자동, 종로구, 서울특별시, 03045, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "museum",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:02+09:00",
+  "weak_match": false
+ },
+ "국립민속박물관 어린이박물관": {
+  "lat": 37.581905,
+  "lon": 126.9787649,
+  "display_name": "국립민속박물관 어린이박물관, 청와대로, 궁정동, 청운효자동, 종로구, 서울특별시, 03054, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "museum",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:03+09:00",
+  "weak_match": false
+ },
+ "국립중앙박물관 어린이박물관": {
+  "lat": 37.5238304,
+  "lon": 126.9783367,
+  "display_name": "국립중앙박물관 어린이박물관, 137, 서빙고로, 용산동6가, 서빙고동, 용산구, 서울특별시, 04383, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "museum",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:05+09:00",
+  "weak_match": false
+ },
+ "국립해양박물관": {
+  "lat": 35.0786526,
+  "lon": 129.0802577,
+  "display_name": "국립해양박물관, 45, 해양로301번길, 동삼동, 동삼1동, 영도구, 부산광역시, 49111, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "museum",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:06+09:00",
+  "weak_match": false
+ },
+ "권금성 케이블카": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:07+09:00"
+ },
+ "그라운드시소 한남": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:09+09:00"
+ },
+ "그랜드 프리즈매틱 스프링": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:10+09:00"
+ },
+ "그랜드캐년 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:12+09:00"
+ },
+ "그랜드캐년 림투림": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:13+09:00"
+ },
+ "글램비 글램핑": {
+  "lat": 37.1699106,
+  "lon": 126.6280064,
+  "display_name": "글램비 글램핑, 해안길, 만세구, 화성시, 경기도, 18553, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "camp_site",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:14+09:00",
+  "weak_match": false
+ },
+ "글레이셔 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:15+09:00"
+ },
+ "글레이셔 베이 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:17+09:00"
+ },
+ "금정산 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:19+09:00"
+ },
+ "길리 메노": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:20+09:00"
+ },
+ "김포한강오토캠핑장": {
+  "lat": 37.7028805,
+  "lon": 126.6530552,
+  "display_name": "김포한강오토캠핑장, 월하로912번길, 하성면, 김포시, 경기도, 10013, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "camp_site",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:21+09:00",
+  "weak_match": false
+ },
+ "난지캠핑장": {
+  "lat": 37.5698375,
+  "lon": 126.872178,
+  "display_name": "난지캠핑장, 강변북로, 상암동, 마포구, 서울특별시, 10544, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "camp_site",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:23+09:00",
+  "weak_match": false
+ },
+ "남미 파타고니아": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:24+09:00"
+ },
+ "남산 둘레길": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:26+09:00"
+ },
+ "네팔 사가르마타 국립공원 (에베레스트 지역)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:27+09:00"
+ },
+ "누사 페니다 섬": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:28+09:00"
+ },
+ "뉴질랜드 남섬": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:30+09:00"
+ },
+ "느린마을": {
+  "lat": 37.5537738,
+  "lon": 126.9219456,
+  "display_name": "느린마을, 홍익로3길, 홍대거리, 서교동, 마포구, 서울특별시, 04039, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:31+09:00",
+  "weak_match": false
+ },
+ "느린마을 방울톡 막걸리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:32+09:00"
+ },
+ "느린마을 약주": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:34+09:00"
+ },
+ "다랭이팜": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:35+09:00"
+ },
+ "단양": {
+  "lat": 36.9731041,
+  "lon": 128.34404,
+  "display_name": "단양, 896, 단양로, 증도리, 단양군, 충청북도, 27027, 대한민국",
+  "osm_class": "railway",
+  "osm_type": "station",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:36+09:00",
+  "weak_match": false
+ },
+ "담양 금성산성 캠핑장": {
+  "lat": 35.3705128,
+  "lon": 127.0218936,
+  "display_name": "메타파크카라반 캠핑장, 금성산성길, 금성면, 담양군, 전남광주통합특별시, 57301, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "camp_site",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:38+09:00",
+  "weak_match": false
+ },
+ "담은": {
+  "lat": 37.5747051,
+  "lon": 126.9216771,
+  "display_name": "담은(충무김밥, 김밥), 35, 가재울로, 남가좌동, 남가좌2동, 서대문구, 서울특별시, 03710, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:39+09:00",
+  "weak_match": false
+ },
+ "담은 리저브 30일": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:41+09:00"
+ },
+ "대몽재 1779": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:42+09:00"
+ },
+ "대천겨울바다사랑 축제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:44+09:00"
+ },
+ "도쿄 디즈니리조트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:45+09:00"
+ },
+ "도쿄 디즈니씨": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:47+09:00"
+ },
+ "도한 청명주 스파클링": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:49+09:00"
+ },
+ "독도": {
+  "lat": 37.2420842,
+  "lon": 131.8646964,
+  "display_name": "독도, 독도리, 울릉군, 경상북도, 40240, 대한민국",
+  "osm_class": "place",
+  "osm_type": "archipelago",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:50+09:00",
+  "weak_match": false
+ },
+ "독립기념관": {
+  "lat": 36.783045,
+  "lon": 127.224876,
+  "display_name": "독립기념관, 단풍나무 숲길, 동남구, 천안시, 충청남도, 31231, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "museum",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:51+09:00",
+  "weak_match": false
+ },
+ "독브루어리 하루찬막걸리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:53+09:00"
+ },
+ "두찜": {
+  "lat": 37.5877948,
+  "lon": 126.9365223,
+  "display_name": "두찜, 124, 홍제내길, 홍제1동, 서대문구, 서울특별시, 03640, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:54+09:00",
+  "weak_match": false
+ },
+ "라연": {
+  "lat": 37.5555154,
+  "lon": 127.0051801,
+  "display_name": "라연, 249, 동호로, 장충동1가, 장충동, 중구, 서울특별시, 04605, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:56+09:00",
+  "weak_match": false
+ },
+ "라화쿵푸": {
+  "lat": 37.5923496,
+  "lon": 127.0173127,
+  "display_name": "라화쿵푸, 14, 동소문로20가길, 동선동1가, 동선동, 성북구, 서울특별시, 02845, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:58+09:00",
+  "weak_match": false
+ },
+ "레고랜드 코리아": {
+  "lat": 37.8854071,
+  "lon": 127.6972836,
+  "display_name": "레고랜드 코리아, 128, 하중도길, 중도동, 근화동, 춘천시, 강원특별자치도, 24240, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "theme_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:04:59+09:00",
+  "weak_match": false
+ },
+ "로운 샤브샤브": {
+  "lat": 37.5550282,
+  "lon": 126.9359824,
+  "display_name": "로운 샤브샤브 신촌점, 94, 신촌로, 동교동, 서교동, 마포구, 서울특별시, 04058, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:00+09:00",
+  "weak_match": false
+ },
+ "롯데리조트 부여": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:02+09:00"
+ },
+ "롯데호텔 제주": {
+  "lat": 33.2485498,
+  "lon": 126.4106406,
+  "display_name": "롯데호텔 제주 카지노, 올레길 8코스(월평-대평 올레), 중문동, 서귀포시, 제주특별자치도, 63546, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "casino",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:03+09:00",
+  "weak_match": false
+ },
+ "마데이라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:05+09:00"
+ },
+ "마라공방": {
+  "lat": 37.5724426,
+  "lon": 126.9831886,
+  "display_name": "마라공방, 우정국로, 종로1가, 공평동, 종로1·2·3·4가동, 종로구, 서울특별시, 03149, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:06+09:00",
+  "weak_match": false
+ },
+ "마르티니크": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:07+09:00"
+ },
+ "맑은내일 스파클링 막걸리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:09+09:00"
+ },
+ "맘모스베이커리": {
+  "lat": 36.5647099,
+  "lon": 128.731029,
+  "display_name": "맘모스베이커리, 164-1, 문화광장길, 남부동, 안동시, 경상북도, 36701, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:11+09:00",
+  "weak_match": false
+ },
+ "망원시장": {
+  "lat": 37.5566206,
+  "lon": 126.9060503,
+  "display_name": "망원시장, 망원로8길, 15통, 망원1동, 마포구, 서울특별시, 04010, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "marketplace",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:12+09:00",
+  "weak_match": false
+ },
+ "매드포갈릭": {
+  "lat": 37.5710599,
+  "lon": 126.9790059,
+  "display_name": "매드포갈릭, 종로3길, 종로1가, 청진동, 종로1·2·3·4가동, 종로구, 서울특별시, 03155, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:14+09:00",
+  "weak_match": false
+ },
+ "메가엠지씨커피": {
+  "lat": 37.536964,
+  "lon": 127.089316,
+  "display_name": "메가엠지씨커피 신자초사거리점, 596, 뚝섬로, 자양2동, 광진구, 서울특별시, 05050, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:15+09:00",
+  "weak_match": false
+ },
+ "명인 안동소주 (박재서 명인)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:16+09:00"
+ },
+ "모던 아트의 탄생": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:18+09:00"
+ },
+ "모수": {
+  "lat": 37.5412141,
+  "lon": 126.9961852,
+  "display_name": "모수, 4, 회나무로41길, 경리단길, 이태원동, 이태원2동, 용산구, 서울특별시, 04344, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:19+09:00",
+  "weak_match": false
+ },
+ "묵호": {
+  "lat": 37.546174,
+  "lon": 129.1081611,
+  "display_name": "묵호, 향로봉길, 발한동, 동해시, 강원특별자치도, 25728, 대한민국",
+  "osm_class": "railway",
+  "osm_type": "station",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:21+09:00",
+  "weak_match": false
+ },
+ "문배술 40도 세트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:22+09:00"
+ },
+ "문배술 40도 특1호 세트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:24+09:00"
+ },
+ "미미라인 명동점": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:25+09:00"
+ },
+ "민속주 안동소주 선물세트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:27+09:00"
+ },
+ "배상면주가": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:28+09:00"
+ },
+ "배상면주가 느린마을 홍시과실주 세트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:30+09:00"
+ },
+ "백련막걸리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:31+09:00"
+ },
+ "백세고": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:33+09:00"
+ },
+ "베트남 다낭": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:34+09:00"
+ },
+ "베트남 푸꾸옥": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:35+09:00"
+ },
+ "별산 스파클링": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:37+09:00"
+ },
+ "복분자음 세트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:38+09:00"
+ },
+ "부산": {
+  "lat": 35.1799528,
+  "lon": 129.0752365,
+  "display_name": "부산광역시, 대한민국",
+  "osm_class": "boundary",
+  "osm_type": "administrative",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:39+09:00",
+  "weak_match": false
+ },
+ "북한강": {
+  "lat": 37.7031715,
+  "lon": 126.5670069,
+  "display_name": "북한강, 2559, 김포대로, 월곶면, 김포시, 경기도, 10016, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:41+09:00",
+  "weak_match": false
+ },
+ "비발디파크": {
+  "lat": 37.6417686,
+  "lon": 127.6874691,
+  "display_name": "비발디파크, 굴업리, 서면, 홍천군, 강원특별자치도, 25102, 대한민국",
+  "osm_class": "landuse",
+  "osm_type": "winter_sports",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:42+09:00",
+  "weak_match": false
+ },
+ "빛의 시어터": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:44+09:00"
+ },
+ "사운드는 언제나 살아있다": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:45+09:00"
+ },
+ "삼원가든": {
+  "lat": 36.6678711,
+  "lon": 129.1155706,
+  "display_name": "삼원가든, 중앙로, 동부리, 영양읍, 영양군, 경상북도, 36537, 대한민국",
+  "osm_class": "building",
+  "osm_type": "house",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:47+09:00",
+  "weak_match": false
+ },
+ "서울대공원": {
+  "lat": 37.4339353,
+  "lon": 127.0113836,
+  "display_name": "서울대공원, 80, 대공원광장로, 막계동, 과천시, 경기도, 13829, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "theme_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:48+09:00",
+  "weak_match": false
+ },
+ "서울스카이 전망대": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:49+09:00"
+ },
+ "서울윈터페스타": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:50+09:00"
+ },
+ "석굴암": {
+  "lat": 35.7948033,
+  "lon": 129.3491954,
+  "display_name": "석굴암, 비법정탐방로, 불국동, 경주시, 경상북도, 38127, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "place_of_worship",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:51+09:00",
+  "weak_match": false
+ },
+ "세빛섬": {
+  "lat": 37.5117282,
+  "lon": 126.9949079,
+  "display_name": "세빛섬, 세빛섬 연결다리, 반포동, 반포2동, 서초구, 서울특별시, 06500, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "attraction",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:53+09:00",
+  "weak_match": false
+ },
+ "소림마라": {
+  "lat": 34.7478518,
+  "lon": 127.6758171,
+  "display_name": "소림마라, 웅천중앙로, 웅천동, 여수시, 전남광주통합특별시, 59692, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:54+09:00",
+  "weak_match": false
+ },
+ "속초 중앙시장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:55+09:00"
+ },
+ "순천만 습지": {
+  "lat": 34.8852225,
+  "lon": 127.5094095,
+  "display_name": "순천만자연생태공원, 대대동, 선학리, 순천시, 전남광주통합특별시, 대한민국",
+  "osm_class": "leisure",
+  "osm_type": "park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:56+09:00",
+  "weak_match": false
+ },
+ "스담 (중구 신당동)": {
+  "lat": 37.5597481,
+  "lon": 127.0138805,
+  "display_name": "스담, 02-01, 다산로28길, 신당동, 청구동, 중구, 서울특별시, 04589, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:58+09:00",
+  "weak_match": false
+ },
+ "스시오오모토 (성수·뚝섬점)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:05:59+09:00"
+ },
+ "스타필드 수원": {
+  "lat": 37.2874448,
+  "lon": 126.9915752,
+  "display_name": "스타필드 수원, 장안구, 수원시, 경기도, 16318, 대한민국",
+  "osm_class": "landuse",
+  "osm_type": "retail",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:01+09:00",
+  "weak_match": false
+ },
+ "스타필드 하남": {
+  "lat": 37.5454452,
+  "lon": 127.2240568,
+  "display_name": "스타필드 하남, 750, 미사대로, 신장동, 신장2동, 하남시, 경기도, 12942, 대한민국",
+  "osm_class": "shop",
+  "osm_type": "department_store",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:02+09:00",
+  "weak_match": false
+ },
+ "신사동 가로수길": {
+  "lat": 37.5210841,
+  "lon": 127.0230203,
+  "display_name": "신사동 가로수길, 신사동, 강남구, 서울특별시, 06036, 대한민국",
+  "osm_class": "landuse",
+  "osm_type": "retail",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:04+09:00",
+  "weak_match": false
+ },
+ "아쿠아필드 하남": {
+  "lat": 37.5459999,
+  "lon": 127.2235085,
+  "display_name": "아쿠아필드 하남, 750, 미사대로, 신장동, 신장2동, 하남시, 경기도, 12942, 대한민국",
+  "osm_class": "leisure",
+  "osm_type": "water_park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:05+09:00",
+  "weak_match": false
+ },
+ "알펜시아": {
+  "lat": 37.6624412,
+  "lon": 128.6809201,
+  "display_name": "알펜시아 스키점프 센터, 솔봉로, 용산리, 대관령면, 평창군, 강원특별자치도, 25351, 대한민국",
+  "osm_class": "leisure",
+  "osm_type": "stadium",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:06+09:00",
+  "weak_match": false
+ },
+ "압구정 로데오 거리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:07+09:00"
+ },
+ "엘리시안 강촌": {
+  "lat": 37.8166552,
+  "lon": 127.5871415,
+  "display_name": "Elysian Gangchon Ski Resort, 북한강변길, 남산면, 춘천시, 강원특별자치도, 24464, 대한민국",
+  "osm_class": "leisure",
+  "osm_type": "recreation_ground",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:09+09:00",
+  "weak_match": false
+ },
+ "여의도 한강공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:11+09:00"
+ },
+ "예스24 라이브홀": {
+  "lat": 37.5457518,
+  "lon": 127.1079984,
+  "display_name": "예스24 라이브홀, 20, 구천면로, 광장동, 광진구, 서울특별시, 04970, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "theatre",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:12+09:00",
+  "weak_match": false
+ },
+ "오관스시 (동대문구 회기동)": {
+  "lat": 37.5916044,
+  "lon": 127.0500569,
+  "display_name": "오관스시, 121 (회기동), 회기로, 회기동, 청량리동, 동대문구, 서울특별시, 02456, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:13+09:00",
+  "weak_match": false
+ },
+ "올댓재즈": {
+  "lat": 37.5351088,
+  "lon": 126.9944864,
+  "display_name": "올댓재즈, 12, 이태원로27가길, 이태원, 이태원1동, 용산구, 서울특별시, 04350, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "bar",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:15+09:00",
+  "weak_match": false
+ },
+ "용두산공원 부산타워": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:16+09:00"
+ },
+ "은성한정식": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:18+09:00"
+ },
+ "이기대": {
+  "lat": 35.116743,
+  "lon": 129.1220828,
+  "display_name": "이기대 도시자연공원, 남구, 부산광역시, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "wood",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:19+09:00",
+  "weak_match": false
+ },
+ "인천 을왕리해수욕장": {
+  "lat": 37.4469238,
+  "lon": 126.3723626,
+  "display_name": "을왕리해수욕장(Eulwangri Beach), 용유동, 영종구, 인천광역시, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "beach",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:21+09:00",
+  "weak_match": false
+ },
+ "자라섬 캠핑장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:22+09:00"
+ },
+ "저스트 스테이크": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:24+09:00"
+ },
+ "정돈": {
+  "lat": 37.549065,
+  "lon": 126.9209958,
+  "display_name": "정돈(홍대점), 46, 어울마당로, 홍대, 서교동, 마포구, 서울특별시, 04049, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:25+09:00",
+  "weak_match": false
+ },
+ "제주 (우도)": {
+  "lat": 33.5072572,
+  "lon": 126.9550015,
+  "display_name": "우도, 우도면, 제주시, 제주특별자치도, 63365, 대한민국",
+  "osm_class": "place",
+  "osm_type": "island",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:27+09:00",
+  "weak_match": false
+ },
+ "제천국제음악영화제": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:28+09:00"
+ },
+ "조선팰리스 – 콘스탄스": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:29+09:00"
+ },
+ "첨성대": {
+  "lat": 35.0705594,
+  "lon": 129.0579474,
+  "display_name": "첨성대, 절영로, 동삼동, 동삼1동, 영도구, 부산광역시, 49078, 대한민국",
+  "osm_class": "historic",
+  "osm_type": "monument",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:31+09:00",
+  "weak_match": false
+ },
+ "청계천": {
+  "lat": 37.5722871,
+  "lon": 127.0367285,
+  "display_name": "청계천, 동대문구, 서울특별시, 대한민국",
+  "osm_class": "waterway",
+  "osm_type": "river",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:32+09:00",
+  "weak_match": false
+ },
+ "청담 리알토": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:34+09:00"
+ },
+ "춘리마라탕": {
+  "lat": 37.5881837,
+  "lon": 127.0048485,
+  "display_name": "춘리마라탕(한성대점), 317, 창경궁로, 혜화동, 삼선동, 성북구, 서울특별시, 03076, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:35+09:00",
+  "weak_match": false
+ },
+ "카츠바이콘반": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:36+09:00"
+ },
+ "코지하우스": {
+  "lat": 35.6122152,
+  "lon": 127.2837356,
+  "display_name": "코지하우스, 이도리, 임실군, 전북특별자치도, 대한민국",
+  "osm_class": "landuse",
+  "osm_type": "residential",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:38+09:00",
+  "weak_match": false
+ },
+ "코코비발디글램핑 카라반": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:39+09:00"
+ },
+ "티엔미미 홍대점": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:40+09:00"
+ },
+ "플리트비체 호수 국립공원": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:42+09:00"
+ },
+ "한강 공원": {
+  "lat": 37.5203585,
+  "lon": 127.0943233,
+  "display_name": "잠실 한강 공원, 잠실3동, 송파구, 서울특별시, 대한민국",
+  "osm_class": "leisure",
+  "osm_type": "park",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:43+09:00",
+  "weak_match": false
+ },
+ "할리스": {
+  "lat": 37.5004104,
+  "lon": 127.0269295,
+  "display_name": "할리스, 422, 강남대로, 역삼1동, 강남구, 서울특별시, 06129, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:44+09:00",
+  "weak_match": false
+ },
+ "해인사 장경판전": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:46+09:00"
+ },
+ "헤키": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:47+09:00"
+ },
+ "홍천 알파카월드": {
+  "lat": 37.8266796,
+  "lon": 127.8820271,
+  "display_name": "알파카월드, 덕밭재길, 풍천리, 화촌면, 홍천군, 강원특별자치도, 25156, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "zoo",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:48+09:00",
+  "weak_match": false
+ },
+ "황령산 봉수대": {
+  "lat": 35.1572147,
+  "lon": 129.0819412,
+  "display_name": "황령산 봉수대, 전포동, 전포1동, 부산진구, 부산광역시, 48407, 대한민국",
+  "osm_class": "highway",
+  "osm_type": "pedestrian",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:06:50+09:00",
+  "weak_match": false
+ },
+ "거제 산토리니풀빌라": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:11+09:00"
+ },
+ "거제 소동재스파펜션": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:12+09:00"
+ },
+ "계절밥상": {
+  "lat": 37.6034374,
+  "lon": 127.065297,
+  "display_name": "계절밥상, 27-7, 1층 (이문동), 신이문로, 이문1동, 동대문구, 서울특별시, 02410, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:13+09:00",
+  "weak_match": false
+ },
+ "고기리막국수": {
+  "lat": 37.3600035,
+  "lon": 127.0401277,
+  "display_name": "고기리막국수, 이종무로, 고기동, 수지구, 용인시, 경기도, 16800, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:15+09:00",
+  "weak_match": false
+ },
+ "고우가 광화문점": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:16+09:00"
+ },
+ "골드피쉬 딤섬퀴진": {
+  "lat": 37.5260709,
+  "lon": 127.0371066,
+  "display_name": "골드피쉬 딤섬퀴진, 35, 압구정로48길, 압구정로데오거리, 신사동, 강남구, 서울특별시, 06017, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:17+09:00",
+  "weak_match": false
+ },
+ "공화춘": {
+  "lat": 37.6224415,
+  "lon": 126.92737,
+  "display_name": "공화춘, 304, 연서로, 불광2동, 은평구, 서울특별시, 03347, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:18+09:00",
+  "weak_match": false
+ },
+ "궁전제과": {
+  "lat": 35.1477475,
+  "lon": 126.9175733,
+  "display_name": "궁전제과, 95, 충장로, 충장로거리, 충장로1가, 충장동, 동구, 광주, 전남광주통합특별시, 61475, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "cafe",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:20+09:00",
+  "weak_match": false
+ },
+ "금양정 전주본점": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:21+09:00"
+ },
+ "네팔 안나푸르나 서킷": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:23+09:00"
+ },
+ "네팔 히말라야 안나푸르나 코스": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:24+09:00"
+ },
+ "대한민국역사박물관": {
+  "lat": 37.5739553,
+  "lon": 126.9778057,
+  "display_name": "대한민국역사박물관, 198, 세종대로, 종로1가, 중학동, 종로1·2·3·4가동, 종로구, 서울특별시, 03141, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "museum",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:26+09:00",
+  "weak_match": false
+ },
+ "더 라운드 (The Round)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:27+09:00"
+ },
+ "던킨": {
+  "lat": 37.5627783,
+  "lon": 126.9427316,
+  "display_name": "던킨, 성산로, 대신동, 신촌동, 서대문구, 서울특별시, 03721, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "fast_food",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:28+09:00",
+  "weak_match": false
+ },
+ "도담삼봉": {
+  "lat": 37.0001167,
+  "lon": 128.3438889,
+  "display_name": "도담삼봉, 하괴리, 단양군, 충청북도, 27008, 대한민국",
+  "osm_class": "natural",
+  "osm_type": "peak",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:30+09:00",
+  "weak_match": false
+ },
+ "동양염전베이커리카페": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:31+09:00"
+ },
+ "동해루": {
+  "lat": 37.5693375,
+  "lon": 126.9946485,
+  "display_name": "동해루, 종로26길, 종로3가, 장사동, 종로1·2·3·4가동, 종로구, 서울특별시, 03194, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:32+09:00",
+  "weak_match": false
+ },
+ "디스프루타르": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:34+09:00"
+ },
+ "보라카이": {
+  "lat": 37.526571,
+  "lon": 126.8973136,
+  "display_name": "보라카이, 12, 국회대로34길, 당산동3가, 당산1동, 영등포구, 서울특별시, 07257, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:36+09:00",
+  "weak_match": false
+ },
+ "복순도가 빨간쌀 막걸리 세트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:37+09:00"
+ },
+ "복순도가 손막걸리 935ml 3병 세트": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:38+09:00"
+ },
+ "북한산 사기막야영장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:40+09:00"
+ },
+ "제주 산방산 탄산온천": {
+  "lat": 33.2489225,
+  "lon": 126.2990493,
+  "display_name": "산방산 탄산온천, 사계리, 안덕면, 서귀포시, 제주특별자치도, 63528, 대한민국",
+  "osm_class": "place",
+  "osm_type": "locality",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:41+09:00",
+  "weak_match": false
+ },
+ "런던 베이글 뮤지엄": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:55+09:00"
+ },
+ "명동 교자": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:56+09:00"
+ },
+ "부첼리하우스": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:58+09:00"
+ },
+ "비아톨레도 파스타바": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:07:59+09:00"
+ },
+ "수담 한정식 강남점": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:08:01+09:00"
+ },
+ "숙성도": {
+  "lat": 37.5655997,
+  "lon": 126.98952,
+  "display_name": "숙성도, 36, 수표로, 저동2가, 을지로동, 중구, 서울특별시, 04552, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:08:02+09:00",
+  "weak_match": false
+ },
+ "스시다정 (여의도동 일식당)": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:08:04+09:00"
+ },
+ "스시소라": {
+  "lat": 37.571242,
+  "lon": 126.9842468,
+  "display_name": "스시소라, 우정국로, 종로1가, 공평동, 종로1·2·3·4가동, 종로구, 서울특별시, 03161, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:08:05+09:00",
+  "weak_match": false
+ },
+ "아사도르 에체바리": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:08:06+09:00"
+ },
+ "연교": {
+  "lat": 37.5616054,
+  "lon": 126.9266713,
+  "display_name": "연교, 65, 연희로1길, 신촌, 동교동, 서교동, 마포구, 서울특별시, 03982, 대한민국",
+  "osm_class": "amenity",
+  "osm_type": "restaurant",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:08:08+09:00",
+  "weak_match": false
+ },
+ "빅아일랜드": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:08:20+09:00"
+ },
+ "사이판": {
+  "lat": 37.704648,
+  "lon": 126.36796,
+  "display_name": "사이판모텔, 해안서로, 내가면, 강화군, 인천광역시, 23006, 대한민국",
+  "osm_class": "tourism",
+  "osm_type": "motel",
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:09:29+09:00",
+  "weak_match": false
+ },
+ "삼척 증산해변": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:09:36+09:00"
+ },
+ "상주은모래비치": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:09:49+09:00"
+ },
+ "서울북한산럭셔리카라반&수영장글램핑": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:54:24+09:00"
+ },
+ "서천춘장대해수욕장": {
+  "missing": true,
+  "source": "nominatim",
+  "fetched_at": "2026-12-31T12:54:25+09:00"
  }
 }
