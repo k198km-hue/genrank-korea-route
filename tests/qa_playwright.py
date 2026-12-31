@@ -77,7 +77,7 @@ def main():
             # ── 1) 7개 폭 × 페이지: 콘솔 오류·가로 넘침·터치 44px·글자 ≥15px
             widths = [320, 360, 390, 768, 1024, 1280, 1440]
             pages = ["/", "/ko/", "/theme/4/", "/place/gyeongbokgung-palace/", "/ko/question/mountains-hiking-ko/",
-                     "/ko/category/places-dining/", "/course/3d-first/", "/ko/call/v0040/", "/finding/", "/about/", "/ko/"]
+                     "/ko/category/places-dining/", "/course/3d-first/", "/ko/call/v0040/", "/finding/", "/about/", "/guide/", "/ko/guide/", "/ko/"]
             errs, over, small_tap, small_text = [], [], [], []
             for w in widths:
                 pg = b.new_page(viewport={"width": w, "height": 900 if w > 500 else 844})
@@ -335,6 +335,129 @@ def main():
                     same = False
                     detail.append((days, js.get("sig"), py.get("sig")))
             check("JS 산식 == Python 산식 (6케이스: sig·일정 전부)", same, detail[:2])
+            ctx.close()
+
+            # ── 6) 슬라이더 → 아래 코스 반영 (실제 키보드로 슬라이더 조작) ─────────────
+            ctx = b.new_context(viewport={"width": 1440, "height": 900})
+            pg = ctx.new_page()
+            cerr = []
+            pg.on("console", lambda m: cerr.append(m.text) if m.type == "error" else None)
+            pg.on("pageerror", lambda e: cerr.append(str(e)))
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(500)
+            placeable_ids = pg.evaluate("() => JSON.parse(document.getElementById('planner-data').textContent).themes.filter(t => t.placeable).map(t => t.id)")
+            name_en = pg.evaluate("""() => { const d = JSON.parse(document.getElementById('planner-data').textContent);
+                const m = {}; d.places.forEach(p => { m[p.id] = p.name_en || p.name; }); d.villages.forEach(v => { m[v.id] = v.name_en || v.name; });
+                const kinds = {}; d.places.forEach(p => { kinds[p.id] = p.kind; }); return {names: m, kinds}; }""")
+
+            def set_sliders(only_tid):
+                for t in placeable_ids:
+                    if t == only_tid: continue
+                    pg.focus("#pct-%d" % t); pg.keyboard.press("Home")
+                pg.focus("#pct-%d" % only_tid); pg.keyboard.press("End")
+                pg.wait_for_timeout(260)
+
+            def course_text():
+                return pg.evaluate("() => document.querySelector('#course-out').innerText")
+
+            def course_names():
+                return pg.evaluate("() => [...document.querySelectorAll('#course-out .tl__name')].map(e => e.innerText.split('\\n')[0].trim())")
+
+            default_text = course_text()
+            default_names = course_names()
+            theme_ok, theme_detail = True, []
+            for tid in placeable_ids:
+                set_sliders(tid)
+                txt = course_text(); names = course_names()
+                pct = {str(i): (100 if i == tid else 0) for i in range(1, 11)}
+                course = planner.build_course(3, {int(k): v for k, v in pct.items()}, False, themes,
+                                              pm, vm, dpct, regions)
+                placed = [i["place_id"] for d in course["itinerary"] for i in d["items"] if i["place_id"]]
+                exp = {name_en["names"][pid] for pid in placed if name_en["kinds"].get(pid) != "stay"}
+                # DOM 에 그 테마의 장소가 실제로 보이고, 기본 코스와 달라야 한다
+                ok = (txt != default_text) and (names != default_names)
+                if tid != 9:
+                    ok = ok and len(set(names) & exp) >= max(1, min(2, len(exp)))
+                # 음식 0%: 음식점·카페(맛집 테마) 장소가 하나도 없고 자유 식사 문구가 보인다
+                if tid != 4:
+                    food_names = [name_en["names"][pid] for pid in placed if name_en["kinds"].get(pid) in ("food", "cafe")]
+                    ok = ok and not any(fn in txt for fn in food_names)
+                    ok = ok and ("Free meal break (food theme set to 0%)" in txt or "Lunch on site" in txt)
+                    ok = ok and ("Dinner on your own" in txt or "Free dinner break (food theme set to 0%)" in txt or tid == 9)
+                if not ok:
+                    theme_ok = False
+                    theme_detail.append((tid, names[:4], list(exp)[:4], txt[:60]))
+                if tid == 6:
+                    pg.evaluate("document.getElementById('course').scrollIntoView()"); pg.wait_for_timeout(350)
+                    pg.screenshot(path=str(SHOTS / "qa-rural-100.png"))
+                    farm_txt = txt
+                    farm_names = names
+                if tid == 3:
+                    pg.evaluate("document.getElementById('course').scrollIntoView()"); pg.wait_for_timeout(350)
+                    pg.screenshot(path=str(SHOTS / "qa-hiking-100.png"))
+                    hike_names = names
+                if tid == 1:
+                    korean_names = names
+            check("활성 테마 8개 각각 100%: 실제 슬라이더 조작 → 코스가 그 테마로 바뀜", theme_ok, theme_detail[:3])
+            check("농어촌 100%: 서울이 아닌 농어촌체험휴양마을 코스 + 음식 0% 자유 식사 문구", ("Free meal break (food theme set to 0%)" in farm_txt) and any("마을" in n for n in farm_names), farm_names[:4])
+            check("등산 100%: 산(북한산·인왕산·아차산·설악산) 코스", any(n in ("Bukhansan", "Inwangsan", "Achasan", "Seoraksan") for n in hike_names), hike_names[:5])
+            check("가장 한국적인 100%: 궁궐·박물관·한옥마을 코스", any(n in ("Gyeongbokgung Palace", "National Museum of Korea", "Changdeokgung Palace", "Jongmyo Shrine", "Suwon Hwaseong Fortress") for n in korean_names), korean_names[:5])
+            # 음식 0% 문구는 EN·KO 모두
+            pg.goto(base + "/ko/", wait_until="load"); pg.wait_for_timeout(400)
+            for t in placeable_ids:
+                if t == 6: continue
+                pg.focus("#pct-%d" % t); pg.keyboard.press("Home")
+            pg.focus("#pct-6"); pg.keyboard.press("End"); pg.wait_for_timeout(250)
+            ko_txt = pg.evaluate("() => document.querySelector('#course-out').innerText")
+            check("KO: 농어촌 100% + 음식 0% → '음식 테마를 0%' 자유 식사 문구", "음식 테마를 0%" in ko_txt and "마을" in ko_txt, ko_txt[:80].replace("\n", " "))
+            check("슬라이더 조작 중 콘솔 오류 0", not cerr, cerr[:2])
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(400)
+
+            # ── 7) 장소 썸네일: 게으른 로드 후 naturalWidth > 0 전수 ─────────────
+            def img_report(page):
+                page.evaluate("document.getElementById('course').scrollIntoView()")
+                for i in range(page.evaluate("() => document.querySelectorAll('#course-out .day').length")):
+                    page.evaluate("(i) => document.querySelectorAll('#course-out .day')[i].scrollIntoView()", i)
+                    page.wait_for_timeout(160)
+                page.wait_for_timeout(900)
+                return page.evaluate("""() => {
+                    const imgs = [...document.querySelectorAll('#course-out .tl__thumb img')];
+                    return {n: imgs.length, names: document.querySelectorAll('#course-out .tl__name').length,
+                            broken: imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src),
+                            sized: imgs.filter(i => { const r = i.getBoundingClientRect(); return r.width < 90 || r.height < 70; }).length,
+                            credit: document.querySelectorAll('#course-out .tl__credit').length,
+                            first: imgs[0] ? {w: imgs[0].naturalWidth, h: imgs[0].naturalHeight} : null};
+                }""")
+            rep = img_report(pg)
+            check("데스크톱 코스: 장소마다 썸네일 1장·깨짐(naturalWidth 0) 0건", rep["n"] == rep["names"] and rep["n"] > 0 and not rep["broken"] and rep["sized"] == 0 and rep["credit"] == rep["n"], rep)
+            pg.evaluate("document.querySelector('#course-out .day').scrollIntoView()"); pg.wait_for_timeout(700)
+            pg.screenshot(path=str(SHOTS / "desktop-day1-with-photos.png"))
+            # 가이드 페이지
+            pg.goto(base + "/guide/", wait_until="load"); pg.wait_for_timeout(400)
+            g = pg.evaluate("""() => ({h: document.querySelector('h1').innerText, cards: document.querySelectorAll('.taxicard').length,
+                copy: document.querySelectorAll('.taxicard .js-copy').length, rows: document.querySelectorAll('.guide__table tr').length,
+                stops: document.querySelectorAll('.guide__stops a').length,
+                text: document.body.innerText})""")
+            gok = all(k in g["text"] for k in ("T-money", "WOWPASS", "Climate Card", "k.ride", "Kakao T", "Uber", "30 minutes", "Show-to-driver"))
+            check("이동·교통 가이드(EN): 교통카드·환승·택시·한국어 카드", gok and g["cards"] == 4 and g["copy"] == 4 and g["rows"] >= 20 and g["stops"] >= 1, {k: g[k] for k in ("h", "cards", "copy", "rows", "stops")})
+            pg.evaluate("document.getElementById('taxi').scrollIntoView()"); pg.wait_for_timeout(350)
+            pg.screenshot(path=str(SHOTS / "desktop-transit-taxi-guide.png"))
+            pg.evaluate("document.getElementById('getting-around').scrollIntoView()") if False else None
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(300)
+            pg.evaluate("document.getElementById('getting-around').scrollIntoView()"); pg.wait_for_timeout(300)
+            pg.screenshot(path=str(SHOTS / "desktop-home-getting-around.png"))
+            ctx.close()
+
+            # ── 8) 모바일 썸네일
+            ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+            pg = ctx.new_page()
+            cerr = []
+            pg.on("console", lambda m: cerr.append(m.text) if m.type == "error" else None)
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(600)
+            mrep = img_report(pg)
+            check("모바일 코스: 장소마다 썸네일 1장·깨짐 0건", mrep["n"] == mrep["names"] and mrep["n"] > 0 and not mrep["broken"] and mrep["sized"] == 0, mrep)
+            pg.evaluate("document.querySelector('#course-out .day').scrollIntoView()"); pg.wait_for_timeout(700)
+            pg.screenshot(path=str(SHOTS / "mobile-day1-with-photos.png"))
+            check("모바일 콘솔 오류 0(썸네일 포함)", not cerr, cerr[:2])
             ctx.close()
             b.close()
     finally:

@@ -1,0 +1,1207 @@
+{
+ "places": {
+  "deokgu-hot-spring": {
+   "src": "assets/places/deokgu-hot-spring.webp",
+   "kind": "photo",
+   "license": "KOGL Type 1",
+   "author": "울진군청",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Deok-gu_Hot_Spring.jpg",
+   "file": "Deok-gu_Hot_Spring.jpg",
+   "credit": "울진군청 · KOGL Type 1 · Wikimedia Commons"
+  },
+  "shilla-stay": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Representative photo (stay) · Bernard Gagnon · CC0"
+  },
+  "lotte-world-adventure": {
+   "src": "assets/places/lotte-world-adventure.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 2.0",
+   "author": "Khitai (a flickr user)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Khitai7.jpg",
+   "file": "Khitai7.jpg",
+   "credit": "Khitai (a flickr user) · CC BY-SA 2.0 · Wikimedia Commons"
+  },
+  "gwacheon-national-science-museum": {
+   "src": "assets/places/gwacheon-national-science-museum.webp",
+   "kind": "photo",
+   "license": "CC BY 3.0",
+   "author": "G43",
+   "source_url": "https://commons.wikimedia.org/wiki/File:K-EMU_and_DL2101.jpg",
+   "file": "K-EMU_and_DL2101.jpg",
+   "credit": "G43 · CC BY 3.0 · Wikimedia Commons"
+  },
+  "sea-life-busan-aquarium": {
+   "src": "assets/places/_rep-themepark.webp",
+   "kind": "representative",
+   "rep": "themepark",
+   "license": "CC BY-SA 4.0",
+   "author": "Jedi94",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Cinderella_Castle,_Magic_Kingdom_Walt_Disney_World_(2024).jpg",
+   "credit": "Representative photo (themepark) · Jedi94 · CC BY-SA 4.0"
+  },
+  "seokchon-lake": {
+   "src": "assets/places/seokchon-lake.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "Jocelyndurrey",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_(1).jpg",
+   "file": "석촌_호수공원_(1).jpg",
+   "credit": "Jocelyndurrey · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "jongmyo-shrine": {
+   "src": "assets/places/jongmyo-shrine.webp",
+   "kind": "photo",
+   "license": "KOGL Type 1",
+   "author": "Cultural Heritage Administration",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Jeongjeon,_Jongmyo_(Summer,_2013).jpg",
+   "file": "Jeongjeon,_Jongmyo_(Summer,_2013).jpg",
+   "credit": "Cultural Heritage Administration · KOGL Type 1 · Wikimedia Commons"
+  },
+  "toyoko-inn": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Representative photo (stay) · Bernard Gagnon · CC0"
+  },
+  "geumdwaeji-sikdang": {
+   "src": "assets/places/_rep-food.webp",
+   "kind": "representative",
+   "rep": "food",
+   "license": "CC0",
+   "author": "pixabay",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hansik.jpg",
+   "credit": "Representative photo (food) · pixabay · CC0"
+  },
+  "bukhansan": {
+   "src": "assets/places/bukhansan.webp",
+   "kind": "photo",
+   "license": "Public domain",
+   "author": "Jkp008",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Insoo_peak.jpg",
+   "file": "Insoo_peak.jpg",
+   "credit": "Jkp008 · Public domain · Wikimedia Commons"
+  },
+  "yokjido-island": {
+   "src": "assets/places/_rep-beach.webp",
+   "kind": "representative",
+   "rep": "beach",
+   "license": "CC BY-SA 3.0",
+   "author": "The original uploader was Hide-sp at Japanese Wikipedia.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wada_beach_1.JPG",
+   "credit": "Representative photo (beach) · The original uploader was Hide-sp at Japanese Wikipedia. · CC BY-SA 3.0"
+  },
+  "seoraksan": {
+   "src": "assets/places/seoraksan.webp",
+   "kind": "photo",
+   "license": "CC BY 2.0",
+   "author": "Juliana Ng from Singapore",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Seoraksan.jpg",
+   "file": "Korea_Seoraksan.jpg",
+   "credit": "Juliana Ng from Singapore · CC BY 2.0 · Wikimedia Commons"
+  },
+  "dormy-inn-seoul-gangnam": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Representative photo (stay) · Bernard Gagnon · CC0"
+  },
+  "deogyusan": {
+   "src": "assets/places/deogyusan.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 2.5",
+   "author": "Yoo Chung",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Deogyusan_from_Hyangjeok_Peak.jpg",
+   "file": "Deogyusan_from_Hyangjeok_Peak.jpg",
+   "credit": "Yoo Chung · CC BY-SA 2.5 · Wikimedia Commons"
+  },
+  "seongsimdang": {
+   "src": "assets/places/seongsimdang.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "Trainholic",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sungsimdang_2019.jpg",
+   "file": "Sungsimdang_2019.jpg",
+   "credit": "Trainholic · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "geumneung-beach": {
+   "src": "assets/places/_rep-beach.webp",
+   "kind": "representative",
+   "rep": "beach",
+   "license": "CC BY-SA 3.0",
+   "author": "The original uploader was Hide-sp at Japanese Wikipedia.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wada_beach_1.JPG",
+   "credit": "Representative photo (beach) · The original uploader was Hide-sp at Japanese Wikipedia. · CC BY-SA 3.0"
+  },
+  "hallasan": {
+   "src": "assets/places/hallasan.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 2.0",
+   "author": "Korea.net / Korean Culture and Information Service",
+   "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Halla_Mountain_in_Jeju-do_(6387785543).jpg",
+   "file": "KOCIS_Halla_Mountain_in_Jeju-do_(6387785543).jpg",
+   "credit": "Korea.net / Korean Culture and Information Service · CC BY-SA 2.0 · Wikimedia Commons"
+  },
+  "lotte-city-hotel-myeongdong": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Representative photo (stay) · Bernard Gagnon · CC0"
+  },
+  "mongtan": {
+   "src": "assets/places/_rep-food.webp",
+   "kind": "representative",
+   "rep": "food",
+   "license": "CC0",
+   "author": "pixabay",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hansik.jpg",
+   "credit": "Representative photo (food) · pixabay · CC0"
+  },
+  "changdeokgung-palace": {
+   "src": "assets/places/changdeokgung-palace.webp",
+   "kind": "photo",
+   "license": "KOGL Type 1",
+   "author": "문화재청",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%EC%B0%BD%EB%8D%95%EA%B6%81_%EC%A0%84%EA%B2%BD_(2012).jpg",
+   "file": "창덕궁_전경_(2012).jpg",
+   "credit": "문화재청 · KOGL Type 1 · Wikimedia Commons"
+  },
+  "ulleungdo-island": {
+   "src": "assets/places/ulleungdo-island.webp",
+   "kind": "photo",
+   "license": "CC BY 4.0",
+   "author": "Gupdaal",
+   "source_url": "https://commons.wikimedia.org/wiki/File:NE_coast_of_Ulleung_seen_from_Jukdo.jpg",
+   "file": "NE_coast_of_Ulleung_seen_from_Jukdo.jpg",
+   "credit": "Gupdaal · CC BY 4.0 · Wikimedia Commons"
+  },
+  "seoraksan-national-park": {
+   "src": "assets/places/seoraksan-national-park.webp",
+   "kind": "photo",
+   "license": "CC BY 2.0",
+   "author": "Juliana Ng from Singapore",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Seoraksan.jpg",
+   "file": "Korea_Seoraksan.jpg",
+   "credit": "Juliana Ng from Singapore · CC BY 2.0 · Wikimedia Commons"
+  },
+  "haeundae-beach-busan": {
+   "src": "assets/places/_rep-beach.webp",
+   "kind": "representative",
+   "rep": "beach",
+   "license": "CC BY-SA 3.0",
+   "author": "The original uploader was Hide-sp at Japanese Wikipedia.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wada_beach_1.JPG",
+   "credit": "Representative photo (beach) · The original uploader was Hide-sp at Japanese Wikipedia. · CC BY-SA 3.0"
+  },
+  "inwangsan": {
+   "src": "assets/places/inwangsan.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "MonasteryInwang",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Mount_Inwang.jpg",
+   "file": "Mount_Inwang.jpg",
+   "credit": "MonasteryInwang · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "jungsik": {
+   "src": "assets/places/_rep-food.webp",
+   "kind": "representative",
+   "rep": "food",
+   "license": "CC0",
+   "author": "pixabay",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hansik.jpg",
+   "credit": "Representative photo (food) · pixabay · CC0"
+  },
+  "jeonju-hanok-village": {
+   "src": "assets/places/jeonju-hanok-village.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 3.0",
+   "author": "Songk1122",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%EC%A0%84%EC%A3%BC%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_%EC%A0%84%EA%B2%BD.JPG",
+   "file": "전주한옥마을_전경.JPG",
+   "credit": "Songk1122 · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  "gwangan-bridge": {
+   "src": "assets/places/gwangan-bridge.webp",
+   "kind": "photo",
+   "license": "Public domain",
+   "author": "Glabb",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Gwangan_Bridge1.jpg",
+   "file": "Gwangan_Bridge1.jpg",
+   "credit": "Glabb · Public domain · Wikimedia Commons"
+  },
+  "uraeok": {
+   "src": "assets/places/_rep-food.webp",
+   "kind": "representative",
+   "rep": "food",
+   "license": "CC0",
+   "author": "pixabay",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hansik.jpg",
+   "credit": "Representative photo (food) · pixabay · CC0"
+  },
+  "hotel-gracery-seoul": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Representative photo (stay) · Bernard Gagnon · CC0"
+  },
+  "mmca-deoksugung": {
+   "src": "assets/places/mmca-deoksugung.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 2.0",
+   "author": "ddol-mang",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Seoul-Deoksugung-10.jpg",
+   "file": "Seoul-Deoksugung-10.jpg",
+   "credit": "ddol-mang · CC BY-SA 2.0 · Wikimedia Commons"
+  },
+  "bulguksa-temple": {
+   "src": "assets/places/bulguksa-temple.webp",
+   "kind": "photo",
+   "license": "Public domain",
+   "author": "Unknown authorUnknown author",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lotus_Flower_Bridge_and_Seven_Treasure_Bridge_at_Bulguksa_in_Gyeongju,_Korea.jpg",
+   "file": "Lotus_Flower_Bridge_and_Seven_Treasure_Bridge_at_Bulguksa_in_Gyeongju,_Korea.jpg",
+   "credit": "Unknown authorUnknown author · Public domain · Wikimedia Commons"
+  },
+  "seorak-waterpia": {
+   "src": "assets/places/_rep-experience.webp",
+   "kind": "representative",
+   "rep": "experience",
+   "license": "CC BY-SA 2.0",
+   "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Spring_of_Insadong_23_(13326968084).jpg",
+   "credit": "Representative photo (experience) · Korea.net / Korean Culture and Information Service (Jeon Han) · CC BY-SA 2.0"
+  },
+  "namyangdon": {
+   "src": "assets/places/_rep-food.webp",
+   "kind": "representative",
+   "rep": "food",
+   "license": "CC0",
+   "author": "pixabay",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hansik.jpg",
+   "credit": "Representative photo (food) · pixabay · CC0"
+  },
+  "coex-aquarium": {
+   "src": "assets/places/coex-aquarium.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "Wpcpey",
+   "source_url": "https://commons.wikimedia.org/wiki/File:COEX_Aqurium_2016.jpg",
+   "file": "COEX_Aqurium_2016.jpg",
+   "credit": "Wpcpey · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "seoul-children-s-grand-park": {
+   "src": "assets/places/seoul-children-s-grand-park.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 3.0",
+   "author": "Integral",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_Childrens_Grand_Park_Main_Gate.jpg",
+   "file": "Seoul_Childrens_Grand_Park_Main_Gate.jpg",
+   "credit": "Integral · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  "suwon-hwaseong-fortress": {
+   "src": "assets/places/suwon-hwaseong-fortress.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 3.0",
+   "author": "문화재청 (공공누리 제1유형) bifyu (a flickr user)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Bifyu_8.jpg",
+   "file": "Bifyu_8.jpg",
+   "credit": "문화재청 (공공누리 제1유형) bifyu (a flickr user) · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  "lotte-city-hotel": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Representative photo (stay) · Bernard Gagnon · CC0"
+  },
+  "mmca-seoul": {
+   "src": "assets/places/_rep-experience.webp",
+   "kind": "representative",
+   "rep": "experience",
+   "license": "CC BY-SA 2.0",
+   "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Spring_of_Insadong_23_(13326968084).jpg",
+   "credit": "Representative photo (experience) · Korea.net / Korean Culture and Information Service (Jeon Han) · CC BY-SA 2.0"
+  },
+  "everland": {
+   "src": "assets/places/everland.webp",
+   "kind": "photo",
+   "license": "CC BY 4.0",
+   "author": "Narubaru7",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C_%EA%B4%80%EB%9E%8C%EC%B0%A8_%EC%A0%95%EC%9B%90_2025.jpg",
+   "file": "에버랜드_관람차_정원_2025.jpg",
+   "credit": "Narubaru7 · CC BY 4.0 · Wikimedia Commons"
+  },
+  "ddp-dongdaemun-design-plaza": {
+   "src": "assets/places/_rep-attraction.webp",
+   "kind": "representative",
+   "rep": "attraction",
+   "license": "CC BY-SA 4.0",
+   "author": "Brit in Seoul",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Han_River_aerial_view.jpg",
+   "credit": "Representative photo (attraction) · Brit in Seoul · CC BY-SA 4.0"
+  },
+  "taegeukdang": {
+   "src": "assets/places/taegeukdang.webp",
+   "kind": "photo",
+   "license": "CC BY 3.0",
+   "author": "오모군",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Taegeukdang_Left_Side.jpg",
+   "file": "Taegeukdang_Left_Side.jpg",
+   "credit": "오모군 · CC BY 3.0 · Wikimedia Commons"
+  },
+  "aqua-planet-jeju": {
+   "src": "assets/places/aqua-planet-jeju.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 3.0",
+   "author": "멍한오리",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC_%EC%95%84%EC%BF%A0%EC%95%84%ED%94%8C%EB%9D%BC%EB%84%B7.jpg",
+   "file": "제주_아쿠아플라넷.jpg",
+   "credit": "멍한오리 · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  "n-seoul-tower": {
+   "src": "assets/places/_rep-attraction.webp",
+   "kind": "representative",
+   "rep": "attraction",
+   "license": "CC BY-SA 4.0",
+   "author": "Brit in Seoul",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Han_River_aerial_view.jpg",
+   "credit": "Representative photo (attraction) · Brit in Seoul · CC BY-SA 4.0"
+  },
+  "splash-resort": {
+   "src": "assets/places/_rep-experience.webp",
+   "kind": "representative",
+   "rep": "experience",
+   "license": "CC BY-SA 2.0",
+   "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Spring_of_Insadong_23_(13326968084).jpg",
+   "credit": "Representative photo (experience) · Korea.net / Korean Culture and Information Service (Jeon Han) · CC BY-SA 2.0"
+  },
+  "naejangsan": {
+   "src": "assets/places/naejangsan.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 3.0",
+   "author": "SEUNGMIN WOO",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%EB%82%B4%EC%9E%A5%EC%82%B0_%EB%82%A8%EC%B0%BD%EA%B3%84%EA%B3%A1.jpg",
+   "file": "내장산_남창계곡.jpg",
+   "credit": "SEUNGMIN WOO · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  "jirisan": {
+   "src": "assets/places/jirisan.webp",
+   "kind": "photo",
+   "license": "CC BY 2.0",
+   "author": "by eimoberg",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Korea-Mountain-Jirisan-15.jpg",
+   "file": "Korea-Mountain-Jirisan-15.jpg",
+   "credit": "by eimoberg · CC BY 2.0 · Wikimedia Commons"
+  },
+  "donggung-palace-and-wolji-pond": {
+   "src": "assets/places/donggung-palace-and-wolji-pond.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "Korea Heritage Service",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%EB%8F%99%EA%B6%81%EA%B3%BC_%EC%9B%94%EC%A7%80.jpg",
+   "file": "동궁과_월지.jpg",
+   "credit": "Korea Heritage Service · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "suanbo-hot-spring": {
+   "src": "assets/places/_rep-experience.webp",
+   "kind": "representative",
+   "rep": "experience",
+   "license": "CC BY-SA 2.0",
+   "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Spring_of_Insadong_23_(13326968084).jpg",
+   "credit": "Representative photo (experience) · Korea.net / Korean Culture and Information Service (Jeon Han) · CC BY-SA 2.0"
+  },
+  "gyeongju-world": {
+   "src": "assets/places/gyeongju-world.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "Christophe95",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Gyeongju_World.jpg",
+   "file": "Gyeongju_World.jpg",
+   "credit": "Christophe95 · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "geomundo-island": {
+   "src": "assets/places/geomundo-island.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 2.0",
+   "author": "JayHyuck Shin from Seoul, Korea",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Geomundo_3.jpg",
+   "file": "Geomundo_3.jpg",
+   "credit": "JayHyuck Shin from Seoul, Korea · CC BY-SA 2.0 · Wikimedia Commons"
+  },
+  "iseongdang-bakery": {
+   "src": "assets/places/iseongdang-bakery.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "Minseong Kim",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Isungdang.jpg",
+   "file": "Isungdang.jpg",
+   "credit": "Minseong Kim · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "gyeongbokgung-palace": {
+   "src": "assets/places/gyeongbokgung-palace.webp",
+   "kind": "photo",
+   "license": "KOGL Type 1",
+   "author": "서울관광 아카이브",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg",
+   "file": "광화문_월대.jpg",
+   "credit": "서울관광 아카이브 · KOGL Type 1 · Wikimedia Commons"
+  },
+  "banpo-hangang-park": {
+   "src": "assets/places/_rep-attraction.webp",
+   "kind": "representative",
+   "rep": "attraction",
+   "license": "CC BY-SA 4.0",
+   "author": "Brit in Seoul",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Han_River_aerial_view.jpg",
+   "credit": "Representative photo (attraction) · Brit in Seoul · CC BY-SA 4.0"
+  },
+  "roynet-hotel-seoul-mapo": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Representative photo (stay) · Bernard Gagnon · CC0"
+  },
+  "gwangalli-beach": {
+   "src": "assets/places/_rep-beach.webp",
+   "kind": "representative",
+   "rep": "beach",
+   "license": "CC BY-SA 3.0",
+   "author": "The original uploader was Hide-sp at Japanese Wikipedia.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wada_beach_1.JPG",
+   "credit": "Representative photo (beach) · The original uploader was Hide-sp at Japanese Wikipedia. · CC BY-SA 3.0"
+  },
+  "hamdeok-beach-jeju": {
+   "src": "assets/places/_rep-beach.webp",
+   "kind": "representative",
+   "rep": "beach",
+   "license": "CC BY-SA 3.0",
+   "author": "The original uploader was Hide-sp at Japanese Wikipedia.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wada_beach_1.JPG",
+   "credit": "Representative photo (beach) · The original uploader was Hide-sp at Japanese Wikipedia. · CC BY-SA 3.0"
+  },
+  "lotte-world-aquarium": {
+   "src": "assets/places/_rep-themepark.webp",
+   "kind": "representative",
+   "rep": "themepark",
+   "license": "CC BY-SA 4.0",
+   "author": "Jedi94",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Cinderella_Castle,_Magic_Kingdom_Walt_Disney_World_(2024).jpg",
+   "credit": "Representative photo (themepark) · Jedi94 · CC BY-SA 4.0"
+  },
+  "daereungwon-tomb-complex": {
+   "src": "assets/places/daereungwon-tomb-complex.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "손묵광",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%EB%8C%80%EB%A6%89%EC%9B%90.jpg",
+   "file": "대릉원.jpg",
+   "credit": "손묵광 · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "mingles": {
+   "src": "assets/places/_rep-food.webp",
+   "kind": "representative",
+   "rep": "food",
+   "license": "CC0",
+   "author": "pixabay",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hansik.jpg",
+   "credit": "Representative photo (food) · pixabay · CC0"
+  },
+  "busan-business-hotel": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Representative photo (stay) · Bernard Gagnon · CC0"
+  },
+  "novotel-ambassador-dongdaemun": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Representative photo (stay) · Bernard Gagnon · CC0"
+  },
+  "national-museum-of-korea": {
+   "src": "assets/places/national-museum-of-korea.webp",
+   "kind": "photo",
+   "license": "CC BY 2.0",
+   "author": "Richard Mortel from Riyadh, Saudi Arabia",
+   "source_url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Korea,_Seoul_(2)_(40236586235).jpg",
+   "file": "National_Museum_of_Korea,_Seoul_(2)_(40236586235).jpg",
+   "credit": "Richard Mortel from Riyadh, Saudi Arabia · CC BY 2.0 · Wikimedia Commons"
+  },
+  "naksan-park": {
+   "src": "assets/places/naksan-park.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 2.0",
+   "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Seoul_Fortress_20130924_11_(9910956885).jpg",
+   "file": "KOCIS_Korea_Seoul_Fortress_20130924_11_(9910956885).jpg",
+   "credit": "Korea.net / Korean Culture and Information Service (Jeon Han) · CC BY-SA 2.0 · Wikimedia Commons"
+  },
+  "lotte-world-tower": {
+   "src": "assets/places/lotte-world-tower.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "kallerna",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Lotte_World_morning_view_8.jpg",
+   "file": "Lotte_World_morning_view_8.jpg",
+   "credit": "kallerna · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "hyeopjae-beach-jeju": {
+   "src": "assets/places/_rep-beach.webp",
+   "kind": "representative",
+   "rep": "beach",
+   "license": "CC BY-SA 3.0",
+   "author": "The original uploader was Hide-sp at Japanese Wikipedia.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wada_beach_1.JPG",
+   "credit": "Representative photo (beach) · The original uploader was Hide-sp at Japanese Wikipedia. · CC BY-SA 3.0"
+  },
+  "gwangjang-market": {
+   "src": "assets/places/gwangjang-market.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 4.0",
+   "author": "Jocelyndurrey",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Gwangjangmarket_mainentrance.jpg",
+   "file": "Gwangjangmarket_mainentrance.jpg",
+   "credit": "Jocelyndurrey · CC BY-SA 4.0 · Wikimedia Commons"
+  },
+  "cimer-spa": {
+   "src": "assets/places/_rep-experience.webp",
+   "kind": "representative",
+   "rep": "experience",
+   "license": "CC BY-SA 2.0",
+   "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Spring_of_Insadong_23_(13326968084).jpg",
+   "credit": "Representative photo (experience) · Korea.net / Korean Culture and Information Service (Jeon Han) · CC BY-SA 2.0"
+  },
+  "achasan": {
+   "src": "assets/places/achasan.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 3.0",
+   "author": "Kang Byeong Kee",
+   "source_url": "https://commons.wikimedia.org/wiki/File:AchasanPost.jpg",
+   "file": "AchasanPost.jpg",
+   "credit": "Kang Byeong Kee · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  "leeum-museum-of-art": {
+   "src": "assets/places/leeum-museum-of-art.webp",
+   "kind": "photo",
+   "license": "CC BY-SA 2.0",
+   "author": "takato marui",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Leeum,_Samsung_Museum_of_Art.jpg",
+   "file": "Leeum,_Samsung_Museum_of_Art.jpg",
+   "credit": "takato marui · CC BY-SA 2.0 · Wikimedia Commons"
+  }
+ },
+ "villages": {
+  "v0040": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v1243": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v1240": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v0889": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0860": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v1250": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v0883": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v0861": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0864": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v1214": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v0068": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0886": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0881": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v1242": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v0885": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0862": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0863": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0368": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0410": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0397": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0568": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0504": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0525": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v1207": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v1067": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v1068": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0872": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0616": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0755": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0196": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0195": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0197": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0838": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0752": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0757": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0216": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v1140": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v1135": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v0875": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0924": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0715": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0765": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0817": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0347": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0018": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0789": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0634": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0999": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0707": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0691": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0984": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0985": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v0873": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "v1203": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v1228": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  },
+  "v1229": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  }
+ },
+ "reps": {
+  "stay": {
+   "src": "assets/places/_rep-stay.webp",
+   "kind": "representative",
+   "rep": "stay",
+   "license": "CC0",
+   "author": "Bernard Gagnon",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Sea_Cruise_Hotel,_Sokcho.jpg",
+   "credit": "Bernard Gagnon · CC0"
+  },
+  "themepark": {
+   "src": "assets/places/_rep-themepark.webp",
+   "kind": "representative",
+   "rep": "themepark",
+   "license": "CC BY-SA 4.0",
+   "author": "Jedi94",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Cinderella_Castle,_Magic_Kingdom_Walt_Disney_World_(2024).jpg",
+   "credit": "Jedi94 · CC BY-SA 4.0"
+  },
+  "food": {
+   "src": "assets/places/_rep-food.webp",
+   "kind": "representative",
+   "rep": "food",
+   "license": "CC0",
+   "author": "pixabay",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Hansik.jpg",
+   "credit": "pixabay · CC0"
+  },
+  "beach": {
+   "src": "assets/places/_rep-beach.webp",
+   "kind": "representative",
+   "rep": "beach",
+   "license": "CC BY-SA 3.0",
+   "author": "The original uploader was Hide-sp at Japanese Wikipedia.",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Wada_beach_1.JPG",
+   "credit": "The original uploader was Hide-sp at Japanese Wikipedia. · CC BY-SA 3.0"
+  },
+  "experience": {
+   "src": "assets/places/_rep-experience.webp",
+   "kind": "representative",
+   "rep": "experience",
+   "license": "CC BY-SA 2.0",
+   "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Korea_Spring_of_Insadong_23_(13326968084).jpg",
+   "credit": "Korea.net / Korean Culture and Information Service (Jeon Han) · CC BY-SA 2.0"
+  },
+  "attraction": {
+   "src": "assets/places/_rep-attraction.webp",
+   "kind": "representative",
+   "rep": "attraction",
+   "license": "CC BY-SA 4.0",
+   "author": "Brit in Seoul",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Han_River_aerial_view.jpg",
+   "credit": "Brit in Seoul · CC BY-SA 4.0"
+  },
+  "rural": {
+   "src": "assets/places/_rep-rural.webp",
+   "kind": "representative",
+   "rep": "rural",
+   "license": "CC BY-SA 3.0",
+   "author": "Wladyslaw Sojka",
+   "source_url": "https://commons.wikimedia.org/wiki/File:%C3%96tlingen_-_Panoramaansicht_klein.jpg",
+   "credit": "Wladyslaw Sojka · CC BY-SA 3.0"
+  },
+  "fishing": {
+   "src": "assets/places/_rep-fishing.webp",
+   "kind": "representative",
+   "rep": "fishing",
+   "license": "CC BY-SA 3.0",
+   "author": "Christophe Meneboeuf",
+   "source_url": "https://commons.wikimedia.org/wiki/File:FishingVillage_HaLongBay_Vietnam_(pixinn.net).jpg",
+   "credit": "Christophe Meneboeuf · CC BY-SA 3.0"
+  }
+ },
+ "generated": "2026-12-31",
+ "source": "Wikimedia Commons"
+}

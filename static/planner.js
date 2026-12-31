@@ -5,7 +5,7 @@
   var FULL_KINDS = { heritage: 1, attraction: 1, experience: 1, mountain: 1, themepark: 1, beach: 1, island: 1, village: 1 };
   var MEAL_KINDS = { food: 1, cafe: 1 };
   var MAX_LEG_MIN = 45;
-  var VILLAGE_W6 = 0.55;
+  var VILLAGE_W6 = 0.75;
 
   function haversine(lat1, lon1, lat2, lon2) {
     var R = 6371.0, rad = Math.PI / 180;
@@ -86,88 +86,125 @@
     }
     return out;
   }
-  function regionCapacityDays(rid, sites) {
-    var n = 0;
-    for (var i = 0; i < sites.length; i++) { var s = sites[i]; if (s.region === rid && usable(s)) n++; }
-    return Math.floor(n / 2);
+  function zoneActiveDays(zs, scores) {
+    var half = 0, full = 0;
+    for (var i = 0; i < zs.length; i++) {
+      var s = zs[i];
+      if (!(scores[s.id] > 0)) continue;
+      if (MEAL_KINDS[s.kind] || s.kind === "stay") continue;
+      if (s.duration === "half") half++;
+      else if (s.duration === "full") full++;
+    }
+    return full + Math.floor((half + 1) / 2);
   }
-
-  function planBlocks(days, norm, order, sites, regions) {
-    var R = regions.regions, aff0 = regionAffinity(norm, order, sites, regions), aff = {}, cap = {}, r;
-    for (r in R) aff[r] = r6(aff0[r] + (R[r].island ? 0.12 : 0));
-    for (r in R) cap[r] = regionCapacityDays(r, sites);
-    var seoulNonStay = 0;
-    for (var i = 0; i < sites.length; i++) { var s = sites[i]; if (s.region === "seoul" && usable(s) && s.kind !== "stay") seoulNonStay++; }
-    var seoulCap = Math.max(1, Math.floor(seoulNonStay / 3));
-    if (days <= 2) return [["seoul", days]];
-    var maxr = days <= 7 ? 2 : (days <= 10 ? 3 : 4);
-    if (days <= 4) {
-      var cands = ["gyeonggi", "gangwon"].filter(function (x) { return cap[x] >= 1; });
-      cands.sort(function (a, b) { return (aff[b] - aff[a]) || (R[a].order - R[b].order); });
-      return [["seoul", days - 1], [cands[0], 1]];
+  function regionCaps(sites, scores, regions) {
+    var R = regions.regions, zones = regions.zones, caps = {}, byZone = {}, r, z, i;
+    for (r in R) caps[r] = 0;
+    for (i = 0; i < sites.length; i++) {
+      var s = sites[i];
+      if (!usable(s)) continue;
+      (byZone[s.zone] = byZone[s.zone] || []).push(s);
     }
-    if (days <= 7) {
-      var seoulDays = Math.min(seoulCap, Math.max(2, Math.floor(days * 0.5 + 0.5)), days - 2);
-      var remaining = days - seoulDays, best = null;
-      for (var pass = 0; pass < 2 && best === null; pass++) {
-        var relax = pass === 1;
-        for (r in R) {
-          var cfg = R[r];
-          if (r === "seoul") continue;
-          if (cfg.island) {
-            var mn = Number(cfg.min_days || 1), mx = Number(cfg.max_days || 1);
-            if (!(mn <= remaining && remaining <= mx)) continue;
-            if (r === "ulleungdo" && (days < 7 || aff0[r] < 0.3)) continue;
-          } else if (cap[r] < remaining) continue;
-          if (!relax && aff0[r] < 0.12) continue;
-          if (best === null || aff[r] > best.aff || (aff[r] === best.aff && -cfg.order > -best.order)) best = { r: r, aff: aff[r], order: cfg.order };
-        }
+    for (z in byZone) {
+      var rg = zones[z] ? zones[z].region : null;
+      if (rg && R[rg]) caps[rg] = (caps[rg] || 0) + zoneActiveDays(byZone[z], scores);
+    }
+    for (r in R) {
+      if (caps[r] > 0) continue;
+      var meals = 0, stays = 0;
+      for (i = 0; i < sites.length; i++) {
+        var t = sites[i];
+        if (t.region !== r) continue;
+        if (usable(t) && MEAL_KINDS[t.kind] && scores[t.id] > 0) meals++;
+        if (t.kind === "stay" && scores[t.id] > 0) stays++;
       }
-      if (best === null) return [["seoul", days]];
-      return [["seoul", seoulDays], [best.r, remaining]];
+      caps[r] = Math.max(Math.floor((meals + 1) / 2), stays);
     }
-    var sDays = Math.min(seoulCap, Math.max(3, Math.floor(days / 2)));
-    var rem = days - sDays, chosen = [];
-    var passes = [[false, false], [true, false], [true, true]];
-    for (var pi = 0; pi < passes.length; pi++) {
-      var relax2 = passes[pi][0], ignoreMaxr = passes[pi][1];
-      while (rem > 0 && (ignoreMaxr || chosen.length < maxr - 1)) {
-        var best2 = null;
-        for (r in R) {
-          var cfg2 = R[r];
-          if (r === "seoul" || chosen.some(function (c) { return c[0] === r; })) continue;
-          var bd;
-          if (cfg2.island) {
-            var mn2 = Number(cfg2.min_days || 1), mx2 = Number(cfg2.max_days || 1);
-            if (rem < mn2) continue;
-            if (r === "ulleungdo" && (days < 7 || aff0[r] < 0.3)) continue;
-            bd = Math.min(rem, mx2);
-          } else {
-            if (cap[r] < 1) continue;
-            bd = Math.min(rem, cap[r], Number(cfg2.typical !== undefined ? cfg2.typical : 2));
-            if (bd < 1) continue;
-          }
-          if (!relax2 && aff0[r] < 0.12) continue;
-          if (best2 === null || aff[r] > best2.aff || (aff[r] === best2.aff && -cfg2.order > -best2.order)) best2 = { r: r, bd: bd, aff: aff[r] };
-        }
-        if (best2 === null) break;
-        chosen.push([best2.r, best2.bd]);
-        rem -= best2.bd;
+    return caps;
+  }
+  function planBlocks(days, norm, order, sites, regions, scores) {
+    var R = regions.regions, aff0 = regionAffinity(norm, order, sites, regions), aff = {}, caps, r;
+    for (r in R) aff[r] = r6(aff0[r] + (R[r].island ? 0.12 : 0));
+    caps = regionCaps(sites, scores, regions);
+    function isIsland(x) { return !!R[x].island; }
+    function mn(x) { return isIsland(x) ? Number(R[x].min_days || 1) : 1; }
+    function mx(x) { return isIsland(x) ? Number(R[x].max_days !== undefined ? R[x].max_days : caps[x]) : caps[x]; }
+    function maxAlloc(x) { return x === "ulleungdo" ? mx(x) : Math.min(mx(x), caps[x]); }
+    function eligible(x) {
+      var c = caps[x] || 0;
+      if (c <= 0) return false;
+      if (x === "ulleungdo") return days >= 7 && aff0[x] >= 0.3;
+      if (isIsland(x) && (days < mn(x) || c < mn(x))) return false;
+      return true;
+    }
+    var ord = [];
+    for (r in R) if (eligible(r)) ord.push(r);
+    ord.sort(function (a, b) { return (aff[b] - aff[a]) || (R[a].order - R[b].order); });
+    if (!ord.length) return [["seoul", days]];
+    var alloc = {}, rem = days;
+    function give(x, n) {
+      n = Math.max(0, Math.min(rem, Math.floor(n)));
+      if (n <= 0) return 0;
+      alloc[x] = (alloc[x] || 0) + n; rem -= n; return n;
+    }
+    function keysOf(o) { return Object.keys(o); }
+    var p0 = ord[0];
+    var want = days <= 2 ? days : Math.floor((days + 1) / 2);
+    if (isIsland(p0)) give(p0, Math.min(maxAlloc(p0), Math.max(mn(p0), want)));
+    else give(p0, Math.min(caps[p0], want));
+    var maxRegions = days <= 7 ? 2 : (days <= 10 ? 3 : 4);
+    function inAlloc(x) { return Object.prototype.hasOwnProperty.call(alloc, x); }
+    if (days <= 4 && p0 === "seoul" && rem > 0) {
+      for (var i1 = 1; i1 < ord.length; i1++) {
+        var q1 = ord[i1];
+        if (q1 === "gyeonggi" || q1 === "gangwon") { give(q1, Math.min(rem, Number(R[q1].typical !== undefined ? R[q1].typical : 1), caps[q1])); break; }
+      }
+    }
+    if (days >= 5 && days <= 7 && rem > 0) {
+      for (var i2 = 1; i2 < ord.length; i2++) {
+        var q2 = ord[i2];
+        if (isIsland(q2) && mn(q2) <= rem && rem <= maxAlloc(q2) && !inAlloc(q2)) { give(q2, rem); break; }
+      }
+    }
+    for (var i3 = 1; i3 < ord.length; i3++) {
+      if (rem <= 0 || keysOf(alloc).length >= maxRegions) break;
+      var q3 = ord[i3];
+      if (inAlloc(q3)) continue;
+      if (isIsland(q3)) {
+        var blk = Math.min(maxAlloc(q3), rem);
+        if (blk < mn(q3)) continue;
+        give(q3, blk);
+      } else {
+        give(q3, Math.min(Number(R[q3].typical !== undefined ? R[q3].typical : 1), caps[q3]));
+      }
+    }
+    var guard = 0;
+    while (rem > 0 && guard < 20) {
+      guard++;
+      var progressed = false, ks = keysOf(alloc), k;
+      for (k = 0; k < ks.length; k++) {
+        var rr = ks[k], room = maxAlloc(rr) - alloc[rr];
+        if (room > 0) { give(rr, room); progressed = true; if (rem <= 0) break; }
       }
       if (rem <= 0) break;
+      for (var i4 = 0; i4 < ord.length; i4++) {
+        var q4 = ord[i4];
+        if (inAlloc(q4)) continue;
+        if (isIsland(q4)) {
+          var blk2 = Math.min(maxAlloc(q4), rem);
+          if (blk2 < mn(q4)) continue;
+          give(q4, blk2);
+        } else give(q4, Math.min(caps[q4], rem));
+        progressed = true;
+        if (rem <= 0) break;
+      }
+      if (!progressed) break;
     }
-    for (var ci = 0; ci < chosen.length && rem > 0; ci++) {
-      var rr = chosen[ci][0], nd = chosen[ci][1];
-      var mx3 = Number(R[rr].max_days !== undefined ? R[rr].max_days : cap[rr]);
-      var room = Math.min(cap[rr], mx3) - nd;
-      if (room > 0) { var add = Math.min(room, rem); chosen[ci] = [rr, nd + add]; rem -= add; }
-    }
-    if (rem > 0) { var add2 = Math.min(rem, Math.max(0, seoulCap - sDays)); sDays += add2; rem -= add2; }
-    sDays += rem;
-    var list = [["seoul", sDays]].concat(chosen);
-    var head = list.slice(0, 1);
-    var tail = list.slice(1).sort(function (a, b) { return R[a[0]].order - R[b[0]].order; });
-    return head.concat(tail);
+    if (rem > 0) alloc[p0] = (alloc[p0] || 0) + rem;
+    var blocks = [];
+    for (r in alloc) if (alloc[r] > 0) blocks.push([r, alloc[r]]);
+    blocks.sort(function (a, b) { return R[a[0]].order - R[b[0]].order; });
+    return blocks;
   }
 
   function hoursFit(site, slot, earliest, dur) {
@@ -197,6 +234,7 @@
     for (var i = 0; i < avail.length; i++) {
       var s = avail[i];
       if (used[s.id]) continue;
+      if (!(scores[s.id] > 0)) continue;
       var lg = prev ? leg(prev, s) : null;
       var t0 = earliest;
       if (lg) { if (lg[2] > MAX_LEG_MIN) continue; t0 = Math.max(earliest, prev._end + lg[2]); }
@@ -210,7 +248,7 @@
     return [best.s, best.st, best.leg];
   }
 
-  function buildDayItems(zoneSites, role, used, blockStay, scores, avoid, transfer, maxPlaces, hasPrevStay) {
+  function buildDayItems(zoneSites, role, used, blockStay, scores, avoid, transfer, maxPlaces, hasPrevStay, foodOff, daysLeft) {
     var avail = zoneSites.filter(function (s) { return !(avoid && s.unanimous); });
     var items = [], prev = null, cur = 570, stayNoteNeeded = false, placedN = 0;
     function addNote(key, start, end, tk) {
@@ -245,6 +283,10 @@
       } else if (bestHalf) {
         addPlace(bestHalf[0], "morning", bestHalf[1], bestHalf[1] + morningDur, null, false);
         cur = bestHalf[1] + morningDur;
+      } else if (role === "final" && placedN < maxPlaces) {
+        var fullsF = avail.filter(function (s) { return s.duration === "full" && FULL_KINDS[s.kind]; });
+        var bf = candidatePick(fullsF, "morning", Math.max(cur, 540), morningDur, null, used, scores);
+        if (bf) { addPlace(bf[0], "morning", bf[1], bf[1] + morningDur, null, false); cur = bf[1] + morningDur; }
       }
     }
     if (role === "final" && hasPrevStay) {
@@ -252,24 +294,36 @@
       addNote("checkout", coS, coS + 30, "checkout");
       cur = coS + 30;
     }
-    // 점심
-    var meals = avail.filter(function (s) { return MEAL_KINDS[s.kind] && s.duration === "meal"; });
-    if (placedN < maxPlaces) {
+    // 점심 (종일 장소가 오전~오후를 채운 날은 현장 점심 메모로 대신한다)
+    var fullSel = items.some(function (i) { return i.full; });
+    if (!fullSel && placedN < maxPlaces) {
+      var meals = avail.filter(function (s) { return MEAL_KINDS[s.kind] && s.duration === "meal"; });
       var lr = candidatePick(meals, "lunch", Math.max(720, cur), 90, prev, used, scores);
       if (lr) { addPlace(lr[0], "lunch", lr[1], lr[1] + 90, lr[2], false); cur = lr[1] + 90; }
     }
     // 오후
-    var fullSel = items.some(function (i) { return i.full; });
     if (!fullSel && placedN < maxPlaces) {
       var afterDur = role === "final" ? 90 : 120;
       var hs = avail.filter(function (s) { return s.duration === "half" && FULL_KINDS[s.kind]; });
       var ar = candidatePick(hs, "afternoon", Math.max(840, cur), afterDur, prev, used, scores);
+      if (!ar && ((!isTravelIn) || daysLeft <= 1)) {
+        var fs2 = avail.filter(function (s) { return s.duration === "full" && FULL_KINDS[s.kind]; });
+        ar = candidatePick(fs2, "afternoon", Math.max(840, cur), 180, prev, used, scores);
+        if (ar) afterDur = 180;
+      }
       if (ar) { addPlace(ar[0], "afternoon", ar[1], ar[1] + afterDur, ar[2], false); cur = ar[1] + afterDur; }
     }
     // 숙박
     var staySite = null;
     if (!isFinal) {
       var stayCands = avail.filter(function (s) { return s.kind === "stay"; });
+      stayCands.sort(function (a, b) {
+        var sa = scores[a.id] || 0, sb = scores[b.id] || 0;
+        if (sa !== sb) return sb - sa;
+        if (a.mention !== b.mention) return b.mention - a.mention;
+        if (a.name.length !== b.name.length) return a.name.length - b.name.length;
+        return a.name > b.name ? 1 : (a.name < b.name ? -1 : 0);
+      });
       var needStart = Math.max(900, cur);
       var candSites = [];
       if (blockStay) candSites.push(blockStay);
@@ -318,10 +372,10 @@
     if (role === "final" && !filled.morning && !fullS) notes.push(["morning", 540, 630, "free_morning"]);
     if (!filled.lunch) {
       if (fullS) notes.push(["lunch", 720, 810, "lunch_onsite"]);
-      else if (!((role === "travel_in" || role === "travel_in_final") && cur > 810)) notes.push(["lunch", 720, 780, "free_lunch"]);
+      else if (!((role === "travel_in" || role === "travel_in_final") && cur > 810)) notes.push(["lunch", 720, 780, foodOff ? "free_lunch_zero" : "free_lunch"]);
     }
-    if (!filled.afternoon && !fullS) notes.push(["afternoon", 840, role !== "final" ? 960 : 900, "free_afternoon"]);
-    if (!filled.dinner && !isFinal) notes.push(["dinner", 1080, 1170, "free_dinner"]);
+    if (!filled.afternoon && !fullS) notes.push(["afternoon", 840, isFinal ? 900 : 960, "free_afternoon"]);
+    if (!filled.dinner && !isFinal) notes.push(["dinner", 1080, 1170, foodOff ? "free_dinner_zero" : "free_dinner"]);
     if (!filled.stay && !isFinal) notes.push(["stay", 1030, 1050, "no_stay"]);
     for (var ni = 0; ni < notes.length; ni++) {
       var key = notes[ni][0], stt = notes[ni][1], enn = notes[ni][2], tk = notes[ni][3], st2;
@@ -331,8 +385,10 @@
         st2 = stt;
         for (var m = 0; m < items.length; m++) {
           var it = items[m];
-          if (hhmm(it.end) > st2 && hhmm(it.start) < enn && it.key !== "checkout") st2 = Math.max(st2, hhmm(it.end));
+          if (hhmm(it.end) > st2 && hhmm(it.start) < enn && it.key !== "checkout" && it.key !== "stay") st2 = Math.max(st2, hhmm(it.end));
         }
+        var hasDepart = items.some(function (it) { return it.key === "depart" && hhmm(it.start) <= st2; });
+        if (hasDepart) continue;      // 출발 뒤에 '자유 시간' 메모를 붙이지 않는다
       }
       if (st2 + 20 > 1350) continue;
       items.push({ key: key, start: fmt(st2), end: fmt(Math.min(st2 + 20, 1350)), place_id: null, text_key: tk, km: null, mode: null, minutes: null, dur_min: 20, full: false });
@@ -358,7 +414,8 @@
     var scores = {};
     sites.forEach(function (s) { scores[s.id] = r6(siteScore(s, norm, order)); });
     var sitesPlan = sites.filter(function (s) { return !(avoid && s.unanimous); });
-    var blocks = planBlocks(days, norm, order, sitesPlan, regions);
+    var foodOff = (norm[4] || 0) <= 0;
+    var blocks = planBlocks(days, norm, order, sitesPlan, regions, scores);
     var R = regions.regions;
     var zonesOf = {};
     for (var zid in zones) { var rg = zones[zid].region; (zonesOf[rg] = zonesOf[rg] || []).push(zid); }
@@ -370,8 +427,8 @@
       var rid = blocks[bi][0], nd = blocks[bi][1];
       var blockStay = null, zoneUsed = {};
       var M = 0;
-      sitesPlan.forEach(function (s) { if (s.region === rid && usable(s) && s.kind !== "stay") M++; });
-      var quota = nd > 0 ? Math.max(1, Math.min(4, Math.floor(M / nd))) : 4;
+      sitesPlan.forEach(function (s) { if (s.region === rid && usable(s) && s.kind !== "stay" && scores[s.id] > 0) M++; });
+      var quota = nd > 0 ? Math.max(1, Math.min(4, Math.floor((M + nd - 1) / nd))) : 4;
       for (var di = 0; di < nd; di++) {
         dayNo++;
         var role;
@@ -397,13 +454,13 @@
         var zone, items, res, fallback = null;
         if (!zc.length) {
           zone = (zonesOf[rid] || ["?"])[0];
-          res = buildDayItems([], role, used, blockStay, scores, avoid, transfer, quota, prevHadStay);
+          res = buildDayItems([], role, used, blockStay, scores, avoid, transfer, quota, prevHadStay, foodOff, nd - di);
           items = res.items; blockStay = res.stay;
         } else {
           var chosenRes = null;
           for (var zi = 0; zi < zc.length; zi++) {
             var usedTry = Object.assign({}, used);
-            var tryRes = buildDayItems(zc[zi].zs, role, usedTry, blockStay, scores, avoid, transfer, quota, prevHadStay);
+            var tryRes = buildDayItems(zc[zi].zs, role, usedTry, blockStay, scores, avoid, transfer, quota, prevHadStay, foodOff, nd - di);
             var nPlaces = tryRes.items.filter(function (i) { return i.place_id && i.key !== "stay"; }).length;
             var nAll = tryRes.items.filter(function (i) { return i.place_id; }).length;
             if (!fallback) fallback = { zid: zc[zi].zid, res: tryRes, usedTry: usedTry };

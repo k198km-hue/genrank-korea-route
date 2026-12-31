@@ -26,6 +26,17 @@
     </tbody>
   </table>
 
+  <h2 class="sec-h">{{ ui.img_credit_h }}</h2>
+  <p class="honest">{{ ui.img_credit_note }}</p>
+  <table class="ledger credit-table">
+    <thead><tr><th scope="col">{{ ui.place_k }}</th><th scope="col">{{ 'Photo' if lang == 'en' else '사진' }}</th></tr></thead>
+    <tbody>
+    {% for c in image_credits %}
+      <tr><td>{{ c.name }}</td><td>{% if c.kind == 'representative' %}<b>{{ ui.hp.rep_photo }}</b> · {% endif %}<a href="{{ c.source_url }}" target="_blank" rel="noopener nofollow">{{ c.credit }}</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
   <h2 class="sec-h">{{ ui.about_limits_h }}</h2>
   <ul class="howto">
     <li>{{ ui.about_limit_1 }}</li>

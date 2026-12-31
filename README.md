@@ -16,7 +16,7 @@
 |---|---|---|
 | ![1일차 타임라인](screenshots/desktop-day1.png) | ![모바일 코스](screenshots/mobile-result.png) | ![PNG 카드](screenshots/route-card.png) |
 
-*(그 밖: `desktop-result.png` · `desktop-call-1330.png` · `mobile-day1.png` · `mobile-call-1330.png` · `mobile-home-ko.png`)*
+*(그 밖: `desktop-result.png` · `desktop-call-1330.png` · `mobile-day1.png` · `mobile-call-1330.png` · `mobile-home-ko.png` · `desktop-day1-with-photos.png` · `mobile-day1-with-photos.png` · `qa-rural-100.png` · `qa-hiking-100.png` · `desktop-transit-taxi-guide.png` · `desktop-home-getting-around.png`)*
 
 ## 🔴 수정 전 → 수정 후 (남진님 라이브 검수 지적 → 전면 재설계)
 
@@ -48,11 +48,11 @@
 | 항목 | 수치 |
 |---|---|
 | GenRank 질문 / AI 답변 | 67개(이번 주 58) / 376건(이번 주 348, 6개 모델) |
-| 장소 / 만장일치 | 70곳 / 30곳 · 농어촌 공공데이터 1,261행(전화번호 686) · 화면 마을 17 |
+| 장소 / 만장일치 | 70곳 / 30곳 · 농어촌 공공데이터 1,261행(전화번호 686) · 화면 마을 56곳(권역별 보강) |
 | 발견 | '통역' 0 · '1330' 0 · '영어' 2 · '외국인' 13 (348건) |
 | 동선 데이터 | 구역 22개 · 권역 10개 · 영업시간 확인 16곳 |
-| 정적 쪽 | 354쪽 · sitemap 353 URL · og 351장 |
-| 시험 | **pytest 30 passed** (동선 하드룰 252케이스: 9취향×14일×avoid On/Off) · **Playwright QA 38/38** (로컬·라이브) |
+| 정적 쪽 | 395쪽 · sitemap 394 URL · og 392장 · 장소 썸네일 46장(WebP 480×360, 실제 사진 38 · 대표 사진 8) |
+| 시험 | **pytest 36 passed** (동선 하드룰 252케이스 + 테마별 100%·음식 0%·인용문·가이드·썸네일) · **Playwright QA 48/48** (로컬) |
 | 영상 | 클립1 webm 1,055KB / mp4 1,632KB · 클립2~4 webm 171~248KB · 480본 47~56KB · poster 78~110KB |
 | 실측 | 제목 대비 17.19:1 · 본문 13.87:1 · 강조 5.42:1 · CLS 0.0005~0.0 · 첫 화면(900px)에 기간·슬라이더·3일 요약 (하단 ~880px) · 히어로 0.6180/0.3820 |
 
@@ -70,12 +70,20 @@ python -m http.server 8000 -d dist       # 검사: python -m pytest -q · python
 **동선 규칙은 `config/regions.yml`(권역·구역·전이 시간·대중교통 안내)과 `config/place_meta.yml`(장소별 zone·kind·duration·검증된 hours)에 데이터로 있다.**
 알고리즘은 `pipeline/planner.py`(SSR) 와 `static/planner.js`(브라우저) — **같은 결과**(QA가 6케이스 sig·일정 전수 대조).
 
-## 테스트 (`python -m pytest -q` → 30 passed)
+## 🔧 2차 수리 5가지 (2026-12-31 라이브 검수 반영)
+
+1. **슬라이더 → 코스 반영 수리** — 점수 0인(테마가 맞지 않는) 장소를 후보에서 제외하고, 권역을 '취향 점수 + 맞는 장소 수'로 고릅니다. `음식 0%`면 GenRank 식당을 넣지 않고 `Free meal break (food theme set to 0%)` 메모, `농어촌 100%`면 1일도 통영·제주 등 농어촌체험휴양마을 코스로 즉시 바뀌고 7일↑이면 울릉도 3일 블록 포함. 활성 테마 8개 각각 100%를 Playwright가 **실제 슬라이더 키보드 조작**으로 확인.
+2. **AI 인용문 앞줄 혼입 수정** — 인용문을 장소 이름이 나온 자리부터 문장 단위로 자름(다음 번호 항목·줄바꿈을 넘지 않음). `몽탄` 인용문은 `몽탄 (서울 용산) …`으로 시작하며 앞 순위 돈까스집 문장이 섞이지 않음. 전체 70곳·hits 인용문 전수 시험.
+3. **Getting Around Korea (교통카드·대중교통) 가이드** — `/guide/` · `/ko/guide/` + 홈 섹션(`#getting-around`), 각 날짜 대중교통 줄에서 `#transit` 링크. T-money(구입·현금 충전·탭 인/아웃·30분 환승·환불), WOWPASS(발급 6,000원·T-money 이중 잔액), 기후동행카드 단기권(1일 5,000원~7일 20,000원·카드 3,000원·2026-10-01 범위 축소), 네이버지도·카카오맵 영문.
+4. **택시 가이드(외국인 전용)** — k.ride · Kakao T · Uber · 길에서 잡기 비교표, 주의점, **기사님께 보여 주는 한국어 카드 4종**(복사·듣기)과 장소별 한국어 택시 카드 바로가기.
+5. **장소마다 썸네일** — 타임라인 카드 옆 4:3 WebP(480×360, `loading="lazy"`). Wikimedia Commons 자유 라이선스 실제 사진 38곳, 없으면 `Representative photo`(테마 대표 사진 31곳·마을 56곳)로 정직하게 표기하고 출처·저자·라이선스를 캡션과 `/about/` 에 적음. Playwright `naturalWidth===0` 0건.
+
+## 테스트 (`python -m pytest -q` → 36 passed)
 
 - 동선 하드룰(9취향×1~14일×avoid 2 = **252 케이스**): ① 권역 혼재 0 ② 한 날 한 구역 ③ 섬+육지 같은 날 0 ④ 울릉도 ≥3일 단독·제주 ≥2일 단독·5일 이하 울릉도 없음 ⑤ 직선거리 서울 25km·지방 60km 이하, 연속 이동 ≤45분 ⑥ 시간 단조·겹침 0 ⑦ 도착 ≤ 다음 시작(이동시간 반영) ⑧ 체크인 ≥15:00·체크아웃 ≤11:00 ⑨ 22:30 이후 이동 0·하루 종료 ≤22:30 ⑩ 점심 12:00~14:00·저녁 18:00~21:00 ⑪ 확인된 영업시간 안에 슬롯이 들어감
 - 데이터: 발견 숫자 원본 재계산·해시, 만장일치 정의, 영업시간 출처·확인일.
 - 정적: 354쪽 title/description/canonical/og 고유, 내부 링크 전수 존재, sitemap, `grk_` 0, 자산 예산, EN 기본(`lang="en"`)·KO `/ko/`, 4클립 존재, 맑은 고딕.
-- QA(Playwright): 7폭×11쪽 콘솔 0·넘침 0·터치 44px·글자 ≥15px, 대비, 첫 화면, 영상 로드+회전, 폴백 3종, 상호작용(기간·%·피하기·공유·좋아요·PNG·해시 재현), JS==Python.
+- QA(Playwright): 7폭×13쪽 콘솔 0·넘침 0·터치 44px·글자 ≥15px, 대비, 첫 화면, 영상 로드+회전, 폴백 3종, 상호작용(기간·%·피하기·공유·좋아요·PNG·해시 재현), JS==Python, 슬라이더 8테마 실제 조작, 가이드, 썸네일 naturalWidth 전수.
 
 ## 정직하게
 

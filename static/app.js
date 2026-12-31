@@ -73,13 +73,20 @@
     return '<span class="tl__badge">' + esc(hp("check")) + "</span>" + (nt ? " " + esc(nt) : "");
   }
 
+  function imgHtml(img) {
+    if (!img || !img.src) return "";
+    var src = ROOT + img.src;
+    return '<figure class="tl__thumb"><img src="' + esc(src) + '" alt="' + esc(img.alt || "") + '" width="480" height="360" loading="lazy" decoding="async">' +
+      '<figcaption class="tl__credit"><a href="' + esc(img.source_url || "#") + '" target="_blank" rel="noopener nofollow">' + esc(img.short || "") + "</a></figcaption></figure>";
+  }
+
   function renderItem(it) {
     var s = '<li class="tl__row tl__row--' + esc(it.key) + (it.place_id ? "" : " tl__row--note") + '" data-item="' + esc(it.key) + '">';
     s += '<p class="tl__time"><span class="tl__start">' + esc(it.start) + '</span><span class="tl__end">' + esc(it.end) + "</span></p>";
     s += '<div class="tl__body">';
     if (!it.place_id) {
       var txt = "";
-      if (it.key === "transfer") txt = (ZONES[it._zone] ? regionOf(it._region).transfer : "");
+      if (it.key === "transfer") txt = it._transfer_text || (ZONES[it._zone] ? regionOf(it._region).transfer : "");
       else txt = noteText(it.text_key);
       if (it.key === "return") {
         s += '<p class="tl__note">' + esc(txt) + (it.km != null ? " · " + it.km + " " + esc(hp("km")) + " · " + it.minutes + " " + esc(hp("min")) + " " + esc(modeText(it.mode)) : "") + "</p>";
@@ -94,6 +101,7 @@
     }
     var v = VILLAGES[it.place_id];
     if (v) {
+      s += '<div class="tl__card' + (v.img ? " tl__card--img" : "") + '"><div class="tl__main">';
       s += '<p class="tl__tag"><span class="tag">' + esc(UI.village_tag || "") + '</span> <span class="tl__tag-src">' + esc(UI.village_public || "") + " · " + esc(v.sido) + " " + esc(v.sigungu) + (v.distance_km ? " · " + esc(v.anchor_name) + " " + v.distance_km + " km" : "") + "</span></p>";
       s += '<h4 class="tl__name">' + esc(pname(v)) + (LANG === "ko" && v.name_en ? '<span class="tl__en">' + esc(v.name_en) + "</span>" : "") + "</h4>";
       if (v.program) s += '<p class="tl__prog">' + esc(v.program.length > 90 ? v.program.slice(0, 90) + "…" : v.program) + "</p>";
@@ -101,11 +109,13 @@
         '<a class="chip-link" href="' + ROOT + "ko/call/" + esc(v.id) + '/">' + esc(UI.open_call_card || "") + "</a>" +
         '<a class="chip-link" href="https://map.naver.com/p/search/' + encodeURIComponent(v.name) + '" target="_blank" rel="noopener">Naver Map</a>' +
         '<a class="chip-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.name) + '" target="_blank" rel="noopener">Google Maps</a></p>';
+      s += "</div>" + imgHtml(v.img) + "</div>";
       s += "</div></li>";
       return s;
     }
     var p = PLACES[it.place_id];
     if (!p) { s += "</div></li>"; return s; }
+    s += '<div class="tl__card' + (p.img ? " tl__card--img" : "") + '"><div class="tl__main">';
     var tid = it.theme_id;
     var hit = (p.theme_hits && p.theme_hits[String(tid)]) || { answers: 0, of: 0, pct: 0 };
     var th = THEMES[tid] || {};
@@ -116,11 +126,12 @@
       : "Named in " + hit.answers + " of " + hit.of + " AI answers (" + hit.pct + "%)";
     s += '<p class="tl__ev">' + esc(ev) + ' · <a href="' + esc(p.genrank_url) + '" target="_blank" rel="noopener">GenRank.com ↗</a></p>';
     s += '<p class="tl__hours">' + hoursLine(p) + "</p>";
-    if (p.quote) s += '<p class="tl__quote">“' + esc(p.quote.length > 110 ? p.quote.slice(0, 110) + "…" : p.quote) + '” <span>— ' + esc(shortModel(p.quote_model)) + "</span></p>";
+    if (p.quote) s += '<p class="tl__quote">“' + esc(p.quote.length > 130 ? p.quote.slice(0, 130) + "…" : p.quote) + '” <span>— ' + esc(shortModel(p.quote_model)) + "</span></p>";
     s += '<p class="tl__acts">' +
       '<a class="chip-link" href="https://map.naver.com/p/search/' + encodeURIComponent(p.name) + '" target="_blank" rel="noopener">Naver Map</a>' +
       '<a class="chip-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name) + '" target="_blank" rel="noopener">Google Maps</a>' +
       '<a class="chip-link" href="' + ROOT + "ko/call/" + esc(p.slug) + '/">' + esc(UI.call_card_link || "") + "</a></p>";
+    s += "</div>" + imgHtml(p.img) + "</div>";
     s += "</div></li>";
     return s;
   }
@@ -145,6 +156,16 @@
       day.items.forEach(function (it) {
         var x = {}; for (var k in it) x[k] = it[k];
         x._zone = day.zone; x._region = day.region;
+        if (it.key === "transfer") {
+          var tr = day.transfer || {};
+          if (tr.from && tr.from !== "seoul" && REGIONS[tr.from]) {
+            x._transfer_text = (LANG === "ko")
+              ? regionOf(tr.from).name + " → " + reg.name + ": 약 " + tr.minutes + "분 (" + modeText(tr.mode) + ")"
+              : regionOf(tr.from).name + " → " + reg.name + ": about " + tr.minutes + " min (" + modeText(tr.mode) + ")";
+          } else {
+            x._transfer_text = reg.transfer;
+          }
+        }
         // 장소의 대표 테마 = 점수가 가장 큰 테마(서버와 같은 규칙: theme_ids 중 w 최대)
         if (it.place_id && PLACES[it.place_id]) {
           var p = PLACES[it.place_id];

@@ -260,6 +260,211 @@ UI = {
 }
 
 
+# ── 2026-12-31 추가 문구: 음식 0% 메모 · 이동·교통 가이드 · 장소 사진 표기 ──────────────
+UI["ko"]["nav_guide"] = "이동·교통"
+UI["ko"]["hp"].update({"rep_photo": "대표 사진"})
+UI["ko"]["notes"].update({
+ "free_lunch_zero": "점심 자유 식사 — 음식 테마를 0%로 두어 GenRank 식당을 넣지 않았습니다(지도에서 고르세요)",
+ "free_dinner_zero": "저녁 자유 식사 — 음식 테마를 0%로 두어 GenRank 식당을 넣지 않았습니다(지도에서 고르세요)",
+})
+UI["ko"].update({
+ "course_guide_hint": "지하철·버스·택시 어떻게 타나요? 이동·교통 안내 보기 ↓",
+ "ga_kicker": "Getting Around Korea",
+ "ga_h": "Getting Around Korea — 교통카드·지하철·택시",
+ "ga_lede": "외국인 여행자가 실제로 교통카드를 사고, 지하철·버스를 타고, 택시를 부르는 방법을 공식 안내와 보도 기준으로 정리했습니다(2026-12-31 확인).",
+ "ga_c1_h": "① T-money 교통카드",
+ "ga_c1_p": "편의점(GS25·CU·7-Eleven·이마트24)에서 카드 구입(기본 3,000원·여행자용 Tmoney Travel Card 4,000원), 현금으로 충전(1,000~90,000원 단위). 지하철·버스는 탈 때와 내릴 때 꼭 찍고, 내린 뒤 30분 안(21:00~07:00는 60분)에 갈아타면 한 번 요금입니다.",
+ "ga_c2_h": "② 기후동행카드 단기권 vs WOWPASS",
+ "ga_c2_p": "서울만 다니며 하루 3번 이상 타면 기후동행카드 단기권(1일 5,000원~7일 20,000원 + 실물카드 3,000원, 서울 지하철·서울 면허 버스 무제한). 현금 환전·결제·교통을 한 장으로 쓰려면 WOWPASS(최초 발급 6,000원, 충전·결제 수수료 0원, 환율 마진 있음).",
+ "ga_c3_h": "③ 택시 — 외국인은 k.ride · Kakao T · Uber",
+ "ga_c3_p": "k.ride: 카카오의 외국인 전용 택시 앱(영어·일본어·중국어, 해외 카드·PayPal·알리페이+ 자동결제, 요금 미리 확인). Uber: 이미 쓰는 계정 그대로, 한국에서는 법인택시를 부릅니다. 길에서 잡으면 미터기 요금을 현금·카드·T-money로 냅니다.",
+ "ga_more": "교통카드·지하철·택시 전체 안내 보기 →",
+ "guide_k": "이동·교통",
+ "guide_h": "Getting Around Korea — 교통카드·지하철·택시 가이드",
+ "guide_lede": "한국에서 외국인 여행자가 교통카드를 사고 충전하는 법, 지하철·버스를 타고 갈아타는 법, 택시 앱(k.ride·Kakao T·Uber)을 고르는 법, 기사님께 보여 줄 한국어 카드까지 한 장에 정리했습니다.",
+ "guide_checked": "2026-12-31 기준, 각 기관 공식 안내·보도로 확인한 값입니다. 요금과 제도는 바뀔 수 있으니 타기 전에 공식 안내를 다시 확인하세요.",
+ "g_quick_h": "30초 요약",
+ "g_quick": [
+  "① 편의점에서 T-money 카드(3,000~4,000원)를 사서 현금으로 충전하고, 지하철·버스에서 탈 때·내릴 때 꼭 찍는다.",
+  "② 서울 안에서만 하루 3~4번 이상 탄다면 기후동행카드 단기권(1일 5,000원~7일 20,000원, 카드값 3,000원 별도)이 더 싸다.",
+  "③ 현금 환전·가게 결제·교통을 한 장으로 쓰려면 WOWPASS(발급 6,000원). 해외 카드 수수료가 낮다면 그냥 본인 카드 + T-money가 낫다.",
+  "④ 택시는 출국 전에 k.ride(외국인 전용) 또는 Uber 앱에 카드를 등록해 두면 한국어 없이도 타고 자동결제된다."
+ ],
+ "g_tmoney_h": "1. T-money 교통카드 — 사기·충전·환불",
+ "g_tmoney_rows": [
+  ["어디서 사나", "GS25·CU·7-Eleven·이마트24·미니스톱·스토리웨이 등 편의점, 지하철역 고객안전실·i센터. 인천공항 버스 매표소에서도 여행자용 Tmoney Travel Card(4,000원) 판매. 기본 카드 약 3,000원 — 카드값은 환불되지 않는다."],
+  ["충전", "현금(원화)만. 편의점·지하철역 충전기·역 안내센터, 티머니타운(서울역 10번 출구). 1,000원 단위로 1회 1,000~90,000원, 카드당 최대 잔액 500,000원."],
+  ["요금(서울 성인, 2026년 12월)", "지하철 기본 1,550원(1회권 1,650원), 시내버스 1,500원. 10km 초과 시 5km마다 100원 추가. 현금을 받지 않는 버스가 많다."],
+  ["탑승·하차 태그", "지하철·버스 모두 탈 때 찍고 내릴 때도 찍는다. 2026년 3월 7일부터 서울 지하철에서 내릴 때 안 찍으면 다음 승차 때 기본요금이 한 번 더 붙는다."],
+  ["환승 30분 규칙", "내린 뒤 30분 안(21:00~07:00는 60분)에 다시 타면 한 번 요금으로 계산. 1회 최대 4번 환승(5회 탑승). 같은 노선 버스끼리는 환승이 아니다."],
+  ["환불", "T-money를 파는 편의점에서 현금으로 환불(수수료 500원). 잔액 한도: CU·이마트24 30,000원까지, 7-Eleven 20,000원까지, GS25 20,000원 미만. 카드값은 환불 안 됨."],
+ ],
+ "g_wow_h": "2. WOWPASS — 외국인 전용 선불카드(결제+교통)",
+ "g_wow_rows": [
+  ["무엇", "외국 여권으로 만드는 선불카드. WOWPASS 잔액(가게 결제, 카드를 IC칩에 꽂아 결제)과 T-money 잔액(지하철·버스 탭)이 따로 있다."],
+  ["비용", "최초 발급(회원등록) 6,000원 — 환불 불가. 환전·결제·연회비는 무료(환율에 마진이 붙는다). 현금 인출 1회 1,000원(최대 100,000원). 재발급 3,000~4,000원."],
+  ["충전", "WOWPASS 기계에서 16개국 통화 현금 충전(수수료 0원). T-money 잔액은 지하철 충전기·편의점에서 원화 현금으로 충전하거나, 앱에서 WOWPASS 잔액을 T-money로 옮긴다(한 방향, 2025-12-01부터 건당 500원)."],
+  ["한도·장소", "잔액 최대 1,000,000원. 기계: 인천공항 T1·T2(CU), 김포공항, 제주공항, 서울 주요 역·명소. WOW Exchange 기계에서 원화 현금 인출 가능."],
+  ["언제 유리", "현금을 바꿔 가게 결제와 교통을 한 장으로 쓰고 싶을 때. 온라인·배달 앱 결제는 안 된다."],
+ ],
+ "g_climate_h": "3. 기후동행카드 단기권 — 서울 무제한 교통",
+ "g_climate_rows": [
+  ["가격(2026-10-01 기준)", "1일권 5,000원 · 2일권 8,000원 · 3일권 10,000원 · 5일권 15,000원 · 7일권 20,000원. 실물카드값 3,000원 별도(환불 안 됨)."],
+  ["무엇이 되나", "서울 지역 지하철 + 인천공항 1·2터미널역 하차(그 역에서 타기는 불가) + 서울시 면허 시내·마을·심야·순환버스. 2026년 10월 1일부터 서울 밖(김포·고양·과천·성남·하남 등)은 빠졌다."],
+  ["안 되는 것", "신분당선, GTX, 서울 밖 지하철, 광역버스·공항버스, 따릉이, 한강버스. 범위 밖 역에서 내리면 별도 운임."],
+  ["사는 곳·충전", "1~8호선 역의 신형 교통카드 발매기(2026-03-17부터 해외 발급 카드로 구매 가능, 수수료 약 3.7%) 또는 9호선·우이신설선·신림선 주변 편의점. 안드로이드(OS 12+)는 '모바일 티머니' 앱. 아이폰·외국인은 실물카드가 안전."],
+  ["사용·환불", "충전한 날이 첫날(그날 첫차~마지막 날 막차, 익일 04시까지). 미리 충전 불가. 환불은 사용 기간 안에 500원 수수료를 내고 '티머니 카드&페이' 홈페이지 등록 후 신청. 국내 계좌가 없으면 티머니 본사에서 현금 환불 문의. 30일권은 2026-10-01 종료."],
+  ["언제 이득", "서울 안에서 하루 3~4번 이상 탈 때. 서울 밖 당일치기(경기·강원·전주 등)가 많은 일정이면 T-money가 낫다."],
+ ],
+ "g_use_h": "4. 지하철·버스 타는 법",
+ "g_use": [
+  "지하철역에서 카드를 개찰구에 댄다(탭 인). 나올 때도 반드시 댄다(탭 아웃) — 안 찍으면 다음에 기본요금이 추가된다.",
+  "환승은 내린 뒤 30분 안(21:00~07:00는 60분)에 다시 태그. 환승역에서는 표지판의 출구 번호를 보고 나간다.",
+  "서울 지하철은 대략 05:30~23:30 운행(일부 노선 24:00), 막차는 노선·역마다 이르다. 이 일정표는 21시 전에 하루 일정을 끝낸다.",
+  "버스 색: 파랑 간선, 초록 지선, 빨강 광역, 노랑 순환. 정류장 표지판의 번호·색과 앱의 번호·색이 같으면 맞는 버스다.",
+  "KTX·시외버스는 코레일/터미널에서 예매한다. 공항철도는 인천공항에서 서울역까지 43분, 다른 교통카드와 같은 T-money로 탄다.",
+ ],
+ "g_map_h": "5. 네이버 지도 · 카카오맵 영문 사용법",
+ "g_map": [
+  "네이버 지도(NAVER Map): 앱 설치 → 프로필(MY) → 설정(톱니) → Language → English. 휴대폰 언어를 English로 쓰면 자동으로 영문으로 열린다.",
+  "길찾기에서 대중교통을 고르면 출구 번호, 환승 통로와 가까운 칸, 실시간 도착, 내릴 역 알림까지 나온다. 영어 검색이 안 되는 작은 가게는 장소 카드의 한국어 이름을 복사해 붙여넣는다.",
+  "카카오맵(KakaoMap): 메뉴(≡) → 설정 → 앱 설정 → Language → English. 영문은 일부만 지원(둘째 선택지로 쓰면 좋다).",
+  "구글 지도는 한국에서 도보·운전 길찾기가 안 된다 — 후기·사진 보기용으로만.",
+ ],
+ "g_taxi_h": "6. 택시 부르는 방법 — 외국인 전용 안내",
+ "g_taxi_lede": "한국 택시는 모두 요금계(미터기)로 다니고, 셋 다 법인택시를 부른다. 다른 점은 가입·결제·수수료뿐이다. 아래는 2026-12-31 기준 공식 앱 안내와 보도로 확인했다.",
+ "g_taxi_head": ["앱", "가입", "외국 카드 결제", "추가 비용", "이럴 때"],
+ "g_taxi_rows": [
+  ["k.ride (카카오, 외국인 전용)", "전화번호·이메일·Google·Apple. 한국 계정/번호 불필요", "가능 — 해외 Visa·Mastercard·Amex, PayPal, 알리페이+, 위챗페이. 한국 카드는 안 됨. 자동결제만", "서비스 수수료가 붙는다(2024~2026 보도 약 10%, Booking 전에 표시되는 금액 확인)", "한국어 없이 처음 부를 때. 인터페이스 영어·일본어·중국어, 목적지 검색·기사 채팅 100여 개 언어 번역"],
+  ["Kakao T (한국 1등)", "카카오 계정 + 휴대폰 문자 인증(한국 밖 번호도 가능)", "해외 Visa·Mastercard·Amex·JCB 자동결제 등록 가능. 일반 호출은 '기사님께 직접결제'(현금·카드·T-money) 선택 가능", "일반 호출은 추가 요금 없음", "차가 가장 많다. 이미 카카오를 쓰거나, 현장에서 직접 결제하고 싶을 때"],
+  ["Uber", "이미 쓰는 Uber 계정 그대로", "저장된 카드 또는 '현장 결제'(기사님께 현금·카드). 해외 카드 등록은 보장 안 됨", "Speed Call +3,000원, Green +1,000원(요금에 포함). 취소 수수료 최대 2,000원", "앱을 새로 만들기 싫을 때. 서울·부산·인천 강함, 지방은 차가 적다"],
+  ["길에서 잡기", "없음", "현금·카드·T-money(차 안 단말기). 해외 카드 가능", "미터기 요금만(심야 할증 있음)", "앱이 안 될 때. 손을 들어 잡고, 아래 한국어 카드를 보여 준다"],
+ ],
+ "g_taxi_tips_h": "택시 탈 때 주의할 점",
+ "g_taxi_tips": [
+  "표시등이 켜진 '빈차'만 선다. 앞 유리 오른쪽의 회사명·번호가 있는 일반 택시를 타고, 부르지 않은 차가 먼저 말을 걸고 큰 요금을 부르면 타지 않는다.",
+  "출발 전에 기사님이 미터기를 켜는지 본다. 앱 호출은 도착 예정 차량의 번호판·차종을 확인하고 탄다.",
+  "앱에서 자동결제로 불렀으면 내릴 때 기사님께 또 내지 않는다. 호출 화면의 결제 방식을 확인.",
+  "카드 결제가 거절되면 현금·T-money가 대안. 영수증이 필요하면 카드에 영수증을 요청한다.",
+  "심야(22:00 이후)에는 할증이 붙는다. 인천공항·김포공항·제주공항은 k.ride 공항 픽업 예약이 가능하다(2026년 6월부터).",
+ ],
+ "g_card_h": "기사님께 보여 주는 한국어 카드",
+ "g_card_lede": "큰 글씨로 기사님께 보여 주고, 필요하면 버튼으로 한국어를 듣거나 복사하세요. 아래 '장소별 카드'처럼 일정의 어느 장소든 택시 문장이 들어 있는 전화·통역 카드가 따로 있습니다.",
+ "g_card_cards": [
+  {"label": "① 목적지 — 이 주소로 가 주세요 (주소를 함께 보여 주세요)", "ko": "기사님, 이 주소로 가 주세요.", "rom": "Gisanim, i juso-ro ga juseyo.", "en": "Driver, please take me to this address."},
+  {"label": "② 결제 — 카드로 결제할게요", "ko": "카드로 결제할게요.", "rom": "Kadeu-ro gyeolje-halkkeyo.", "en": "I'll pay by card."},
+  {"label": "③ 정차 — 여기서 세워 주세요", "ko": "여기서 세워 주세요.", "rom": "Yeogiseo sewo juseyo.", "en": "Please stop here."},
+  {"label": "④ 영수증 — 영수증 주세요", "ko": "영수증 주세요.", "rom": "Yeongsujeung juseyo.", "en": "Could I have a receipt, please?"},
+ ],
+ "g_card_stops_h": "장소별 한국어 택시 카드 바로가기",
+ "g_src_h": "출처 (2026-12-31 확인)",
+ "g_src_note": "가격·요금·지원 범위는 기관 공식 안내를, 일부 보도 수치는 출처를 함께 적었습니다. 제도가 바뀌면 이 표가 낡을 수 있습니다.",
+ "img_credit_h": "장소 사진 출처와 라이선스",
+ "img_credit_note": "장소 사진은 Wikimedia Commons 의 자유 라이선스 사진(무료 확인)이고, 실제 장소 사진이 없으면 'Representative photo'(테마 대표 사진)로 표기했습니다. 실제 사진은 출처·저자를, 대표 사진은 라이선스를 적었습니다.",
+})
+
+UI["en"]["nav_guide"] = "Getting around"
+UI["en"]["hp"].update({"rep_photo": "Representative photo"})
+UI["en"]["notes"].update({
+ "free_lunch_zero": "Free meal break (food theme set to 0%) — no GenRank restaurant is scheduled; pick one on the map",
+ "free_dinner_zero": "Free dinner break (food theme set to 0%) — no GenRank restaurant is scheduled; pick one on the map",
+})
+UI["en"].update({
+ "course_guide_hint": "Taking the subway or a taxi? How to buy a card and ride ↓",
+ "ga_kicker": "Getting Around Korea",
+ "ga_h": "Getting Around Korea — transit cards, subway & taxis",
+ "ga_lede": "How a foreign visitor actually buys a transit card, rides subway and buses, and calls a taxi in Korea — checked against official guidance and reporting on 2026-12-31.",
+ "ga_c1_h": "① T-money transit card",
+ "ga_c1_p": "Buy the card at a convenience store (GS25, CU, 7-Eleven, emart24; basic card about ₩3,000, Tmoney Travel Card ₩4,000) and top up with cash (₩1,000–₩90,000 per top-up). Tap in and tap out on every subway and bus; re-board within 30 minutes (60 min 21:00–07:00) and it counts as one fare.",
+ "ga_c2_h": "② Climate Card short-term pass vs WOWPASS",
+ "ga_c2_p": "If you stay in Seoul and ride 3+ times a day, the Climate Card short-term pass (1 day ₩5,000 – 7 days ₩20,000, plus ₩3,000 for the physical card; unlimited Seoul subway and Seoul-licensed buses) is cheaper. For cash exchange + card payments + transit in one card, use WOWPASS (₩6,000 to issue, no top-up or payment fee, margin in the exchange rate).",
+ "ga_c3_h": "③ Taxis — k.ride, Kakao T or Uber",
+ "ga_c3_p": "k.ride is Kakao's app for foreign visitors (English, Japanese, Chinese; overseas cards, PayPal, Alipay+ auto-payment; fare shown before you book). Uber works with the account you already have and calls licensed taxis in Korea. A taxi hailed on the street takes cash, card or T-money at the meter.",
+ "ga_more": "Full transit, card & taxi guide →",
+ "guide_k": "Getting around",
+ "guide_h": "Getting Around Korea — transit cards, subway & taxi guide",
+ "guide_lede": "Buying and topping up a transit card, riding and transferring on the subway and buses, choosing between k.ride, Kakao T and Uber, and Korean cards to show the driver — all on one page.",
+ "guide_checked": "Checked 2026-12-31 against official guidance and reporting. Fares and rules change — confirm on the official page before you ride.",
+ "g_quick_h": "The 30-second version",
+ "g_quick": [
+  "① Buy a T-money card at a convenience store (₩3,000–4,000), top it up with cash, and tap in and tap out on every subway and bus.",
+  "② Staying in Seoul and riding 3–4+ times a day? The Climate Card short-term pass (₩5,000 for 1 day – ₩20,000 for 7 days, ₩3,000 card separate) is cheaper.",
+  "③ Want cash exchange, shop payments and transit on one card? WOWPASS (₩6,000 to issue). If your own card has low foreign fees, your card + T-money is simpler.",
+  "④ For taxis, register a card in k.ride (built for visitors) or Uber before you fly — no Korean needed, charged automatically."
+ ],
+ "g_tmoney_h": "1. T-money card — buy, top up, refund",
+ "g_tmoney_rows": [
+  ["Where to buy", "Convenience stores (GS25, CU, 7-Eleven, emart24, Ministop, StoryWay) and subway station customer centres. The Tmoney Travel Card (₩4,000) is also sold at the Incheon Airport bus ticket counter. A basic card is about ₩3,000 — the card price is not refunded."],
+  ["Top-up", "Cash (Korean won) only: convenience stores, subway top-up machines and station centres, Tmoney Town (Seoul Station exit 10). In ₩1,000 units, ₩1,000–₩90,000 per top-up, maximum balance ₩500,000."],
+  ["Fares (Seoul adult, Dec 2026)", "Subway base fare ₩1,550 (single-ride ticket ₩1,650); city bus ₩1,500. ₩100 more per 5 km beyond 10 km. Many buses do not take cash."],
+  ["Tap in, tap out", "Tap on boarding and again on getting off, on subway and bus. Since 7 March 2026, leaving a Seoul subway station without tapping out adds the base fare to your next ride."],
+  ["The 30-minute transfer rule", "Tap off, then board again within 30 minutes (60 minutes between 21:00 and 07:00) to continue on one fare — up to 4 transfers (5 rides). Returning to the same bus route is not a transfer."],
+  ["Refund", "Cash refund at T-money stores minus a ₩500 fee. Store refund limits: CU and emart24 up to ₩30,000, 7-Eleven up to ₩20,000, GS25 under ₩20,000. Card price is not refunded."],
+ ],
+ "g_wow_h": "2. WOWPASS — prepaid card for foreign visitors (payments + transit)",
+ "g_wow_rows": [
+  ["What it is", "A prepaid card made with your passport. It has two separate balances: WOWPASS balance (insert the chip to pay in shops) and T-money balance (tap for subway and buses)."],
+  ["Fees", "First issue (membership) ₩6,000, non-refundable. No exchange fee, payment fee or annual fee (a margin sits in the exchange rate). Cash withdrawal ₩1,000 each (up to ₩100,000). Reissue ₩3,000–4,000."],
+  ["Top-up", "Cash in 16 currencies at WOWPASS machines (no top-up fee). Top up the T-money side with won cash at subway machines or convenience stores, or move money from the WOWPASS balance to T-money in the app (one way; ₩500 per transfer since 1 Dec 2025)."],
+  ["Limits & machines", "Balance up to ₩1,000,000. Machines at Incheon Airport T1/T2 (CU), Gimpo Airport, Jeju Airport and major Seoul stations. WOW Exchange machines also give won cash."],
+  ["When it pays off", "When you carry cash and want one card for exchange, shop payments and transit. It does not work for online or delivery-app payments."],
+ ],
+ "g_climate_h": "3. Climate Card short-term pass — unlimited Seoul transit",
+ "g_climate_rows": [
+  ["Prices (from 1 Oct 2026)", "1 day ₩5,000 · 2 days ₩8,000 · 3 days ₩10,000 · 5 days ₩15,000 · 7 days ₩20,000. Physical card ₩3,000 separate (not refunded)."],
+  ["What it covers", "Seoul subway + getting off at Incheon Airport T1/T2 (cannot board there) + Seoul-licensed city, village, late-night and circular buses. From 1 Oct 2026 coverage shrank to Seoul only (Gimpo, Goyang, Gwacheon, Seongnam, Hanam etc. dropped)."],
+  ["Not covered", "Sinbundang Line, GTX, subway outside Seoul, wide-area and airport buses, Ddareungi bikes, Hangang Bus. Getting off outside the covered stations means a separate fare."],
+  ["Where to buy & charge", "New transport-card kiosks at Lines 1–8 stations (foreign-issued cards accepted since 17 Mar 2026; about 3.7% service fee), or convenience stores near Lines 9, Ui-Sinseol and Sillim. Android (OS 12+) can use the Mobile T-money app; iPhone users and visitors are safest with the physical card."],
+  ["Use & refund", "The day you charge is day 1 (first train that day to last train on the final day, about 04:00 next day). Cannot be charged in advance. Refund within the validity period minus ₩500 after registering the card on the Tmoney Card&Pay site; visitors without a Korean bank account ask at Tmoney HQ for a cash refund. The 30-day pass ended on 1 Oct 2026."],
+  ["When it pays off", "3–4+ rides inside Seoul per day. If you do day trips outside Seoul most days, T-money is better."],
+ ],
+ "g_use_h": "4. Riding the subway and buses",
+ "g_use": [
+  "Tap your card on the gate when you enter (tap in) and — always — when you leave (tap out). Without tapping out, the base fare is charged again on your next ride.",
+  "Transfers: tap again within 30 minutes of tapping off (60 minutes 21:00–07:00). In big stations, follow the exit number on the signs.",
+  "Seoul metro runs about 05:30–23:30 (some lines to 24:00); last trains vary by line and station and are earlier on Sundays. This itinerary finishes each day before about 21:00.",
+  "Bus colours match the stop signs: blue trunk, green local, red wide-area, yellow circular. If the number and colour in the app match the sign above you, it is your bus.",
+  "KTX and intercity buses are booked at Korail or the terminal. The Airport Railroad takes 43 minutes from Incheon Airport to Seoul Station and takes the same T-money card.",
+ ],
+ "g_map_h": "5. Naver Map and KakaoMap in English",
+ "g_map": [
+  "NAVER Map: install the app → profile (MY) → settings (gear) → Language → English. If your phone is in English, the app opens in English.",
+  "In directions, choose transit to see the exit number, the carriage nearest the transfer, live arrivals and a get-off alert. If English search misses a small shop, paste the Korean name from the place card.",
+  "KakaoMap: menu (≡) → settings → app settings → Language → English. English is partial — use it as a second opinion.",
+  "Google Maps has no walking or driving directions in Korea — keep it for reviews and photos.",
+ ],
+ "g_taxi_h": "6. How to take a taxi — for foreign visitors",
+ "g_taxi_lede": "All Korean taxis run on a meter, and all three apps call licensed taxis. The differences are sign-up, payment and fees. Facts below were checked on 2026-12-31 against the apps' own guidance and reporting.",
+ "g_taxi_head": ["App", "Sign-up", "Foreign card payment", "Extra cost", "Best for"],
+ "g_taxi_rows": [
+  ["k.ride (Kakao, for visitors)", "Phone, email, Google or Apple. No Korean number or Kakao account", "Yes — overseas Visa, Mastercard, Amex, PayPal, Alipay+, WeChat Pay. Korean cards are not accepted. Auto-payment only", "A service fee applies (about 10% in 2024–2026 reporting; check the total shown before booking)", "First-timers without Korean. Interface in English, Japanese and Chinese; destination search and driver chat translated across 100+ languages"],
+  ["Kakao T (Korea's #1)", "Kakao account + SMS check to your phone (foreign numbers work)", "Overseas Visa, Mastercard, Amex and JCB can be registered for auto-pay. On regular calls choose 'pay the driver' (cash, card, T-money)", "None on a regular call", "The most cars. If you already use Kakao, or want to pay the driver directly"],
+  ["Uber", "The Uber account you already have", "Your saved card or 'in-person payment' to the driver. Foreign card in-app is not guaranteed", "Speed Call +₩3,000, Green +₩1,000 (included). Cancellation up to ₩2,000", "If you don't want a new app. Strong in Seoul, Busan and Incheon; thin elsewhere"],
+  ["Street hail", "None", "Cash, card or T-money (card reader in the car). Foreign cards accepted", "Meter only (night surcharge applies)", "When apps fail. Raise your arm and show the Korean card below"],
+ ],
+ "g_taxi_tips_h": "Tips for riding a taxi",
+ "g_taxi_tips": [
+  "Only stop a taxi with its 'vacant' light on. Take a regular taxi with the company name and number on the windshield; if an unbooked car approaches first and quotes a flat high price, do not get in.",
+  "Watch the driver switch on the meter before you leave. For app bookings, match the plate number and car model shown in the app.",
+  "If you booked with automatic payment, do not pay the driver again. Check the payment method shown on the ride screen.",
+  "If a card is declined, cash or T-money is the fallback. Ask for a receipt — the card reader prints one.",
+  "A night surcharge applies after 22:00. k.ride offers airport pickup reservations at Incheon, Gimpo and Jeju airports (since June 2026).",
+ ],
+ "g_card_h": "Show-to-driver Korean card",
+ "g_card_lede": "Show the big Korean text to the driver, listen to it, or copy it. Every stop in your route also has its own call & interpretation card with a taxi sentence — see the stop cards below.",
+ "g_card_cards": [
+  {"label": "① Destination — take me to this address (show the address too)", "ko": "기사님, 이 주소로 가 주세요.", "rom": "Gisanim, i juso-ro ga juseyo.", "en": "Driver, please take me to this address."},
+  {"label": "② Payment — I'll pay by card", "ko": "카드로 결제할게요.", "rom": "Kadeu-ro gyeolje-halkkeyo.", "en": "I'll pay by card."},
+  {"label": "③ Stop — stop here please", "ko": "여기서 세워 주세요.", "rom": "Yeogiseo sewo juseyo.", "en": "Please stop here."},
+  {"label": "④ Receipt — receipt please", "ko": "영수증 주세요.", "rom": "Yeongsujeung juseyo.", "en": "Could I have a receipt, please?"},
+ ],
+ "g_card_stops_h": "Korean taxi cards for stops in this route",
+ "g_src_h": "Sources (checked 2026-12-31)",
+ "g_src_note": "Prices, fares and coverage come from official pages; where a figure is from reporting it is named. This page can go stale when rules change.",
+ "img_credit_h": "Place photo credits and licences",
+ "img_credit_note": "Place photos are free-licence photos from Wikimedia Commons. Where no photo of the actual place exists, the thumbnail says 'Representative photo' (a theme photo) and names its licence; actual photos name the author and licence.",
+})
+
 def now_kst() -> str:
     return datetime.now(KST).isoformat(timespec="seconds")
 
@@ -314,6 +519,9 @@ class Site:
         self.built = 0
         # 카테고리 정보(랭킹 원본에서 이름·개수)
         self.categories = self._load_categories()
+        # 장소 썸네일(2026-12-31): Wikimedia Commons 자유 라이선스 실제 사진 + 테마 대표 사진
+        img_path = ROOT / "data" / "place_images.json"
+        self.images = json.loads(img_path.read_text(encoding="utf-8")) if img_path.exists() else {"places": {}, "villages": {}, "reps": {}}
 
     # ── helpers ──────────────────────────────────────────────────
     def _load_categories(self):
@@ -350,8 +558,34 @@ class Site:
         # 첫 번째(가장 강한) 테마
         return max(p["theme_ids"], key=lambda tid: p["w"].get(str(tid), 0))
 
+    def img_info(self, rec: dict | None, lang: str, alt: str) -> dict | None:
+        """place_images.json 기록 → 화면용 썸네일 정보(루트 기준 상대경로·표기·출처)."""
+        if not rec:
+            return None
+        lic = rec.get("license") or ""
+        if rec.get("kind") == "photo":
+            who = (rec.get("author") or "Wikimedia Commons").strip()
+            who = who if len(who) <= 30 else who[:29] + "…"
+            short = f"{who} · {lic}"
+        else:
+            short = f"{UI[lang]['hp']['rep_photo']} · {lic}"
+        return {"src": rec["src"], "kind": rec.get("kind", "representative"), "alt": alt,
+                "short": short, "source_url": rec.get("source_url", ""), "license": lic, "author": rec.get("author", "")}
+
+    def transfer_text(self, d: dict, lang: str) -> str:
+        reg = self.regions["regions"][d["region"]]
+        tr = d.get("transfer") or {}
+        src = tr.get("from")
+        if src and src != "seoul" and src in self.regions["regions"]:
+            a = self.regions["regions"][src]["name_" + lang]
+            b = reg["name_" + lang]
+            mins = int(tr.get("minutes") or 0)
+            mode = UI[lang]["mode"].get(tr.get("mode") or "", "")
+            return (f"{a} → {b}: 약 {mins}분 ({mode})" if lang == "ko" else f"{a} → {b}: about {mins} min ({mode})")
+        return reg["transfer"][lang]
+
     def course_view(self, course: dict, lang: str):
-        """동선 코스 → 템플릿용 일차별 타임라인 뷰 (장소 카드 + 노트 + 이동 줄)."""
+        """동선 코스 → 템플릿용 일차별 타임라인 뷰 (장소 카드 + 사진 + 노트 + 이동 줄)."""
         ui = UI[lang]
         tmap = {t["id"]: self.theme(t["id"], lang) for t in self.themes_raw}
         notes = ui["notes"]
@@ -362,7 +596,8 @@ class Site:
             items = []
             for it in d["items"]:
                 base = {"key": it["key"], "start": it["start"], "end": it["end"], "full": it.get("full"),
-                        "km": it["km"], "mode": it["mode"], "minutes": it["minutes"], "text": None, "place": None, "village": None}
+                        "km": it["km"], "mode": it["mode"], "minutes": it["minutes"], "text": None, "place": None, "village": None,
+                        "img": None}
                 if it.get("place_id"):
                     if it["place_id"] in self.place_m:
                         p = self.place_m[it["place_id"]]
@@ -371,15 +606,18 @@ class Site:
                         base["theme"] = tmap[tid]
                         base["hit"] = p["theme_hits"].get(str(tid))
                         base["quote_model_short"] = short_model(p.get("quote_model", ""))
+                        alt = p["name_en"] if (lang == "en" and p.get("name_en")) else p["name"]
+                        base["img"] = self.img_info(self.images["places"].get(p["slug"]), lang, alt)
                     else:
                         v = self.village_m[it["place_id"]]
                         base["village"] = v
+                        alt = v.get("name_en") if (lang == "en" and v.get("name_en")) else v["name"]
+                        base["img"] = self.img_info(self.images["villages"].get(v["id"]), lang, alt)
                     base["kind"] = "village" if base["village"] else "place"
                 else:
                     base["kind"] = "note"
                     if it["key"] == "transfer":
-                        tr = self.regions["regions"][d["region"]]["transfer"]
-                        base["text"] = tr[lang]
+                        base["text"] = self.transfer_text(d, lang)
                     else:
                         base["text"] = notes.get(it.get("text_key") or "", "")
                 base["mode_text"] = ui["mode"].get(it["mode"] or "", "")
@@ -389,7 +627,8 @@ class Site:
                 "region_name": reg["name_" + lang], "zone_name": zn.get("name_" + lang, ""),
                 "transit": reg.get("transit_" + lang, ""),
                 "transfer": ({"mode": d["transfer"]["mode"], "minutes": d["transfer"]["minutes"],
-                              "text": reg["transfer"][lang]} if d.get("transfer") else None),
+                              "from": d["transfer"].get("from"),
+                              "text": self.transfer_text(d, lang)} if d.get("transfer") else None),
                 "items": items,
                 "role_label": ui["role"].get(d["role"], ""),
             })
@@ -411,15 +650,20 @@ class Site:
                 for t in self.themes_raw
             ],
             "places": [
-                {k: p.get(k) for k in ("id", "slug", "name", "name_en", "theme_ids", "w", "unanimous", "mention_answers",
-                                       "rank", "rank_category", "theme_hits", "genrank_url", "quote", "quote_model",
-                                       "lat", "lon", "sido_ko", "sido_en", "zone", "kind", "duration", "hours",
-                                       "hours_note_ko", "hours_note_en")}
+                dict({k: p.get(k) for k in ("id", "slug", "name", "name_en", "theme_ids", "w", "unanimous", "mention_answers",
+                                            "rank", "rank_category", "theme_hits", "genrank_url", "quote", "quote_model",
+                                            "lat", "lon", "sido_ko", "sido_en", "zone", "kind", "duration", "hours",
+                                            "hours_note_ko", "hours_note_en")},
+                     img=self.img_info(self.images["places"].get(p["slug"]), lang,
+                                       p["name_en"] if (lang == "en" and p.get("name_en")) else p["name"]))
                 for p in self.places
             ],
             "villages": [
-                {k: v.get(k) for k in ("id", "name", "name_en", "phone", "phone_tel", "program", "distance_km",
-                                       "sido", "sigungu", "anchor", "anchor_name", "zone", "lat", "lon")}
+                dict({k: v.get(k) for k in ("id", "name", "name_en", "phone", "phone_tel", "distance_km",
+                                            "sido", "sigungu", "anchor", "anchor_name", "zone", "lat", "lon")},
+                     program=(v.get("program") or "")[:120],
+                     img=self.img_info(self.images["villages"].get(v["id"]), lang,
+                                       v["name_en"] if (lang == "en" and v.get("name_en")) else v["name"]))
                 for v in self.villages
             ],
             "regions": self.regions,
@@ -537,6 +781,7 @@ class Site:
         self.build_courses()
         self.build_calls()
         self.build_finding()
+        self.build_guide()
         self.build_about()
         self.build_404()
         self.build_sitemap()
@@ -554,6 +799,12 @@ class Site:
         for n in (2, 3, 4):   # 히어로 회전 클립(서울 야경 · 설악산 · 야시장)
             for suf in (".webm", ".mp4", "-480.webm", "-480.mp4", "-poster.webp", "-poster-480.webp"):
                 shutil.copy2(ROOT / "assets" / f"hero{n}{suf}", out / f"hero{n}{suf}")
+        src_places = ROOT / "assets" / "places"   # 장소 썸네일(WebP 480×360)
+        if src_places.exists():
+            dst = out / "places"
+            dst.mkdir(parents=True, exist_ok=True)
+            for f in src_places.glob("*.webp"):
+                shutil.copy2(f, dst / f.name)
 
     # 홈 ─────────────────────────────────────────────
     def build_home(self):
@@ -851,6 +1102,63 @@ class Site:
             self.write(f"{prefix}finding/index.html", self.env.get_template("finding.html").render(**ctx))
             self.log_meta(f"/{prefix}finding/", title, desc, og)
 
+    # 이동·교통 가이드 ─────────────────────────────────
+    GUIDE_SOURCES = [
+        ("T-money — Foreigner Guide", "https://pay.tmoney.co.kr/ncs/pct/ugd/ReadFrgnGd.dev",
+         "카드 구입·충전·환승 30분 규칙·환불", "Card sales, top-up, 30-minute transfer rule, refund"),
+        ("서울특별시 — 기후동행카드(단기권) 소개 (수정 2026-12-15)", "https://news.seoul.go.kr/traffic/archives/510651",
+         "단기권 가격·이용 범위·구매·환불", "Short-term pass prices, coverage, purchase and refund"),
+        ("서울 공식 관광정보 — 기후동행카드 해외카드 결제 안내 (2026-03-06)",
+         "https://korean.visitseoul.net/announcements/%EA%B8%B0%ED%9B%84%EB%8F%99%ED%96%89%EC%B9%B4%EB%93%9C-%ED%95%B4%EC%99%B8%EC%B9%B4%EB%93%9C-%EA%B2%B0%EC%A0%9C-%EC%95%88%EB%82%B4%EB%AC%B8-/KOB014087",
+         "2026-03-17부터 해외 발급 카드로 구매·충전", "Overseas-issued cards accepted from 17 Mar 2026"),
+        ("WOWPASS — 공식 FAQ", "https://wowpass.oopy.io/en",
+         "발급비 6,000원·수수료·한도·T-money 잔액", "₩6,000 issue fee, fees, limits, T-money balance"),
+        ("카카오모빌리티 — k.ride", "https://www.kakaomobility.com/k-ride",
+         "외국인 전용 택시 앱: 가입·해외 카드·예상 요금·번역", "Visitor taxi app: sign-up, foreign cards, fare estimate, translation"),
+        ("서울시 미디어허브 — 외국인 관광객 서울교통 (2026-01-20)", "https://mediahub.seoul.go.kr/archives/2016842",
+         "기후동행카드 단기권·외국인 교통 안내", "Climate Card short-term pass and visitor transit"),
+        ("Uber", "https://www.uber.com/",
+         "한국 Uber Taxi(법인택시)·현장 결제", "Uber Taxi in Korea and in-person payment"),
+        ("NAVER Map · KakaoMap", "https://map.naver.com/",
+         "영문 지도·대중교통 길찾기", "English maps and transit directions"),
+    ]
+
+    def build_guide(self):
+        default_course = planner.build_course(3, self.default_pct, False, self.themes_raw, self.places, self.villages, self.default_pct, self.regions)
+        stops = []
+        seen = set()
+        for d in default_course["itinerary"]:
+            for it in d["items"]:
+                pid = it.get("place_id")
+                if not pid or it["key"] == "stay" or pid in seen:
+                    continue
+                seen.add(pid)
+                if pid in self.place_m:
+                    p = self.place_m[pid]
+                    stops.append({"slug": p["slug"], "name": p["name"], "name_en": p.get("name_en") or p["name"]})
+                else:
+                    v = self.village_m.get(pid)
+                    if v:
+                        stops.append({"slug": v["id"], "name": v["name"], "name_en": v.get("name_en") or v["name"]})
+                if len(stops) >= 8:
+                    break
+            if len(stops) >= 8:
+                break
+        for lang in ("ko", "en"):
+            prefix = "" if lang == "en" else "ko/"
+            root = "../" if lang == "en" else "../../"
+            alt = "../ko/guide/" if lang == "en" else "../../guide/"
+            ui = UI[lang]
+            title = ("이동·교통 가이드 — T-money·기후동행카드·WOWPASS·택시(k.ride·Kakao T·Uber) | 열 가지 한국" if lang == "ko"
+                     else "Getting Around Korea — T-money, Climate Card, WOWPASS & taxis (k.ride, Kakao T, Uber) | Ten Flavors")
+            desc = ("외국인 여행자용 교통카드 구입·충전·환승 30분 규칙, 기후동행카드 단기권·WOWPASS 비교, k.ride·Kakao T·Uber 택시 사용법과 기사님께 보여 줄 한국어 카드. 2026-12-31 공식 안내 확인." if lang == "ko"
+                    else "How visitors buy and top up a T-money card, the 30-minute transfer rule, Climate Card short-term pass vs WOWPASS, k.ride, Kakao T and Uber taxis, and Korean show-to-driver cards. Checked 2026-12-31.")
+            og = self.make_og(f"og/guide-{lang}.jpg", ui["guide_k"], ("교통카드·지하철·택시 가이드" if lang == "ko" else "Transit cards, subway & taxi guide"), "T-money · Climate Card · WOWPASS · k.ride · Kakao T · Uber")
+            ctx = self.base_ctx(lang, root, alt, title, desc, self.abs(f"{prefix}guide/"), SITE + og,
+                                guide_sources=self.GUIDE_SOURCES, guide_stops=stops, body_class="page-guide")
+            self.write(f"{prefix}guide/index.html", self.env.get_template("guide.html").render(**ctx))
+            self.log_meta(f"/{prefix}guide/", title, desc, og)
+
     # 안내 ───────────────────────────────────────────
     def build_about(self):
         for lang in ("ko", "en"):
@@ -862,8 +1170,15 @@ class Site:
             desc = ("열 가지 한국의 산식·데이터 출처·라이선스·한계(전화·통역을 대신하지 않음, 좋아요는 브라우저에만 저장, TourAPI 미사용) · AI 도구 제작 기재."
                     if lang == "ko" else "How Ten Flavors calculates routes, its data sources and licences, limits (no calls or interpretation, local-only likes, no TourAPI) and AI tool disclosure.")
             og = self.make_og(f"og/about-{lang}.jpg", ui["nav_about"], ("이 서비스는 무엇이고, 무엇을 하지 않는가" if lang == "ko" else "What this is — and what it does not do"), "Ten Flavors")
+            credits = []
+            for p in self.places:
+                rec = self.images["places"].get(p["slug"])
+                if rec:
+                    credits.append({"name": (p["name_en"] if (lang == "en" and p.get("name_en")) else p["name"]),
+                                    "kind": rec.get("kind"), "credit": (rec.get("author") or "Wikimedia Commons") + " · " + (rec.get("license") or ""),
+                                    "source_url": rec.get("source_url", "")})
             ctx = self.base_ctx(lang, root, alt, title, desc, self.abs(f"{prefix}about/"), SITE + og,
-                                f=self.findings, meta=self.meta, body_class="page-about")
+                                f=self.findings, meta=self.meta, image_credits=credits, body_class="page-about")
             self.write(f"{prefix}about/index.html", self.env.get_template("about.html").render(**ctx))
             self.log_meta(f"/{prefix}about/", title, desc, og)
 

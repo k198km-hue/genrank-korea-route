@@ -85,8 +85,21 @@
     <button type="button" class="btn" id="png-btn">{{ ui.png }}</button>
     <span class="msg" id="action-msg" role="status"></span>
   </div>
+  <p class="course-guide-hint"><a class="link-strong" href="#getting-around">{{ ui.course_guide_hint }}</a></p>
   <p class="honest">{{ ui.like_honest }}</p>
   <div id="liked-list" class="liked"></div>
+</section>
+
+<section class="section section--guide" id="getting-around" aria-labelledby="ga-h">
+  <p class="kicker">{{ ui.ga_kicker }}</p>
+  <h2 id="ga-h" class="sec-h">{{ ui.ga_h }}</h2>
+  <p class="sec-sub">{{ ui.ga_lede }}</p>
+  <div class="gacards">
+    <div class="gacard"><h3 class="gacard__h">{{ ui.ga_c1_h }}</h3><p>{{ ui.ga_c1_p }}</p></div>
+    <div class="gacard"><h3 class="gacard__h">{{ ui.ga_c2_h }}</h3><p>{{ ui.ga_c2_p }}</p></div>
+    <div class="gacard"><h3 class="gacard__h">{{ ui.ga_c3_h }}</h3><p>{{ ui.ga_c3_p }}</p></div>
+  </div>
+  <p class="gacards__more"><a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}guide/">{{ ui.ga_more }}</a></p>
 </section>
 
 <section class="section section--call" id="call-card" aria-labelledby="call-h">

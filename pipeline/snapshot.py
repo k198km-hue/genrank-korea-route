@@ -147,6 +147,96 @@ def snippet(text: str, term_rx: re.Pattern, width: int = 90) -> str:
     return clean[a:b].strip()
 
 
+SENT_END_RE = re.compile(r"[.!?](?=\s|$)")
+
+
+def _quote_at(t: str, pos: int, name: str, max_len: int) -> str:
+    stem = name.split("(")[0].strip()
+    rest = t[pos:]
+    head = len(stem)
+    # 다음 번호 항목(줄바꿈 뒤 '3. ' 또는 같은 줄의 ' 3. ')에서 자른다.
+    # 줄바꿈이 항목 구분이 아니면(제목 줄과 본문 줄) 공백으로 이어 붙인다.
+    m = re.search(r"\n\s*(?:\d{1,2}[.)]|[•·▪◦]|[-–])\s+", rest[head:])
+    if m:
+        rest = rest[: head + m.start()]
+    m = re.search(r"(?:^|\s)\d{1,2}[.)]\s(?=[가-힣A-Za-z\"'‘“])", rest[head:])
+    if m:
+        rest = rest[: head + m.start()]
+    rest = re.sub(r"\s+", " ", rest).strip()
+    # 문장 단위로: 첫 문장이 짧으면 다음 문장까지 붙이고 max_len 을 넘지 않는다
+    out, start = "", 0
+    for mm in SENT_END_RE.finditer(rest):
+        seg = rest[start:mm.end()].strip()
+        if not seg:
+            start = mm.end()
+            continue
+        cand = (out + " " + seg).strip() if out else seg
+        if len(cand) > max_len and out:
+            break
+        out = cand
+        start = mm.end()
+        if len(out) >= 45:
+            break
+    if not out:
+        out = rest
+    if len(out) > max_len:
+        cut = out[:max_len]
+        cut = cut[: cut.rfind(" ")] if " " in cut else cut
+        out = cut.rstrip(" ,;·") + "…"
+    return out.strip()
+
+
+def quote_aliases(name: str) -> list:
+    """답변 글이 장소 이름을 살짝 다르게 쓸 때(도미인 서울 강남 → 도미인 서울강남)의 보조 검색어.
+    반환 [(검색어, 함께 있어야 할 나머지 낱말)] — 나머지 낱말이 인용문 안에 없으면 다른 지점(예: 아쿠아플라넷 고양)으로 본다."""
+    words = [w for w in name.replace("(", " ").replace(")", " ").split() if w]
+    out = []
+    if words and all("\uac00" <= ch <= "\ud7a3" for ch in words[0]) and len(words[0]) >= 3 and len(words) > 1:
+        out.append((words[0], words[1:]))
+    if len(words) >= 2 and all(ord(w[0]) < 128 for w in words[:2]):
+        out.append((" ".join(words[:2]), words[2:]))
+    return out
+
+
+def extract_quote(raw_text: str, name: str, max_len: int = 140, aliases=None) -> str:
+    """장소 인용문 — **그 장소 이름이 나온 자리부터** 앞 순위·다른 장소 문장을 물고 오지 않게 자른다.
+
+    이전 구현은 이름 위치에서 앞으로 70글자까지 잘라, '1. 다른 집 설명 … 2. 이 장소' 처럼
+    앞 순위(예: 몽탄 위의 돈카츠집) 문장이 섞였다. 이제 이름 위치에서 시작해 그 문장(부족하면
+    다음 문장까지)만 담고, 다음 번호 항목(3. …)·줄바꿈을 넘지 않는다. 이름이 여러 번
+    나오면 25자가 넘는 첫 인용을 고르고, 없으면 가장 긴 것을 쓴다.
+    """
+    t = URL_RE.sub(lambda m: m.group(1) if m.group(1) is not None else " ", raw_text or "")
+    t = re.sub(r"\*\*|__|`", "", t).replace("\r", "")
+    t = re.sub(r"^[ \t]*#{1,6}[ \t]*", "", t, flags=re.M)
+    name = (name or "").strip()
+    if not name:
+        return ""
+    stem = name.split("(")[0].strip()
+    best = ""
+    cands = [(name, []), (stem, [])]
+    for a in (aliases or []):
+        cands.append((a[0], a[1]) if isinstance(a, (tuple, list)) else (a, []))
+    seen = set()
+    for cand, req in cands:
+        if not cand or cand in seen:
+            continue
+        seen.add(cand)
+        for m in re.finditer(re.escape(cand), t):
+            q = _quote_at(t, m.start(), cand, max_len)
+            if req:
+                flat = q.replace(" ", "")
+                if not all((tok in q or tok in flat) for tok in req):
+                    continue      # 다른 동네·다른 지점의 동명 장소
+            if len(q) > len(best):
+                best = q
+            if len(q) >= 25:
+                return q
+        if best:
+            break
+    return best
+
+
 def haversine(lat1, lon1, lat2, lon2):
     r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
@@ -419,17 +509,18 @@ def main() -> int:
                         n += 1
                         models.append(x["model_id"])
                         if not quote:
-                            txt = clean_md(strip_urls(x.get("response_text") or ""))
-                            pos = txt.find(name.split("(")[0].strip()[:6]) if name else -1
-                            if pos >= 0:
-                                quote = txt[max(0, pos - 70): pos + 130].strip()
+                            qt = extract_quote(x.get("response_text") or "", name, aliases=quote_aliases(name))
+                            if qt:
+                                quote = qt
                                 quote_model = x["model_id"]
                         break
             if n:
                 hits.append({"q": q, "answers": n, "models": models, "of": sum(1 for x in r["responses"] if x.get("status") == "ok"), "quote": quote, "quote_model": quote_model})
         hits.sort(key=lambda h: (-h["answers"], 0 if h["quote"] else 1, h["q"]))
-        quote = next((h["quote"] for h in hits if h["quote"]), "")
-        quote_model = next((h["quote_model"] for h in hits if h["quote"]), "")
+        substantive = [h for h in hits if h["quote"] and len(h["quote"]) >= 25]
+        pick = substantive[0] if substantive else next((h for h in hits if h["quote"]), None)
+        quote = pick["quote"] if pick else ""
+        quote_model = pick["quote_model"] if pick else ""
         unanimous_qs = [h["q"] for h in hits if h["of"] >= 5 and h["answers"] >= 5]
         ranks = sorted(rank_map.get(eid, []), key=lambda x: x["rank"])
         primary = ranks[0] if ranks else None
@@ -513,6 +604,34 @@ def main() -> int:
 
     villages = []
     v_seen = set()
+
+    def add_village(i, v, phone, anchor_p, d):
+        vid = f"v{i:04d}"
+        if vid in v_seen:
+            return False
+        v_seen.add(vid)
+        villages.append({
+            "id": vid,
+            "name": (v.get("EXPRN_VILAGE_NM") or "").strip(),
+            "sido": (v.get("CTPRVN_NM") or "").strip(),
+            "sigungu": (v.get("SIGNGU_NM") or "").strip(),
+            "address": (v.get("RDNMADR") or v.get("LNMADR") or "").strip(),
+            "phone": phone,
+            "phone_tel": norm_phone(phone),
+            "homepage": (v.get("HOMEPAGE_URL") or "").strip(),
+            "program": (v.get("EXPRN_CN") or "").strip(),
+            "program_type": (v.get("EXPRN_SE") or "").strip(),
+            "facility": (v.get("HOLD_FCLTY") or "").strip(),
+            "lat": float(v["LATITUDE"]),
+            "lon": float(v["LONGITUDE"]),
+            "reference_date": (v.get("REFERENCE_DATE") or "").strip(),
+            "institution": (v.get("INSTITUTION_NM") or "").strip(),
+            "anchor": anchor_p["id"],
+            "anchor_name": anchor_p["name"],
+            "distance_km": round(d, 1),
+        })
+        return True
+
     for a in anchor_places:
         near = []
         for i, v in enumerate(villages_raw):
@@ -531,31 +650,51 @@ def main() -> int:
             phone = (v.get("PHONE_NUMBER") or "").strip()
             if not phone:
                 continue  # 전화할 수 있는 마을만 카드에 올린다(전화 카드가 핵심 기능)
-            vid = f"v{i:04d}"
-            if vid in v_seen:
+            if add_village(i, v, phone, a, d):
+                picked += 1
+
+    # 구역(zone)별 마을 보강 — 테마 6 앵커 주변(제주·통영·부산)만으로는 '농어촌 100%' 코스가
+    # 경기·강원·충청 같은 다른 권역에서 만들어지지 않는다. 구역 대표 장소 반경 35km 안의
+    # 전화번호 있는 실제 농어촌체험휴양마을을 구역마다 최소 3곳까지 채운다(같은 공공데이터).
+    place_meta = yaml.safe_load((ROOT / "config" / "place_meta.yml").read_text(encoding="utf-8"))["places"]
+    pid_zone = {p["id"]: place_meta.get(p["slug"], {}).get("zone") for p in places}
+    zone_places: dict[str, list] = defaultdict(list)
+    for p in places:
+        z = pid_zone.get(p["id"])
+        if z and p.get("lat") is not None and not z.startswith("seoul-"):
+            zone_places[z].append(p)
+    zone_radius = float(cfg.get("village_radius_zone_km", 35))
+    zone_per = int(cfg.get("villages_per_zone", 3))
+    zone_have: dict[str, int] = defaultdict(int)
+    for v in villages:
+        z = pid_zone.get(v["anchor"])
+        if z:
+            zone_have[z] += 1
+    for z in [z for z in zone_places if not z.startswith("seoul-")]:
+        need = zone_per - zone_have.get(z, 0)
+        if need <= 0:
+            continue
+        near = []
+        for i, v in enumerate(villages_raw):
+            if f"v{i:04d}" in v_seen:
                 continue
-            v_seen.add(vid)
-            villages.append({
-                "id": vid,
-                "name": (v.get("EXPRN_VILAGE_NM") or "").strip(),
-                "sido": (v.get("CTPRVN_NM") or "").strip(),
-                "sigungu": (v.get("SIGNGU_NM") or "").strip(),
-                "address": (v.get("RDNMADR") or v.get("LNMADR") or "").strip(),
-                "phone": phone,
-                "phone_tel": norm_phone(phone),
-                "homepage": (v.get("HOMEPAGE_URL") or "").strip(),
-                "program": (v.get("EXPRN_CN") or "").strip(),
-                "program_type": (v.get("EXPRN_SE") or "").strip(),
-                "facility": (v.get("HOLD_FCLTY") or "").strip(),
-                "lat": float(v["LATITUDE"]),
-                "lon": float(v["LONGITUDE"]),
-                "reference_date": (v.get("REFERENCE_DATE") or "").strip(),
-                "institution": (v.get("INSTITUTION_NM") or "").strip(),
-                "anchor": a["id"],
-                "anchor_name": a["name"],
-                "distance_km": round(d, 1),
-            })
-            picked += 1
+            phone = (v.get("PHONE_NUMBER") or "").strip()
+            if not phone or not (v.get("EXPRN_VILAGE_NM") or "").strip():
+                continue
+            try:
+                lat, lon = float(v["LATITUDE"]), float(v["LONGITUDE"])
+            except Exception:
+                continue
+            best = min(((haversine(p["lat"], p["lon"], lat, lon), p) for p in zone_places[z]), key=lambda x: x[0])
+            if best[0] <= zone_radius:
+                near.append((best[0], i, v, best[1]))
+        near.sort(key=lambda x: (x[0], x[1]))
+        added = 0
+        for d, i, v, ap in near:
+            if added >= need:
+                break
+            if add_village(i, v, (v.get("PHONE_NUMBER") or "").strip(), ap, d):
+                added += 1
 
     # 테마 6 장소에 마을 붙이기: anchor 별 대표 마을 1곳을 그 장소의 '농어촌 체험 예약처'로
     anchor_to_village = {}

@@ -5,7 +5,7 @@
  "week_start": "2026-12-27",
  "week_label": "2026-53",
  "methodology_version": "7.3",
- "generated_at": "2026-12-31T08:52:14+09:00",
+ "generated_at": "2026-12-31T10:53:03+09:00",
  "counts": {
   "themes": 10,
   "themes_placeable": 8,
@@ -20,7 +20,7 @@
   "places_unanimous": 30,
   "villages_public_total": 1261,
   "villages_public_with_phone": 686,
-  "villages_featured": 17,
+  "villages_featured": 56,
   "categories_ranked": 17
  },
  "api_routes": [

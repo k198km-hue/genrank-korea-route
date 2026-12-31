@@ -424,3 +424,48 @@ h1,h2,h3,h4{letter-spacing:-.022em;line-height:1.22}
 @media (max-width:1023px){ .dials-wrap summary{min-height:44px} }
 .hs__meta{font-size:15px;line-height:1.3}
 @media (min-width:1024px){ .hs__meta{display:none} .hero__panel{padding-top:12px} }
+
+/* ── 장소 썸네일 (2026-12-31) — 타임라인 카드 옆 4:3 사진 + 출처/라이선스 ── */
+.tl__card{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:16px;align-items:start}
+.tl__card:not(.tl__card--img){grid-template-columns:minmax(0,1fr)}
+.tl__main{min-width:0}
+.tl__thumb{margin:0;width:168px}
+.tl__thumb img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#E7E1D2}
+.tl__credit{margin:4px 0 0;font-size:11.5px;line-height:1.3;color:var(--muted);overflow-wrap:anywhere}
+.tl__credit a{color:var(--muted);text-decoration:underline}
+.course-guide-hint{margin:10px 0 0;font-size:16px}
+.day__transit-link{margin-left:6px;font-weight:700}
+@media (max-width:560px){
+  .tl__row{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0}
+  .tl__time{flex-direction:row;gap:8px;align-items:baseline}
+  .tl__card{grid-template-columns:minmax(0,1fr) 104px;gap:10px}
+  .tl__thumb{width:104px}
+}
+
+/* ── Getting Around Korea — 홈 안내 섹션 · 이동·교통 가이드 페이지 ── */
+.gacards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:18px 0 22px}
+.gacard{background:var(--cream);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:18px}
+.gacard__h{margin:0 0 8px;font-size:1.15rem}
+.gacard p{margin:0;font-size:16px;line-height:1.6}
+.page--guide .page__h{font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.03em}
+.guide__checked{font-size:15px}
+.guide__toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.guide__toc a{font-size:15px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--cream);display:inline-flex;align-items:center;min-height:44px}
+.guide__sec{margin:34px 0 0;scroll-margin-top:70px}
+.guide__table{width:100%;border-collapse:collapse}
+.guide__table th,.guide__table td{text-align:left;vertical-align:top;padding:10px 12px;font-size:16px;line-height:1.6;border-bottom:1px solid var(--line)}
+.guide__table th[scope=row]{width:24%;min-width:140px;font-weight:700}
+.guide__tablewrap{overflow-x:auto}
+.guide__table--taxi{min-width:760px}
+.guide__table--taxi th[scope=row]{width:auto;min-width:130px}
+.guide__subh{margin:22px 0 8px;font-size:1.15rem}
+.taxicards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0 18px}
+.taxicard{background:var(--cream);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:16px}
+.taxicard__label{margin:0 0 8px;font-size:15px;color:var(--muted)}
+.taxicard__ko{margin:0 0 4px;font-size:26px;font-weight:700;line-height:1.3}
+.taxicard__rom{margin:0 0 4px;font-size:15px;color:var(--muted)}
+.taxicard__en{margin:0 0 10px;font-size:15px}
+.taxicard__acts{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.guide__stops{display:flex;flex-wrap:wrap;gap:8px}
+.credit-table{width:100%;border-collapse:collapse}
+.credit-table td,.credit-table th{padding:6px 10px;font-size:15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}

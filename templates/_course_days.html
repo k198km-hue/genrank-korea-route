@@ -22,6 +22,8 @@
           <p class="tl__note">{{ it.text }}</p>
         {% endif %}
       {% else %}
+      <div class="tl__card{% if it.img %} tl__card--img{% endif %}">
+        <div class="tl__main">
         {% if it.km is not none %}
         <p class="tl__move"><span aria-hidden="true">→</span> {{ it.km }} {{ ui.hp.km }} · {{ it.minutes }} {{ ui.hp.min }} · {{ it.mode_text }}</p>
         {% endif %}
@@ -44,18 +46,26 @@
           {% else %}
           <p class="tl__hours"><span class="tl__badge">{{ ui.hp.check }}</span>{% if lang == 'ko' and it.place.hours_note_ko %} {{ it.place.hours_note_ko }}{% elif lang == 'en' and it.place.hours_note_en %} {{ it.place.hours_note_en }}{% endif %}</p>
           {% endif %}
-          {% if it.place.quote %}<p class="tl__quote">“{{ it.place.quote[:110] }}{% if it.place.quote|length > 110 %}…{% endif %}” <span>— {{ it.quote_model_short }}</span></p>{% endif %}
+          {% if it.place.quote %}<p class="tl__quote">“{{ it.place.quote[:130] }}{% if it.place.quote|length > 130 %}…{% endif %}” <span>— {{ it.quote_model_short }}</span></p>{% endif %}
           <p class="tl__acts">
             <a class="chip-link" href="https://map.naver.com/p/search/{{ it.place.name|urlencode }}" target="_blank" rel="noopener">Naver Map</a>
             <a class="chip-link" href="https://www.google.com/maps/search/?api=1&query={{ it.place.name|urlencode }}" target="_blank" rel="noopener">Google Maps</a>
             <a class="chip-link" href="{{ root }}ko/call/{{ it.place.slug }}/">{{ ui.call_card_link }}</a>
           </p>
         {% endif %}
+        </div>
+        {% if it.img %}
+        <figure class="tl__thumb">
+          <img src="{{ root }}{{ it.img.src }}" alt="{{ it.img.alt }}" width="480" height="360" loading="lazy" decoding="async">
+          <figcaption class="tl__credit"><a href="{{ it.img.source_url }}" target="_blank" rel="noopener nofollow">{{ it.img.short }}</a></figcaption>
+        </figure>
+        {% endif %}
+      </div>
       {% endif %}
       </div>
     </li>
     {% endfor %}
   </ol>
-  {% if day.transit %}<p class="day__transit">{{ ui.hp.transit_h }} · {{ day.transit }}</p>{% endif %}
+  {% if day.transit %}<p class="day__transit">{{ ui.hp.transit_h }} · {{ day.transit }} <a class="day__transit-link" href="{{ root }}{{ lang_prefix }}guide/#transit">{{ ui.nav_guide }} →</a></p>{% endif %}
 </section>
 {% endfor %}

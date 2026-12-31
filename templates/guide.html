@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page page--guide">
+  <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.nav_guide }}</p>
+  <p class="kicker">{{ ui.guide_k }}</p>
+  <h1 class="page__h">{{ ui.guide_h }}</h1>
+  <p class="lede lede--ink">{{ ui.guide_lede }}</p>
+  <p class="honest guide__checked">{{ ui.guide_checked }}</p>
+
+  <nav class="guide__toc" aria-label="{{ ui.guide_k }}">
+    <a href="#quick">{{ ui.g_quick_h }}</a>
+    <a href="#tmoney">T-money</a>
+    <a href="#wowpass">WOWPASS</a>
+    <a href="#climate">{{ '기후동행카드' if lang == 'ko' else 'Climate Card' }}</a>
+    <a href="#transit">{{ '지하철·버스' if lang == 'ko' else 'Subway & bus' }}</a>
+    <a href="#maps">{{ '지도 앱' if lang == 'ko' else 'Map apps' }}</a>
+    <a href="#taxi">{{ '택시' if lang == 'ko' else 'Taxis' }}</a>
+    <a href="#card">{{ '한국어 카드' if lang == 'ko' else 'Korean card' }}</a>
+    <a href="#sources">{{ ui.g_src_h }}</a>
+  </nav>
+
+  <section id="quick" class="guide__sec">
+    <h2 class="sec-h">{{ ui.g_quick_h }}</h2>
+    <ul class="howto">
+      {% for q in ui.g_quick %}<li>{{ q }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section id="tmoney" class="guide__sec">
+    <h2 class="sec-h">{{ ui.g_tmoney_h }}</h2>
+    <table class="ledger guide__table">
+      <tbody>
+      {% for row in ui.g_tmoney_rows %}
+        <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="wowpass" class="guide__sec">
+    <h2 class="sec-h">{{ ui.g_wow_h }}</h2>
+    <table class="ledger guide__table">
+      <tbody>
+      {% for row in ui.g_wow_rows %}
+        <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="climate" class="guide__sec">
+    <h2 class="sec-h">{{ ui.g_climate_h }}</h2>
+    <table class="ledger guide__table">
+      <tbody>
+      {% for row in ui.g_climate_rows %}
+        <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="transit" class="guide__sec">
+    <h2 class="sec-h">{{ ui.g_use_h }}</h2>
+    <ul class="howto">
+      {% for q in ui.g_use %}<li>{{ q }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section id="maps" class="guide__sec">
+    <h2 class="sec-h">{{ ui.g_map_h }}</h2>
+    <ul class="howto">
+      {% for q in ui.g_map %}<li>{{ q }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section id="taxi" class="guide__sec">
+    <h2 class="sec-h">{{ ui.g_taxi_h }}</h2>
+    <p class="lede lede--ink">{{ ui.g_taxi_lede }}</p>
+    <div class="guide__tablewrap">
+    <table class="ledger guide__table guide__table--taxi">
+      <thead><tr>{% for h in ui.g_taxi_head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for row in ui.g_taxi_rows %}
+        <tr>{% for cell in row %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <h3 class="guide__subh">{{ ui.g_taxi_tips_h }}</h3>
+    <ul class="howto">
+      {% for q in ui.g_taxi_tips %}<li>{{ q }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section id="card" class="guide__sec">
+    <h2 class="sec-h">{{ ui.g_card_h }}</h2>
+    <p class="lede lede--ink">{{ ui.g_card_lede }}</p>
+    <div class="taxicards">
+      {% for c in ui.g_card_cards %}
+      <div class="taxicard">
+        <p class="taxicard__label">{{ c.label }}</p>
+        <p class="taxicard__ko" lang="ko">{{ c.ko }}</p>
+        <p class="taxicard__rom">{{ c.rom }}</p>
+        <p class="taxicard__en">{{ c.en }}</p>
+        <p class="taxicard__acts">
+          <button type="button" class="btn btn--accent btn--sm js-copy" data-copy="{{ c.ko }}">{{ ui.copy_btn }}</button>
+          <button type="button" class="btn btn--ghost btn--sm js-speak" data-speak="{{ c.ko }}">{{ ui.listen }}</button>
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+    <h3 class="guide__subh">{{ ui.g_card_stops_h }}</h3>
+    <p class="guide__stops">
+      {% for st in guide_stops %}
+      <a class="chip-link" href="{{ root }}ko/call/{{ st.slug }}/">{{ st.name_en if (lang == 'en' and st.name_en) else st.name }} · {{ 'taxi card' if lang == 'en' else '택시 카드' }}</a>
+      {% endfor %}
+    </p>
+  </section>
+
+  <section id="sources" class="guide__sec">
+    <h2 class="sec-h">{{ ui.g_src_h }}</h2>
+    <table class="ledger guide__table">
+      <tbody>
+      {% for name, url, ko_note, en_note in guide_sources %}
+        <tr><td><a href="{{ url }}" target="_blank" rel="noopener nofollow">{{ name }} ↗</a></td><td>{{ ko_note if lang == 'ko' else en_note }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="honest">{{ ui.g_src_note }}</p>
+  </section>
+
+  <p class="cta-row"><a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}#course">{{ ui.see_full }}</a></p>
+</article>
+{% endblock %}

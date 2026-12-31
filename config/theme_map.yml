@@ -265,3 +265,6 @@ places_per_theme: 9
 # 농어촌(테마 6): GenRank 앵커 좌표 반경(km) 안의 마을
 village_radius_km: 30
 villages_per_anchor: 3
+# 2026-12-31: 구역별 보강 — 농어촌 100% 코스가 어느 권역에서도 나오도록 구역 대표 장소 반경 35km 안 마을을 구역마다 3곳까지
+village_radius_zone_km: 35
+villages_per_zone: 3

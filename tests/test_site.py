@@ -196,12 +196,23 @@ def test_pct_normalization_and_zero_fallback():
 
 
 def test_every_day_has_a_place_except_ulleungdo_transfer_days():
+    """테마에 맞는 장소가 있는 한 모든 날에 장소가 ≥1개.
+    예외: (1) 울릉도 이동일·귀국일, (2) 혼자 테마(근거가 숙소뿐)는 숙소가 그날의 장소, (3) 그 테마에 맞는
+    활동 장소 총수가 2*days 보다 적어 물리적으로 채울 수 없는 경우(자유 시간 메모로 정직하게 표시)."""
     for name, days, avoid in ALL_CASES:
+        pct_norm = planner.normalize_pct(PRESETS[name], THEMES, default_pct())
+        pool = [s for s in SITES.values() if planner.usable(s) and s["kind"] not in ("food", "cafe", "stay")
+                and planner.site_score(s, pct_norm) > 0 and not (avoid and s["unanimous"])]
         c = build(days, PRESETS[name], avoid)
         for d in c["itinerary"]:
             has = any(i["place_id"] and i["key"] != "stay" for i in d["items"])
-            if not has:
-                assert d["region"] == "ulleungdo" and d["role"] in ("travel_in", "final"), (name, days, avoid, d["day"], d["region"], d["role"])
+            if has:
+                continue
+            if d["region"] == "ulleungdo" and d["role"] in ("travel_in", "final", "normal", "travel_in_final"):
+                continue          # 울릉도는 섬 장소 1곳 + 여객선 3시간 → 이동일·귀국일은 자유 시간으로 둔다
+            if name == "solo" and any(i["place_id"] and i["key"] == "stay" for i in d["items"]):
+                continue          # '혼자' 테마의 GenRank 근거는 숙소뿐
+            assert len(pool) < 2 * days, (name, days, avoid, d["day"], d["region"], d["role"], len(pool))
 
 
 def test_hard_rule_no_mixed_regions_in_a_day():
@@ -311,7 +322,7 @@ def test_avoid_unanimous_and_variety():
     ids = ids_of(c)
     by_id = {p["id"]: p for p in PLACES}
     assert len(ids) == len(set(ids))
-    assert all(not by_id[i]["unanimous"] for i in ids)
+    assert all(not by_id[i]["unanimous"] for i in ids if i in by_id)
     assert ids != ids_of(build(3, default_pct()))
     # 14일은 여러 권역을 순서대로 (서울 → … ) 돈다
     c14 = build(14, default_pct())
@@ -354,13 +365,14 @@ def test_dist_exists_and_page_kinds():
         kinds[k] = kinds.get(k, 0) + 1
     assert kinds.get("theme") == 10 and kinds.get("place") == 70
     assert kinds.get("course") == 8 and kinds.get("finding") == 1 and kinds.get("about") == 1
-    assert kinds.get("ko") >= 1
+    assert kinds.get("guide") == 1 and kinds.get("ko") >= 1
     ko = {}
     for p in pages:
         rel = p.relative_to(DIST).parts
         if rel[0] == "ko" and len(rel) > 1:
             ko[rel[1]] = ko.get(rel[1], 0) + 1
-    assert ko.get("theme") == 10 and ko.get("place") == 70 and ko.get("question") == 67 and ko.get("category") == 17 and ko.get("call") == 87 and ko.get("course") == 8
+    assert ko.get("theme") == 10 and ko.get("place") == 70 and ko.get("question") == 67 and ko.get("category") == 17
+    assert ko.get("call") == 70 + len(VILLAGES) and ko.get("course") == 8 and ko.get("guide") == 1
 
 
 def test_every_page_has_meta_and_unique_titles():
@@ -517,3 +529,138 @@ def test_video_poster_and_og_present():
     for n in ("hero.webm", "hero.mp4", "hero-480.webm", "hero-480.mp4", "hero-poster.webp", "hero-poster-480.webp", "og-hero.jpg", "app.js", "planner.js", "style.css"):
         assert (DIST / "assets" / n).exists(), n
     assert len(list((DIST / "og").glob("*.jpg"))) >= 340
+
+
+# ── 5. 슬라이더 조건 반영 (2026-12-31 수리) ─────────────────────────────
+PLACEABLE = [t["id"] for t in THEMES if t.get("placeable")]
+VILLAGE_IDS = {v["id"] for v in VILLAGES}
+
+
+def _placed_all(c):
+    return [i["place_id"] for d in c["itinerary"] for i in d["items"] if i["place_id"]]
+
+
+def test_each_placeable_theme_100_changes_course_and_matches_theme():
+    base = build(3, default_pct())
+    base_placed = _placed_all(base)
+    base_ids = ids_of(base)
+    for tid in PLACEABLE:
+        pct = {i: 0 for i in range(1, 11)}
+        pct[tid] = 100
+        c = build(3, pct)
+        placed = _placed_all(c)
+        assert placed != base_placed, (tid, "100% 테마인데 코스가 기본과 같다")
+        if tid != 9:
+            assert ids_of(c) != base_ids, (tid, "비-숙소 장소가 그대로다")
+        for sid in placed:
+            if sid in VILLAGE_IDS:
+                assert tid == 6, (tid, sid)          # 마을은 농어촌(6) 테마 전용
+                continue
+            site = SITES[sid]
+            if site["kind"] == "stay":
+                continue                             # 숙소는 테마와 무관하게 늘 숙박 슬롯에 온다
+            assert float(site["w"].get(str(tid), 0)) > 0, (tid, site["name"], site["w"])
+        if tid != 9:
+            assert len(ids_of(c)) >= 1, tid
+
+
+def test_food_zero_never_schedules_restaurants_and_says_so():
+    for tid in PLACEABLE:
+        if tid == 4:
+            continue
+        pct = {i: 0 for i in range(1, 11)}
+        pct[tid] = 100
+        c = build(3, pct)
+        keys = [i.get("text_key") for d in c["itinerary"] for i in d["items"] if not i["place_id"]]
+        for d in c["itinerary"]:
+            for it in d["items"]:
+                if it["place_id"] and it["key"] in ("lunch", "dinner"):
+                    raise AssertionError(("음식 0%인데 식사 장소가 들어갔다", tid, it))
+                if it["place_id"] and it["place_id"] in SITES and SITES[it["place_id"]]["kind"] in ("food", "cafe"):
+                    raise AssertionError(("음식 0%인데 식당·카페", tid, it))
+        assert ("free_lunch_zero" in keys) or ("lunch_onsite" in keys), (tid, keys)
+        assert "free_dinner_zero" in keys, (tid, keys)
+
+
+def test_farm_100_selects_rural_regions_immediately_and_ulleungdo_from_7_days():
+    farm = {i: 0 for i in range(1, 11)}
+    farm[6] = 100
+    c1, c2, c3, c7 = build(1, farm), build(2, farm), build(3, farm), build(7, farm)
+    for c in (c1, c2, c3):
+        assert all(b["region"] != "seoul" for b in c["blocks"]), c["blocks"]
+        vids = [i for d in c["itinerary"] for i in d["items"] if i["place_id"] in VILLAGE_IDS]
+        assert len(vids) >= 1, ("농어촌 100%인데 농어촌체험휴양마을이 없다", c["blocks"])
+    assert any(b["region"] == "ulleungdo" and b["days"] == 3 for b in c7["blocks"]), c7["blocks"]
+    # 기본 코스(서울 2 + 경기 1)와 전혀 다르다
+    assert build(3, default_pct())["blocks"] == [{"region": "seoul", "days": 2}, {"region": "gyeonggi", "days": 1}]
+
+
+# ── 6. 인용문 앞 순위 혼입 0건 ────────────────────────────────────────
+def test_quote_starts_at_own_place_and_no_prior_item_bleed():
+    names = [p["name"] for p in PLACES]
+    for p in PLACES:
+        nm = p["name"].split("(")[0].strip()
+        toks = nm.split()
+        for q in [p["quote"]] + [h.get("quote", "") for h in p["hits"]]:
+            if not q:
+                continue
+            flat = q.replace(" ", "")
+            ok = flat.startswith(nm.replace(" ", "")) or (
+                flat.startswith(toks[0].replace(" ", "")) and all(t.replace(" ", "") in flat for t in toks[1:]))
+            assert ok, (p["name"], q[:60])
+            assert not re.match(r"^\s*\d{1,2}[.)]\s", q), (p["name"], q[:40])
+            for other in names:
+                if other != p["name"] and len(other) > len(nm) and q.startswith(other):
+                    raise AssertionError(("앞 순위 장소 이름으로 시작", p["name"], other, q[:40]))
+    mong = next(p for p in PLACES if p["name"] == "몽탄")
+    assert mong["quote"].startswith("몽탄")
+    assert "돈카츠" not in mong["quote"] and "돈까스" not in mong["quote"]
+    assert not mong["quote"].startswith("2.")
+
+
+# ── 7. 이동·교통·택시 가이드 ──────────────────────────────────────────
+def test_transit_card_taxi_guide_pages_exist_both_languages():
+    en = (DIST / "guide" / "index.html").read_text(encoding="utf-8")
+    ko = (DIST / "ko" / "guide" / "index.html").read_text(encoding="utf-8")
+    for kw in ("T-money", "WOWPASS", "Climate Card", "k.ride", "Kakao T", "Uber", "30 minutes", "NAVER Map", "Show-to-driver"):
+        assert kw in en, kw
+    for kw in ("티머니", "WOWPASS", "기후동행카드", "k.ride", "Kakao T", "Uber", "30분", "네이버 지도", "한국어 카드"):
+        assert kw in ko, kw
+    home = (DIST / "index.html").read_text(encoding="utf-8")
+    home_ko = (DIST / "ko" / "index.html").read_text(encoding="utf-8")
+    assert 'id="getting-around"' in home and 'href="guide/"' in home
+    assert 'id="getting-around"' in home_ko and 'href="../ko/guide/"' in home_ko
+    assert 'guide/#transit' in home and 'guide/#transit' in home_ko
+    # 장소별 한국어 택시 카드(전화·통역 카드)로 바로 연결
+    assert re.search(r'href="[^"]*ko/call/[^"]+/"', en)
+
+
+# ── 8. 장소 썸네일 — 누락·깨짐 0건 ────────────────────────────────────
+def test_every_timeline_place_has_thumbnail_and_file_exists():
+    imgs = json.loads((ROOT / "data" / "place_images.json").read_text(encoding="utf-8"))
+    for p in PLACES:
+        if PLACE_META.get(p["slug"], {}).get("kind") == "hub":
+            continue
+        rec = imgs["places"].get(p["slug"])
+        assert rec, p["name"]
+        f = DIST / rec["src"]
+        assert f.exists() and f.stat().st_size > 2500, rec["src"]
+        assert rec.get("license") and rec.get("source_url", "").startswith("https://commons.wikimedia.org/"), rec
+        assert rec.get("kind") in ("photo", "representative")
+    for v in VILLAGES:
+        rec = imgs["villages"].get(v["id"])
+        assert rec and (DIST / rec["src"]).exists(), v["id"]
+    import os
+    from urllib.parse import unquote
+    for lang, path in (("en", DIST / "index.html"), ("ko", DIST / "ko" / "index.html")):
+        html = path.read_text(encoding="utf-8")
+        n_names = len(re.findall(r'class="tl__name"', html))
+        figs = re.findall(r'<figure class="tl__thumb">\s*<img src="([^"]+)"[^>]*>', html)
+        assert n_names > 0 and len(figs) == n_names, (lang, n_names, len(figs))
+        for src in figs:
+            f = (path.parent / unquote(src)).resolve()
+            assert f.exists(), (lang, src)
+        assert html.count('class="tl__credit"') == len(figs)
+    # 대표 사진은 'Representative photo' 로 정직하게 표기된다
+    assert "Representative photo" in (DIST / "index.html").read_text(encoding="utf-8")
+    assert "대표 사진" in (DIST / "ko" / "index.html").read_text(encoding="utf-8")
