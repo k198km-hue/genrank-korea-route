@@ -1,0 +1,36 @@
+name: Weekly GenRank snapshot
+
+# Monday 06:00 KST (= Sunday 21:00 UTC). GenRank.com's week starts Sunday 00:00 KST and
+# Sunday has lower limits (30->10 per minute, 1,000->100 per day), so we run Monday morning.
+on:
+  schedule:
+    - cron: "0 21 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Fetch the new week only if GenRank.com reports a new completed run
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          python -m pipeline.fetch --only-if-new-week
+          python -m pipeline.snapshot
+      - name: Commit new snapshot (if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/snapshot data/raw data/geocode.json
+          git diff --cached --quiet || git commit -m "chore(data): weekly GenRank snapshot $(date -u +%F)"
+          git push || true
