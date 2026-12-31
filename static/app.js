@@ -89,13 +89,13 @@
           '<a class="chip-link" href="https://map.kakao.com/?q=' + encodeURIComponent(p.name) + '" target="_blank" rel="noopener">카카오맵</a>' +
           '<a class="chip-link" href="https://map.naver.com/p/search/' + encodeURIComponent(p.name) + '" target="_blank" rel="noopener">네이버지도</a>' +
           '<a class="chip-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.name) + '" target="_blank" rel="noopener">Google Maps</a>' +
-          '<a class="chip-link chip-link--accent" href="' + ROOT + PREFIX + "call/" + esc(p.slug) + '/">' + esc(T.callCard) + "</a></p>";
+          '<a class="chip-link chip-link--accent" href="' + ROOT + "call/" + esc(p.slug) + '/">' + esc(T.callCard) + "</a></p>";
         var v = (x.theme_id === 6) ? VILLAGES[p.id] : null;
         if (v) {
           s += '<div class="vmini"><p class="vmini__tag">' + esc(T.village) + " · " + v.distance_km + " km · " + esc(T.public) + "</p>" +
             '<p class="vmini__name">' + esc(v.name) + " <span>" + esc(v.sido) + " " + esc(v.sigungu) + "</span></p>" +
             '<p class="vmini__prog">' + esc(v.program.length > 64 ? v.program.slice(0, 64) + "…" : v.program) + "</p>" +
-            '<p class="vmini__acts"><a class="btn btn--accent" href="tel:' + esc(v.phone_tel) + '">☎ ' + esc(v.phone) + '</a> <a class="btn" href="' + ROOT + PREFIX + "call/" + esc(v.id) + '/">' + esc(T.openCard) + "</a></p></div>";
+            '<p class="vmini__acts"><a class="btn btn--accent" href="tel:' + esc(v.phone_tel) + '">☎ ' + esc(v.phone) + '</a> <a class="btn" href="' + ROOT + "call/" + esc(v.id) + '/">' + esc(T.openCard) + "</a></p></div>";
         }
         s += "</li>";
         stops += s;

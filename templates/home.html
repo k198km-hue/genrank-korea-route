@@ -101,7 +101,7 @@
     <div class="callcard__acts">
       <a class="btn btn--accent btn--big" href="tel:{{ featured_village.phone_tel }}">{{ ui.call_now }}</a>
       <button type="button" class="btn btn--big js-speak" data-speak="{{ featured_village.speak_ko }}">{{ ui.listen }}</button>
-      <a class="btn btn--big" href="{{ root }}{{ lang_prefix }}call/{{ featured_village.id }}/">{{ ui.open_call_card }}</a>
+      <a class="btn btn--big" href="{{ root }}call/{{ featured_village.id }}/">{{ ui.open_call_card }}</a>
     </div>
     <p class="callcard__script" lang="ko">{{ featured_village.speak_ko }}</p>
     <p class="callcard__rom">{{ featured_village.speak_rom }}</p>

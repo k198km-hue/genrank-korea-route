@@ -493,13 +493,16 @@ class Site:
         for name in ("hero.webm", "hero.mp4", "hero-480.webm", "hero-480.mp4", "hero-poster.webp", "hero-poster-480.webp"):
             shutil.copy2(ROOT / "assets" / name, out / name)
         (out / "fonts").mkdir(exist_ok=True)
+        # 미리 만들어 둔 서브셋 woff2 (pyftsubset 이 없는 CI 에서도 글꼴이 빠지지 않도록) — 커밋된 파일
+        for f in (ROOT / "assets" / "fonts").glob("*.woff2"):
+            shutil.copy2(f, out / "fonts" / f.name)
 
     # 홈 ─────────────────────────────────────────────
     def build_home(self):
         for lang in ("ko", "en"):
             root = "" if lang == "ko" else "../"
             prefix = "" if lang == "ko" else "en/"
-            alt = "./" if lang == "ko" else "../"
+            alt = "./en/" if lang == "ko" else "../"
             course = planner.build_course(3, self.default_pct, False, self.themes_raw, self.places_raw, self.default_pct)
             days = self.course_days(course, lang)
             ui = UI[lang]
@@ -546,7 +549,7 @@ class Site:
             for t in self.themes_raw:
                 tid = t["id"]
                 root = "../../" if lang == "ko" else "../../../"
-                alt = f"../../../en/theme/{tid}/" if lang == "ko" else f"../../theme/{tid}/"
+                alt = f"../../en/theme/{tid}/" if lang == "ko" else f"../../../theme/{tid}/"
                 th = self.theme(tid, lang)
                 ui = UI[lang]
                 places = []
@@ -581,7 +584,7 @@ class Site:
                 th = self.theme(tid, lang)
                 ui = UI[lang]
                 root = "../../" if lang == "ko" else "../../../"
-                alt = f"../../../en/place/{p['slug']}/" if lang == "ko" else f"../../place/{p['slug']}/"
+                alt = f"../../en/place/{p['slug']}/" if lang == "ko" else f"../../../place/{p['slug']}/"
                 hit = p["theme_hits"][str(tid)]
                 hits = []
                 for h in p["hits"]:
@@ -626,7 +629,7 @@ class Site:
             title = f"{q['text']} — AI 6곳의 답변과 장소 | {ui['site_name']}"
             desc = f"GenRank.com 질문 '{q['text']}' — 2026-12-27 주 측정, AI 답변 {q['answers']}개. AI 6곳이 꼽은 장소와 원문 링크. 출처: GenRank.com"
             og = self.make_og(f"og/question-{q['slug']}.jpg", f"GenRank.com 질문 · {q['week_start']}", q["text"], f"AI {q['answers']}곳의 답변 · 관련 테마 {len(q['themes'])}개")
-            ctx = self.base_ctx(lang, "../../", "../../../en/", title, desc, self.abs(f"question/{q['slug']}/"), SITE + og,
+            ctx = self.base_ctx(lang, "../../", "../../en/", title, desc, self.abs(f"question/{q['slug']}/"), SITE + og,
                                 q=q2, body_class="page-question")
             self.write(f"question/{q['slug']}/index.html", self.env.get_template("question.html").render(**ctx))
             self.log_meta(f"/question/{q['slug']}/", title, desc, og)
@@ -681,7 +684,7 @@ class Site:
             ui = UI[lang]
             for (slug, name_ko, name_en, days, pct, avoid, desc_ko, desc_en) in self.presets():
                 root = "../../" if lang == "ko" else "../../../"
-                alt = f"../../../en/course/{slug}/" if lang == "ko" else f"../../course/{slug}/"
+                alt = f"../../en/course/{slug}/" if lang == "ko" else f"../../../course/{slug}/"
                 pct_full = {i: int(pct.get(i, 0)) for i in range(1, 11)}
                 course = planner.build_course(days, pct_full, avoid, self.themes_raw, self.places_raw, self.default_pct)
                 cdays = self.course_days(course, lang)
@@ -722,7 +725,8 @@ class Site:
             desc = f"공공데이터 전국농어촌체험휴양마을표준데이터의 실제 번호 {v['phone']}. 한국어 통화 문장·발음·듣기·1330 통역 연결. {v['anchor_name']}에서 {v['distance_km']}km."
             og = self.make_og(f"og/call-{v['id']}.jpg", "전화·통역 카드 · 농어촌체험휴양마을", v["name"], f"{v['phone']}")
             ctx = self.base_ctx("ko", "../../", "../../en/", title, desc, self.abs(f"call/{v['id']}/"), SITE + og,
-                                mode="village", card=card, cards=cards, back_href=f"../../place/{self.place_by_slug.get(v['anchor'], {}).get('slug', '')}/" if v["anchor"] in self.place_by_id else "../../theme/6/",
+                                mode="village", card=card, cards=cards,
+                                back_href=(f"../../place/{self.place_by_id[v['anchor']]['slug']}/" if v["anchor"] in self.place_by_id else "../../theme/6/"),
                                 body_class="page-call")
             self.write(f"call/{v['id']}/index.html", self.env.get_template("call.html").render(**ctx))
             self.log_meta(f"/call/{v['id']}/", title, desc, og)
@@ -769,7 +773,7 @@ class Site:
         for lang in ("ko", "en"):
             prefix = "" if lang == "ko" else "en/"
             root = "../" if lang == "ko" else "../../"
-            alt = "../en/finding/" if lang == "ko" else "../finding/"
+            alt = "../en/finding/" if lang == "ko" else "../../finding/"
             ui_l = UI[lang]
             title = (f"발견: AI 답변 {f['answers_this_week']}건 중 ‘통역’ {tw['terms']['interpreter']['answers']}건 · ‘1330’ {tw['terms']['tourist_help_1330']['answers']}건 | {ui_l['site_name']}" if lang == "ko"
                      else f"Finding: 0 of {f['answers_this_week']} AI answers mention interpretation or 1330 | {ui_l['site_name']}")
@@ -787,7 +791,7 @@ class Site:
         for lang in ("ko", "en"):
             prefix = "" if lang == "ko" else "en/"
             root = "../" if lang == "ko" else "../../"
-            alt = "../en/about/" if lang == "ko" else "../about/"
+            alt = "../en/about/" if lang == "ko" else "../../about/"
             ui = UI[lang]
             title = f"{ui['nav_about']} — {ui['site_name']}" if lang == "ko" else f"About & sources — {ui['site_name']}"
             desc = ("열 가지 한국의 산식·데이터 출처·라이선스·한계(전화·통역을 대신하지 않음, 좋아요는 브라우저에만 저장, TourAPI 미사용) · AI 도구 제작 기재."
@@ -801,11 +805,9 @@ class Site:
     def build_404(self):
         ui = UI["ko"]
         og = "/assets/og-hero.jpg"
-        ctx = self.base_ctx("ko", "/", "/en/", f"찾는 페이지가 없습니다 — {ui['site_name']}", "요청한 주소의 페이지가 없습니다. 첫 화면으로 돌아가세요.", SITE + "/404.html", SITE + og, noindex=True, body_class="page-404")
+        # GH Pages 404 는 어느 깊이에서도 열리므로 사이트 루트 절대경로(/genrank-korea-route/)를 쓴다
+        ctx = self.base_ctx("ko", "/genrank-korea-route/", "/genrank-korea-route/en/", f"찾는 페이지가 없습니다 — {ui['site_name']}", "요청한 주소의 페이지가 없습니다. 첫 화면으로 돌아가세요.", SITE + "/404.html", SITE + og, noindex=True, body_class="page-404")
         self.write("404.html", self.env.get_template("404.html").render(**ctx))
-        # GH Pages 404 는 루트 상대경로가 필요 → root 를 "/genrank-korea-route/" 로 재작성
-        p = DIST / "404.html"
-        p.write_text(p.read_text(encoding="utf-8").replace('href="/assets/', 'href="/genrank-korea-route/assets/').replace('src="/assets/', 'src="/genrank-korea-route/assets/').replace('href="/en/', 'href="/genrank-korea-route/en/').replace('href="/"', 'href="/genrank-korea-route/"'), encoding="utf-8")
 
     # sitemap / meta / fonts ─────────────────────────
     def build_sitemap(self):
@@ -841,12 +843,15 @@ class Site:
         tmp.write_text(text, encoding="utf-8")
         for src, dst in ((FONT_REG, "pretendard-400.woff2"), (FONT_BOLD, "pretendard-700.woff2")):
             out = DIST / "assets" / "fonts" / dst
+            built = ROOT / "scratch" / ("_subset_" + dst)
             try:
-                subprocess.run(["pyftsubset", str(src), f"--text-file={tmp}", "--flavor=woff2", f"--output-file={out}", "--layout-features=*"],
+                subprocess.run(["pyftsubset", str(src), f"--text-file={tmp}", "--flavor=woff2", f"--output-file={built}", "--layout-features=*"],
                                check=True, timeout=180)
+                shutil.copy2(built, out)
                 print("font", dst, out.stat().st_size)
             except Exception as e:  # noqa: BLE001
-                print("font subset failed:", e)
+                # pyftsubset 이 없으면(cI) 이미 복사해 둔 커밋본 assets/fonts/*.woff2 를 그대로 쓴다
+                print("font subset skipped (kept prebuilt):", e)
 
 
 if __name__ == "__main__":

@@ -12,14 +12,14 @@
         <a class="chip-link" href="https://map.kakao.com/?q={{ st.place.name|urlencode }}" target="_blank" rel="noopener">카카오맵</a>
         <a class="chip-link" href="https://map.naver.com/p/search/{{ st.place.name|urlencode }}" target="_blank" rel="noopener">네이버지도</a>
         <a class="chip-link" href="https://www.google.com/maps/search/?api=1&query={{ st.place.name|urlencode }}" target="_blank" rel="noopener">Google Maps</a>
-        <a class="chip-link chip-link--accent" href="{{ root }}{{ lang_prefix }}call/{{ st.place.slug }}/">{{ ui.call_card_link }}</a>
+        <a class="chip-link chip-link--accent" href="{{ root }}call/{{ st.place.slug }}/">{{ ui.call_card_link }}</a>
       </p>
       {% if st.village %}
       <div class="vmini">
         <p class="vmini__tag">{{ ui.village_tag }} · {{ st.village.distance_km }} km · {{ ui.village_public }}</p>
         <p class="vmini__name">{{ st.village.name }} <span>{{ st.village.sido }} {{ st.village.sigungu }}</span></p>
         <p class="vmini__prog">{{ st.village.program[:64] }}{% if st.village.program|length > 64 %}…{% endif %}</p>
-        <p class="vmini__acts"><a class="btn btn--accent" href="tel:{{ st.village.phone_tel }}">{{ st.village.phone }}</a> <a class="btn" href="{{ root }}{{ lang_prefix }}call/{{ st.village.id }}/">{{ ui.open_call_card }}</a></p>
+        <p class="vmini__acts"><a class="btn btn--accent" href="tel:{{ st.village.phone_tel }}">{{ st.village.phone }}</a> <a class="btn" href="{{ root }}call/{{ st.village.id }}/">{{ ui.open_call_card }}</a></p>
       </div>
       {% endif %}
     </li>

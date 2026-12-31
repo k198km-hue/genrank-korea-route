@@ -332,3 +332,46 @@ def test_no_fake_social_proof():
         t = p.read_text(encoding="utf-8")
         assert re.search(r"\d+명이?\s*좋아요", t) is None, p
         assert "좋아요한 사람" not in t or "서버가 아니라" in t or "N명" in t
+
+
+def test_fonts_present_in_dist():
+    f = DIST / "assets" / "fonts"
+    for n in ("pretendard-400.woff2", "pretendard-700.woff2"):
+        assert (f / n).stat().st_size > 20_000, n
+
+
+def test_internal_links_and_assets_exist():
+    """dist 안 모든 상대 링크(쪽·자산)가 실제 파일을 가리킨다."""
+    from urllib.parse import unquote
+    missing = []
+    for p in _pages():
+        html = p.read_text(encoding="utf-8")
+        for m in re.finditer(r'(?:href|src)="([^"]+)"', html):
+            href = m.group(1)
+            if href.startswith(("http", "tel:", "mailto:", "#", "data:")):
+                continue
+            target = href.split("#")[0].split("?")[0]
+            if not target:
+                continue
+            if target.startswith("/genrank-korea-route/"):  # 404.html 의 사이트 루트 절대경로
+                f = DIST / unquote(target[len("/genrank-korea-route/"):])
+                if f.is_dir() or str(f).endswith("/"):
+                    f = f / "index.html"
+                if not f.exists():
+                    missing.append(f"{p.relative_to(DIST)} -> {href}")
+                continue
+            if target.startswith("/"):
+                missing.append(f"{p.relative_to(DIST)} -> ABS {href}")
+                continue
+            f = (p.parent / unquote(target)).resolve()
+            if f.is_dir():
+                f = f / "index.html"
+            if not f.exists():
+                missing.append(f"{p.relative_to(DIST)} -> {href}")
+    assert not missing, missing[:6]
+
+
+def test_video_poster_and_og_present():
+    for n in ("hero.webm", "hero.mp4", "hero-480.webm", "hero-480.mp4", "hero-poster.webp", "hero-poster-480.webp", "og-hero.jpg", "app.js", "planner.js", "style.css"):
+        assert (DIST / "assets" / n).exists(), n
+    assert len(list((DIST / "og").glob("*.jpg"))) >= 340

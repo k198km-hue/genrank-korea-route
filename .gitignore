@@ -9,3 +9,5 @@ scratch/
 data/raw/_questions_by_cat.json
 data/raw/_rankings_by_cat.json
 data/raw/_theme_questions.json
+demo/_src/raw/
+demo/_src/check/

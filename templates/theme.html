@@ -40,7 +40,7 @@
   <h2 class="sec-h">{{ ui.theme_questions_h }}</h2>
   <ul class="qlist">
     {% for q in questions %}
-    <li><a href="{{ root }}{{ lang_prefix }}question/{{ q.slug }}/">{{ q.text }}</a> <span class="qlist__meta">{{ q.answers }}{{ ui.answers_unit }} · {{ q.week_start }}{% if not q.this_week %} · {{ ui.old_week }}{% endif %}</span></li>
+    <li><a href="{{ root }}question/{{ q.slug }}/">{{ q.text }}</a> <span class="qlist__meta">{{ q.answers }}{{ ui.answers_unit }} · {{ q.week_start }}{% if not q.this_week %} · {{ ui.old_week }}{% endif %}</span></li>
     {% endfor %}
   </ul>
 

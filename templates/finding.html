@@ -38,7 +38,7 @@
   <h3 class="sub-h">{{ ui.term_labels[k] }}</h3>
   <ul class="exlist">
     {% for e in examples[k] %}
-    <li>“{{ e.snippet }}” <span class="exlist__src">— {{ e.model_short }} · <a href="{{ root }}{{ lang_prefix }}question/{{ e.question }}/">{{ e.question_text[:40] }}</a></span></li>
+    <li>“{{ e.snippet }}” <span class="exlist__src">— {{ e.model_short }} · <a href="{{ root }}question/{{ e.question }}/">{{ e.question_text[:40] }}</a></span></li>
     {% endfor %}
   </ul>
   {% endfor %}
