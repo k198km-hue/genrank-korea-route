@@ -77,7 +77,7 @@ def main() -> int:
         time.sleep(1.6)
 
         # 8) 마을 통화 카드 페이지
-        pg.goto(BASE + "/call/v0040/", wait_until="load")
+        pg.goto(BASE + "/ko/call/v0040/", wait_until="load")
         time.sleep(1.2)
         pg.mouse.wheel(0, 330)
         time.sleep(1.6)
@@ -94,8 +94,8 @@ def main() -> int:
         pg.mouse.wheel(0, 360)
         time.sleep(2.0)
 
-        # 10) 다시 홈 → EN 전환 → 홈
-        pg.goto(BASE + "/en/", wait_until="load")
+        # 10) 한국어 판(/ko/) → 영어 기본 화면으로
+        pg.goto(BASE + "/ko/", wait_until="load")
         time.sleep(1.6)
         pg.mouse.wheel(0, 120)
         time.sleep(1.2)

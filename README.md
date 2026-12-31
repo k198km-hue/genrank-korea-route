@@ -1,124 +1,102 @@
 # 열 가지 한국 · Ten Flavors — AI가 추천한 한국, 외국인은 정말 갈 수 있나
 
-**배포** https://k198km-hue.github.io/genrank-korea-route/ · **저장소** https://github.com/k198km-hue/genrank-korea-route · GenRank.com 개발·영상 공모전 2027 개발 트랙 (2026-12-31 · 김남진 · 아이비) · 출처: GenRank.com · 공공데이터포털(한국농어촌공사) · 좌표 © OpenStreetMap contributors (ODbL) · 글꼴 Pretendard (SIL OFL 1.1)
+**배포** https://k198km-hue.github.io/genrank-korea-route/ (기본 **English** · 한국어는 우상단 `KO` → `/ko/`) · **저장소** https://github.com/k198km-hue/genrank-korea-route · GenRank.com 개발·영상 공모전 2027 개발 트랙 (2026-12-31 · 김남진 · 아이비) · 출처: GenRank.com · 공공데이터포털(한국농어촌공사) · 좌표 © OpenStreetMap contributors (ODbL) · 글꼴 **맑은 고딕(Malgun Gothic) 우선** (웹폰트 없음)
 
-> **여는 순간** — 한국행 항공권을 끊고 출발 3~7일 전 저녁, 한국어를 못 해 "한국 어디 가?"를 AI에게 물으면 뻔한 곳만 나와 맘에 안 드는 외국인 여행자. 열자마자 **3일·첫 방문 기본 코스**가 나오고, 기간(1~14일)과 **10가지 취향 % 슬라이더**를 바꾸면 날짜별 코스가 바로 다시 짜입니다. 각 장소 옆에 **GenRank.com 원문 링크·AI 언급률**, 그리고 AI가 알려 주지 않은 **농어촌체험휴양마을 실제 전화번호(공공데이터)·1330 통역·큰 글씨 한국어 통화 카드**가 붙습니다.
+> **여는 순간(기본 English)** — 한국행 항공권을 끊고 출발 전 저녁, 한국어를 못 해 "한국 어디 가?"를 AI에게 물으면 뻔한 곳만 나와 맘에 안 드는 외국인 여행자. 열자마자 **3일 기본 코스**가 나오고, 기간(1~14일)과 **10가지 취향 % 슬라이더**를 바꾸면 **현실 동선**(권역·구역·영업시간·이동시간·체크인/아웃·막차)이 바로 다시 짜입니다. 각 장소 옆에 GenRank.com 원문·AI 언급률·**확인한 영업시간**(또는 "Hours & closed days: check map")이 붙고, 농어촌 마을은 **공공데이터 실제 전화번호·1330·큰 글씨 한국어 통화 카드**(Show-to-staff)를 병기합니다.
 
-**실측 발견 하나** — 이번 주(2026-12-27) GenRank.com 한국어 질문 **58개 · AI 답변 348건**을 전수로 세면, **'통역' 0건 · '1330' 0건 · '영어' 2건**(둘 다 '외국인 친구 데려가기 좋은 한식당' 질문의 한 답변) · '외국인' 13건(그중 6건이 같은 질문). 6개 AI는 한국 여행지를 추천하면서 외국인이 실제로 예약·통화할 때 필요한 것을 하나도 말해 주지 않았습니다 → [`/finding/`](https://k198km-hue.github.io/genrank-korea-route/finding/) 에 원문 예시·재현 명령·원본 해시.
+**실측 발견** — 이번 주(2026-12-27) GenRank.com 한국어 질문 **58개 · AI 답변 348건**: **'통역' 0 · '1330' 0 · '영어' 2 · '외국인' 13**(6건은 질문 자체가 외국인) → [`/finding/`](https://k198km-hue.github.io/genrank-korea-route/finding/).
 
 ## 첫 화면 — 데스크톱 1440×900 · 휴대폰 390×844 (실화면, Playwright 캡처)
 
-| 데스크톱 1440×900 — 왼쪽 61.8% 10번 테마 영상 · 오른쪽 38.2% 잉크 패널 (`screenshots/desktop-home.png`) | 휴대폰 390×844 — 세로 38.2% 영상 밴드 · 61.8% 패널, 첫 화면에 기본 코스 (`screenshots/mobile-home.png`) |
+| 데스크톱 1440×900 — 왼쪽 61.8% 회전 영상(4클립) · 오른쪽 38.2% 잉크 패널 (`screenshots/desktop-home.png`) | 휴대폰 390×844 — 세로 38.2% 영상 밴드 · 61.8% 패널, 첫 화면에 기본 코스 (`screenshots/mobile-home.png`) |
 |---|---|
 | ![데스크톱 첫 화면](screenshots/desktop-home.png) | ![휴대폰 첫 화면](screenshots/mobile-home.png) |
 
-**390×844 휴대폰 실화면 더보기** — 날짜별 코스 `screenshots/mobile-course.png` · 농어촌 전화·1330 카드 `screenshots/mobile-call-1330.png` · 장소 상세 `screenshots/mobile-place.png` · **일정 1장 PNG 저장 결과** `screenshots/route-card.png` (브라우저에서 [일정 1장 PNG 저장] 클릭으로 실제 내려받은 파일)
-
-| 농어촌 전화·1330 카드 (390×844) | 날짜별 코스 (390×844) | 일정 PNG 카드 (1080×1710) |
+| 1일차 타임라인 — 영업시간·이동거리·시각 (`screenshots/desktop-day1.png`) | 휴대폰 코스 스크롤 (`screenshots/mobile-result.png`) | 일정 1장 PNG (`screenshots/route-card.png`) |
 |---|---|---|
-| ![전화·1330 카드](screenshots/mobile-call-1330.png) | ![모바일 코스](screenshots/mobile-course.png) | ![PNG 카드](screenshots/route-card.png) |
+| ![1일차 타임라인](screenshots/desktop-day1.png) | ![모바일 코스](screenshots/mobile-result.png) | ![PNG 카드](screenshots/route-card.png) |
 
-*(위 5줄 안에 모바일·데스크톱 실화면이 모두 들어 있습니다. 데스크톱 쪽 더보기: `desktop-course.png` · `desktop-call-1330.png` · `desktop-place.png` · `desktop-finding.png` · `desktop-theme-4.png`)*
+*(그 밖: `desktop-result.png` · `desktop-call-1330.png` · `mobile-day1.png` · `mobile-call-1330.png` · `mobile-home-ko.png`)*
 
-## 0. 실측 숫자 (전부 이 저장소 안에서 다시 셀 수 있음)
+## 🔴 수정 전 → 수정 후 (남진님 라이브 검수 지적 → 전면 재설계)
 
-| 항목 | 수치 | 어디서 |
+| | 수정 전 (지적) | 수정 후 (2026-12-31 재설계) |
 |---|---|---|
-| GenRank.com 질문 | **67개** (이번 주 58 · 지난 측정 6 · 답변 0 3) | `data/snapshot/2026-12-27/questions.json` |
-| AI 답변 | **376건** (이번 주 348 · 6개 모델) | 〃 `findings.json` |
-| 장소(국내 확인) | **70곳** (AI 만장일치 30곳) | 〃 `places.json` |
-| 카테고리 순위 | 17개 | `data/raw/*/rankings` |
-| 농어촌 공공데이터 | **1,261행** · 대표전화번호 있는 곳 **686** · 화면에 붙인 마을 **17** | `data/public/villages_raw.json` · `villages.json` |
-| 발견: '통역' / '1330' / '영어' / '외국인' | **0 / 0 / 2 / 13** (이번 주 답변 348건) | `findings.json` → `/finding/` |
-| 히어로 영상 | 8.0초 무음 24fps · webm 1,055KB · mp4 1,632KB · 480본 245/409KB · poster 79KB | `assets/` |
-| Lighthouse식 실측(로컬) | LCP **136ms**(poster) · CLS **0.0005** · 첫 화면 HTML+CSS+JS+poster ≈ 220KB | `docs/evidence/qa_result.json` |
+| 1일차(기본 3일) | 몽탄(서울 삼각지) → **울릉도** → 토요코인(부평) | **DAY 1 서울(종로·중구·용산)**: 09:50 National Museum of Korea → 12:00 Mongtan → 14:00 Jongmyo → 18:00 Uraeok → 16:09 숙소(같은 권역, 체크인 15:00 이후) |
+| 2일차 | 밍글스(압구정) → **제주도** | **DAY 2 서울(강남·송파)**: 09:30 Achasan → 12:00 Jungsik → 14:00 Coex Aquarium → 18:00 Mingles |
+| 3일차 | — | **DAY 3 경기·인천(과천·수원)**: 08:30 체크아웃 → 08:40~09:40 전철 이동 → 09:40 Suwon Hwaseong → 14:00 Gwacheon Nat'l Science Museum → 16:00 공항·역 출발(국내선 60분 여유) |
+| 권역 | 35km·90km 가중치뿐 → 섬·타 도시 섞임 | **한 날은 한 구역(zone) 안에서만**. 서울 15km 내외(실측 최대 15.0km) · 지방 60km 이하 · 연속 장소 이동 ≤45분(6분+2분/km 추정) |
+| 울릉도 | 1일차에 섞임 | **3일 단독 블록(travel_in → 종일 울릉도 → 귀국)** · 7일 이상 + 농어촌 취향 30%↑ 일 때만 · 1~5일 여정에는 없음 |
+| 제주 | 하루에 섞임 | **2일 이상 단독 블록** (예: 7일 기본 = 서울 4일 + 제주 3일: 도착→아쿠아플라넷 / 한라산 종일 / 협재·저지마을→공항) |
+| 체험·장거리 산 | 따로 처리 없음 | 체험마을·설악산·한라산·지리산·에버랜드 등은 **반나절·종일 슬롯**(종일은 오전~오후 7시간) · 그날은 그 구역 안에서만 식사·숙박 |
+| 숙소 | 압구정 먹고 부평 토요코인 | **그날 일정과 같은 권역(서울 블록이면 서울 호텔, 부산이면 부산 호텔)** · 그 권역에 숙소 근거가 없으면 "No GenRank hotel — book locally" 정직 표시 |
+| 영업시간 | 없음 | 대표 16곳 **실제 확인값**(출처·확인일 2026-12-31): 밍글스(화~토 12–15/18–22 · 월·일 휴무), 정식당(12–15/17:30–22 · LO 13:15/19:15), 우래옥(화~일 11:30–21 · 월 휴무 · 2층 14–17 브레이크), 몽탄(매일 12–22), 금돼지식당(11:30–23), 성심당(08–22), 태극당(08–21), 이성당, 경복궁(화 휴궁 09–17), 창덕궁(월 휴관 09–17:30), 종묘(화 휴관), 국립중앙박물관(09:30–17:30·수·토 21시), N서울타워(10–22:30), 롯데월드(10–21), 에버랜드(10–19). **나머지는 지어내지 않고 "Hours & closed days: check map"** · 남영돈은 자료가 서로 달라 "확인 필요"로 표시 |
+| 이동 | 직선 km만 | 구간마다 **→ 1.7 km · 9 min · transit**(도보 ≤1.2km, 그 밖 6분+2분/km) + 권역 이동일은 **KTX 2h10m·항공 1h10m·여객선 3h 등 전이 문장** |
+| 호텔 | 없음 | **체크인 15:00 이후 · 체크아웃 11:00 이전**(마지막 날 09:00 오전 → 10:30–11:00 체크아웃 → 점심 → 오후 → 출발). 첫날 09:30 "짐 맡기기" 안내 |
+| 막차 | 없음 | 하루 일정은 **22:30 전 종료**(실측 최대 20:00 전후) · "서울 지하철 05:30~23:30(일부 24:00)" 권역별 안내 문구 |
+| 노선 | — | 1~2일 서울만 · 3~4일 서울+경기/강원 1일 · 5~7일 서울+제주/부산 등 1권역(이동일 명시) · 8~14일 서울→경기·전라·경북→부산→제주 순서(최대 4권역, 지그재그 없음) |
 
-## 실행 — 다른 개발자가 바로 (5단계)
+## 언어·디자인·영상 (2차 지시)
+
+- **기본 English**: `/` = English(`<html lang="en">`), `/ko/` = 한국어. 히어로 카피·버튼·슬라이더·폭로 배너·타임라인·푸터 모두 영문 기본. Show-to-staff 카드(`/ko/call/…`)와 TTS 통화 스크립트는 의도적으로 **English 안내 + 큰 글씨 Korean**(듣기 ko-KR).
+- **히어로 영상 4클립 회전**: ① 한옥 골목 3대 가족(AI 영상 8초) ② 서울 야경·남산 ③ 설악산 일출 ④ 야시장 음식 — 8초마다 1.1초 크로스페이드, 두 `<video>` 레이어로 교체. `prefers-reduced-motion`·`saveData`·`onerror` → 포스터 폴백. ②③④는 AI 이미지에 Ken-Burns 왕복 줌(8초 무한루프) — 영상 생성 도구 레이트리밋 시절 코드로 제작(`scripts/make_hero_stills.py`, S3 스틸은 `assets/hero_src_2..4.png`).
+- **에디토리얼 리디자인**: 종이(#F7F5EF)·잉크(#14161A)·벽돌(#B4472A) 1포인트, 넉넉한 여백(섹션 36~76px), 라운드 태그·구분선 타임라인, 유리·보라 그라데이션·이모지 없음.
+- **맑은 고딕 우선**: `font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Segoe UI","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif` · 제목 자간 -.03em·행간 1.12, 본문 1.58, 숫자 `tabular-nums`. Pretendard woff2 제거(요청 0).
+
+## 실측 숫자
+
+| 항목 | 수치 |
+|---|---|
+| GenRank 질문 / AI 답변 | 67개(이번 주 58) / 376건(이번 주 348, 6개 모델) |
+| 장소 / 만장일치 | 70곳 / 30곳 · 농어촌 공공데이터 1,261행(전화번호 686) · 화면 마을 17 |
+| 발견 | '통역' 0 · '1330' 0 · '영어' 2 · '외국인' 13 (348건) |
+| 동선 데이터 | 구역 22개 · 권역 10개 · 영업시간 확인 16곳 |
+| 정적 쪽 | 354쪽 · sitemap 353 URL · og 351장 |
+| 시험 | **pytest 30 passed** (동선 하드룰 252케이스: 9취향×14일×avoid On/Off) · **Playwright QA 38/38** (로컬·라이브) |
+| 영상 | 클립1 webm 1,055KB / mp4 1,632KB · 클립2~4 webm 171~248KB · 480본 47~56KB · poster 78~110KB |
+| 실측 | 제목 대비 17.19:1 · 본문 13.87:1 · 강조 5.42:1 · CLS 0.0005~0.0 · 첫 화면(900px)에 기간·슬라이더·3일 요약 (하단 ~880px) · 히어로 0.6180/0.3820 |
+
+## 실행 (5단계)
 
 ```bash
 cd work/money-making/genrank-korea-route
-python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt   # ①
-export GENRANK_API_KEY=grk_…            # ② 이미 받은 캐시가 있으면 없어도 build 가능 (키는 Secret·환경변수에만)
-python -m pipeline.fetch                # ③ GenRank API v2 (이미 받은 응답은 data/raw 캐시 재사용)
-python -m pipeline.snapshot && python build.py   # ④ 스냅샷 계산 → dist/ 정적 354쪽 + sitemap + og
-python -m http.server 8000 -d dist      # ⑤ → http://localhost:8000/  · 검사: python -m pytest -q · python tests/qa_playwright.py
+python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+export GENRANK_API_KEY=grk_…            # 캐시가 있으면 없어도 build 가능(키는 환경변수에만)
+python -m pipeline.fetch && python -m pipeline.snapshot   # GenRank API v2 (캐시 재사용) → data/snapshot
+python build.py                          # dist/ 354쪽 + sitemap + og (config/regions.yml · place_meta.yml 사용)
+python -m http.server 8000 -d dist       # 검사: python -m pytest -q · python tests/qa_playwright.py
 ```
 
-공공데이터(로그인 없이 파일): `data/public/villages_raw.json` 은 공공데이터포털 「전국농어촌체험휴양마을표준데이터」를 `https://www.data.go.kr/download/standard.json?publicDataPk=15013113…` 로 받아 둔 것(기준일 2026-09-22). 좌표는 Nominatim (대한민국만) → `data/geocode.json` 캐시.
+**동선 규칙은 `config/regions.yml`(권역·구역·전이 시간·대중교통 안내)과 `config/place_meta.yml`(장소별 zone·kind·duration·검증된 hours)에 데이터로 있다.**
+알고리즘은 `pipeline/planner.py`(SSR) 와 `static/planner.js`(브라우저) — **같은 결과**(QA가 6케이스 sig·일정 전수 대조).
 
-## GenRank API v2 경로 (실제 호출)
+## 테스트 (`python -m pytest -q` → 30 passed)
 
-| 경로 | 무엇 | 캐시 파일 |
-|---|---|---|
-| `GET /api/v2/runs?language=ko&weeks=3` | 이번 주 `week_start` 확인 (2026-12-27, methodology 7.3) | `data/raw/*.json` |
-| `GET /api/v2/categories?language=ko&limit=1000` | 카탈로그 657개 | 〃 |
-| `GET /api/v2/categories/{key}/questions?language=ko&limit=200` | 테마 카테고리 16개의 질문 목록 | 〃 |
-| `GET /api/v2/categories/{key}/rankings?language=ko&limit=60` | 카테고리 순위 17개 (장소 순위·점수·이전 주) | 〃 |
-| `GET /api/v2/questions/results?language=ko&slugs=…` (50개씩 2회) | 67개 질문의 AI 답변 원문 376건 → 언급·낱말 집계 | 〃 |
+- 동선 하드룰(9취향×1~14일×avoid 2 = **252 케이스**): ① 권역 혼재 0 ② 한 날 한 구역 ③ 섬+육지 같은 날 0 ④ 울릉도 ≥3일 단독·제주 ≥2일 단독·5일 이하 울릉도 없음 ⑤ 직선거리 서울 25km·지방 60km 이하, 연속 이동 ≤45분 ⑥ 시간 단조·겹침 0 ⑦ 도착 ≤ 다음 시작(이동시간 반영) ⑧ 체크인 ≥15:00·체크아웃 ≤11:00 ⑨ 22:30 이후 이동 0·하루 종료 ≤22:30 ⑩ 점심 12:00~14:00·저녁 18:00~21:00 ⑪ 확인된 영업시간 안에 슬롯이 들어감
+- 데이터: 발견 숫자 원본 재계산·해시, 만장일치 정의, 영업시간 출처·확인일.
+- 정적: 354쪽 title/description/canonical/og 고유, 내부 링크 전수 존재, sitemap, `grk_` 0, 자산 예산, EN 기본(`lang="en"`)·KO `/ko/`, 4클립 존재, 맑은 고딕.
+- QA(Playwright): 7폭×11쪽 콘솔 0·넘침 0·터치 44px·글자 ≥15px, 대비, 첫 화면, 영상 로드+회전, 폴백 3종, 상호작용(기간·%·피하기·공유·좋아요·PNG·해시 재현), JS==Python.
 
-장소·질문·카테고리 링크: `/ko-kr/e/{slug}` · `/ko-kr/q/{slug}` · `/ko-kr/c/{key}` · `/ko-kr/w/2026-53/c/{key}` — 데이터가 나오는 **그 자리마다** 앵커로 붙임(예: 장소 카드의 `GenRank.com ↗`).
+## 정직하게
 
-## 무엇을 만들었나 (C안 — 1~3위 공통 패턴 8가지를 그대로)
-
-1. **첫 화면 무입력 기본 결과** — SSR HTML 안에 3일 기본 코스가 이미 있음(`#hero-summary`, `#course-out`). JS는 보강만.
-2. **물리적 행동 하나** — 기간 스테퍼·% 슬라이더를 움직이면 코스가 즉시 바뀜 → [좋아요] [공유 링크] [PNG 저장] → **전화 걸기(`tel:`)** → [한국어로 듣기] → **1330**. 전화·통역 카드는 큰 글씨 한국어 문장 + 로마자 + 영어 뜻 + 듣기(TTS ko-KR) + 복사.
-3. **아무도 안 알려 준 사실을 숫자로** — 348건 중 '통역' 0·'1330' 0·'영어' 2 (원문 예시·재현·해시 포함).
-4. **실제 GenRank 응답으로 핵심 결과** — 모든 장소 가중치는 이번 주 답변에서 계산. 지어낸 데이터 0건.
-5. **외부 공공데이터와 엮기** — 농어촌체험휴양마을 표준데이터(대표전화·프로그램·위경도) + Nominatim 좌표 + 1330.
-6. **SEO·연결·안정성 체크리스트** — 정적 354쪽 전부 페이지별 `title`·`description`·`canonical`·`og:image`(351장 생성), `sitemap.xml` 353 URL, `robots.txt`, `404.html`, JSON-LD, 빈·오류·느림 상태(영상 폴백 3종), README 첫 60줄 스크린샷.
-7. **10테마 정직 라벨** — 근거 충분 2(#1·#4)·일부 5(#3·#5·#8·#9·#10)·공공데이터 보강 1(#6)·제품만 1(#7)·**근거 없음 1(#2 미래지향 — GenRank에 질문 없음 → 슬라이더 0% 잠금, 일정 배정 안 함)**.
-8. **휴대폰 증거를 README에** — 390×844 실화면·실측 px·7개 폭 시험 결과(아래).
-
-## 산식 (투명)
-
-- `w(장소, 테마) = 그 테마 질문 답변 중 그 장소를 답(role=answer)으로 꼽은 답변 수 ÷ 그 테마 최댓값` (0~1).
-- `pct[10]`(합계가 100%가 아니면 100%로 환산; 모두 0이면 기본 배분) → 슬롯 `days×3` 을 **최대잔여법**으로 테마에 배정 → 하루 3칸은 **라운드로빈**으로 펼침(같은 테마가 하루에 몰리지 않게).
-- 하루 안 장소 선택: 그날 이미 고른 곳과의 직선거리 **35km 이내 ×1 · 90km 이내 ×0.35 · 밖 ×0.12**(좌표 없으면 ×0.5)를 곱해 가깝고 근거가 강한 곳 먼저.
-- **AI 1등 피하기**: 6개 AI 중 5개 이상이 **한 질문에서** 똑같이 꼽은 'AI 만장일치' 장소 제외(문구: "정렬: 이 코스 기준", 품질 순위 아님).
-- 같은 산식을 `pipeline/planner.py`(Python, SSR) 와 `static/planner.js`(브라우저) 가 각각 계산 → Playwright가 **두 결과가 같은지 3케이스 대조**.
-- 좋아요: 서버 없음 — `localStorage` 에만. "N명 좋아요" 같은 가짜 숫자를 만들지 않음. 공유는 `#trip=d3-p25.0.15.25.15.10.0.0.0.10-a0` 해시.
-
-## 시험 결과
-
-| 시험 | 결과 |
-|---|---|
-| `python -m pytest -q` | **26 passed** — 스냅샷 무결성, 발견 숫자 **원본 응답에서 독립 재계산**(통역 0·1330 0·영어 2·외국인 13), 원본 해시 일치, 산식(기간 1·14일, 정규화, 0% 폴백, 만장일치 제외, 중복 없음), 354쪽 전부 title/description/canonical/og, 제목·설명 중복 0, `grk_` 0건, sitemap 353 URL 실파일 존재, 자산 용량 예산 |
-| `python tests/qa_playwright.py` (로컬 dist) | **31 / 31** — 7개 폭(320·360·390·768·1024·1280·1440) × 11쪽: 콘솔 오류 0 · 가로 넘침 0 · 조작 요소 ≥44px · 본문 글자 ≥15px(본문 16~17px) |
-| 〃 `--base` 배포 주소 | **31 / 31** (https://k198km-hue.github.io/genrank-korea-route — `docs/evidence/qa_result_live.json`) |
-| 황금비 실측 | 데스크톱 1440: 왼쪽 **0.6180** · 오른쪽 **0.3820** · 모바일 390×844: 영상 **322.4px(0.3820)** · 패널 **521.6px(0.6180)**, 히어로 = 100svh(844px) |
-| 대비(WCAG) | 제목 **16.18:1** · 패널 본문 **13.99:1** · 강조 버튼 **5.97:1** · 카드 본문 **16.76:1** |
-| 첫 화면 | 데스크톱 900px 안에 기간·슬라이더 10개·기본 코스 요약(하단 874px) / 모바일 844px 안에 기간·기본 코스 요약(하단 805px) |
-| 영상 폴백 | `prefers-reduced-motion` → `<video>` 표시 안 함·poster만 · `saveData` → 미로드 · `onerror`(webm/mp4 차단) → poster 폴백 · 모바일은 480본 |
-| 상호작용 | 5일 → 5일 코스·해시 `d5` · 슬라이더 70 → 합계 145% 환산·코스 변경 · 피하기 → 만장일치 0 · 공유 복사 · 좋아요 `aria-pressed` · PNG 252KB 다운로드 · `#trip=` 재현 |
-
-## 정직하게: 하지 않는 것 / 한계
-
-- **전화·통역을 대신하지 않습니다.** `tel:` 링크와 1330 번호 연결만. 1330은 한국관광공사 24시간 무료 관광통역안내(영·중·일 중심, 3자 통역).
-- **공식 외국어 안내·예약 페이지 유무는 '확인 안 됨'** — TourAPI 등 공식 관광 데이터는 가입·활용신청이 필요해 쓰지 않았습니다. 추측으로 배지를 달지 않았습니다.
-- **이번 주 미측정 6질문**은 GenRank.com 이 가장 최근 값(2026-09-27·10-25, 23답변)을 돌려줘 그것을 쓰고 화면에 '이번 주 미측정'으로 표시. 답변 0인 질문 3개는 그대로 0으로 표시. 대표 발견 숫자는 이번 주 58질문·348답변만.
-- 표본은 우리가 고른 10테마 관련 GenRank.com 질문 67개(전체의 일부). 낱말 세기는 자동 집계라 문맥 판정 없음(URL·도메인 제거, 지도 ID 속 1330·'운탄고도 1330' 제외).
-- 이동 거리는 직선거리 추정. 실제 길찾기는 카카오맵·네이버지도·구글지도 링크로 넘김.
-- 좋아요는 이 브라우저에만 저장(서버 없음) — 다음 여행자 순위 집계 없음.
-- 좌표 2곳(몽탄·이성당)은 Nominatim 첫 결과가 다른 곳이라 수동 보정(`config/coords_manual.yml`), 지리산·덕유산은 시도만 보정.
-
-## AI 도구·제작 기재
-
-- **히어로 배경영상**: 10번 테마(함께 다니기 좋은 여행지 — 한옥 골목을 함께 걷는 3대 가족, 얼굴 클로즈업·로고·텍스트 없음). `images` 도구로 1280×791 그림 생성 → `videos` 도구로 8초 영상 생성(자사 제작, 저작권 0건·외부 스톡 없음) → ffmpeg 로 1.618:1 크롭(1280×792)·1.14배 슬로우·앞뒤 27프레임 루프 크로스페이드 → VP9/H.264 무음 인코딩. `scripts/make_hero_loop.py`·`assets/hero_src.png` 가 원본(소스는 저장소에 올림).
-- 화면·문장·코드·시험은 AI 어시스턴트(아이비) 작성, 숫자·링크는 GenRank.com API v2 실제 응답과 공공데이터로 검증.
-- 시연 영상: `demo/` (60초, 실제 라이브 사이트 조작 화면 녹화 + 한국어 내레이션[AI 음성] · `demo/submission-copy.md` 제출 초안).
+- 전화·통역을 대신하지 않습니다(`tel:`·1330 연결만). 공식 외국어 안내·예약 페이지 유무는 '확인 안 됨'(TourAPI 미사용).
+- 영업시간은 2026-12-31 확인값이며 바뀔 수 있습니다 — 확인 못 한 곳은 지어내지 않고 "check map"으로 둡니다. 휴무 요일은 여행 시작 요일을 모르므로 제외하지 않고 표시만 합니다.
+- 이동 시간은 도보/대중교통 **추정식**(도보 4.5km/h, 대중교통 6분+2분/km)이며 실제 길찾기 링크로 넘깁니다. 권역 간 전이 시간은 공개 자료 기반 대략 참고치.
+- 울릉도는 GenRank 근거가 섬 1곳뿐이라 도착일·출발일은 이동만 있고 "자유 시간" 노트로 표시합니다.
+- 좋아요는 이 브라우저(localStorage)에만 · 가짜 소셜 숫자 없음 · 공유는 `#trip=`.
 
 ## 파일 지도
 
 ```
-genrank-korea-route/
-  build.py                    정적 생성기(354쪽 + sitemap + og 351장 + page-meta.tsv + 폰트 서브셋)
-  pipeline/{genrank,fetch,geocode,snapshot,planner}.py
-  config/{theme_map.yml,place_names_en.yml,coords_manual.yml}
-  templates/{base,home,_course_days,theme,place,question,category,course,call,finding,about,404}.html
-  static/{style.css,planner.js,app.js,favicon.svg}
-  assets/{hero.webm,hero.mp4,hero-480.webm,hero-480.mp4,hero-poster.webp,hero-poster-480.webp,og-hero.jpg,fonts_src/}
-  data/{raw, snapshot/2026-12-27/, public/villages_raw.json, geocode.json}
-  tests/{test_site.py,qa_playwright.py} · scripts/make_hero_loop.py · docs/{page-meta.tsv,evidence/qa_result*.json} · screenshots/ · demo/ · .github/workflows/{pages,weekly}.yml
+build.py · pipeline/{genrank,fetch,geocode,snapshot,planner}.py
+config/{theme_map.yml,regions.yml,place_meta.yml,place_names_en.yml,coords_manual.yml}
+templates/{base,home,_course_days,theme,place,question,category,course,call,finding,about,404}.html
+static/{style.css,planner.js,app.js,favicon.svg}
+assets/{hero.webm,hero.mp4,…,hero2..4.*,hero-poster*.webp,og-hero.jpg,fonts_src/}
+data/{raw,snapshot/2026-12-27,public,geocode.json} · tests/{test_site.py,qa_playwright.py}
+scripts/{make_hero_loop.py,make_hero_stills.py} · docs/{page-meta.tsv,evidence/qa_result*.json}
+screenshots/ · demo/{ten-flavors-demo-60s.mp4,ten-flavors-thumbnail-1280x720.jpg,submission-copy.md,README.md}
+.github/workflows/{pages.yml,weekly.yml} (GitHub Pages = Actions 배포, gh-pages 브랜치 백업)
 ```
 
-주소: `/` · `/en/` · `/theme/{1..10}/`(+en) · `/place/{slug}/` 70(+en 70) · `/question/{slug}/` 67 · `/category/{key}/` 17 · `/course/{8 presets}/`(+en) · `/call/{village 17 + place 70}/` · `/finding/`(+en) · `/about/`(+en) · `404.html` — 총 354쪽, `sitemap.xml` 353 URL, `docs/page-meta.tsv` 353행.
+주소: `/` `/ko/` · `/theme/{1..10}/`(+ko) · `/place/{slug}/` 70 ×2 · `/ko/question/{slug}/` 67 · `/ko/category/{key}/` 17 · `/course/{8 presets}/`(+ko) · `/ko/call/{17+70}/` · `/finding/` `/ko/finding/` · `/about/` `/ko/about/` · `404.html`.
