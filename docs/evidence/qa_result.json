@@ -1,6 +1,6 @@
 {
- "when": "2026-12-31T09:22:56+09:00",
- "base": "http://127.0.0.1:37689",
+ "when": "2026-12-31T09:24:41+09:00",
+ "base": "https://k198km-hue.github.io/genrank-korea-route",
  "passed": 31,
  "total": 31,
  "checks": [
@@ -52,17 +52,17 @@
   {
    "name": "CLS ≤ 0.02",
    "ok": true,
-   "detail": "{'lcp': 124, 'lcpSize': 800915, 'cls': 0.0005302726337448559}"
+   "detail": "{'lcp': 152, 'lcpSize': 800915, 'cls': 0.0005302726337448559}"
   },
   {
    "name": "LCP 발생(포스터)",
    "ok": true,
-   "detail": "{'lcp': 124, 'lcpSize': 800915, 'cls': 0.0005302726337448559}"
+   "detail": "{'lcp': 152, 'lcpSize': 800915, 'cls': 0.0005302726337448559}"
   },
   {
    "name": "히어로 영상 로드·재생(데스크톱)",
    "ok": true,
-   "detail": "{'src': 'http://127.0.0.1:37689/assets/hero.webm', 'paused': False, 'ready': 4, 'disp': 'block'}"
+   "detail": "{'src': 'https://k198km-hue.github.io/genrank-korea-route/assets/hero.webm', 'paused': False, 'ready': 4, 'disp': 'block'}"
   },
   {
    "name": "데스크톱 첫 화면(900px)에 기간·슬라이더·기본 코스",
@@ -77,22 +77,22 @@
   {
    "name": "모바일 히어로 38.2 : 61.8 (영상 밴드 비율)",
    "ok": true,
-   "detail": "{'hh': 844, 'mh': 322.40625, 'ph': 521.59375, 'mfrac': 0.38199792654028436, 'pfrac': 0.6180020734597157, 'htop': 0, 'summaryBottom': 804.96875, 'daysBottom': 470, 'vh': 844, 'videoSrc': 'http://127.0.0.1:37689/assets/hero-480.webm', 'videoW': 390}"
+   "detail": "{'hh': 844, 'mh': 322.40625, 'ph': 521.59375, 'mfrac': 0.38199792654028436, 'pfrac': 0.6180020734597157, 'htop': 0, 'summaryBottom': 804.96875, 'daysBottom': 470, 'vh': 844, 'videoSrc': 'https://k198km-hue.github.io/genrank-korea-route/assets/hero-480.webm', 'videoW': 390}"
   },
   {
    "name": "모바일 히어로 100svh 안에 들어옴",
    "ok": true,
-   "detail": "{'hh': 844, 'mh': 322.40625, 'ph': 521.59375, 'mfrac': 0.38199792654028436, 'pfrac': 0.6180020734597157, 'htop': 0, 'summaryBottom': 804.96875, 'daysBottom': 470, 'vh': 844, 'videoSrc': 'http://127.0.0.1:37689/assets/hero-480.webm', 'videoW': 390}"
+   "detail": "{'hh': 844, 'mh': 322.40625, 'ph': 521.59375, 'mfrac': 0.38199792654028436, 'pfrac': 0.6180020734597157, 'htop': 0, 'summaryBottom': 804.96875, 'daysBottom': 470, 'vh': 844, 'videoSrc': 'https://k198km-hue.github.io/genrank-korea-route/assets/hero-480.webm', 'videoW': 390}"
   },
   {
    "name": "모바일 첫 화면에 기간 숫자·기본 코스 요약",
    "ok": true,
-   "detail": "{'hh': 844, 'mh': 322.40625, 'ph': 521.59375, 'mfrac': 0.38199792654028436, 'pfrac': 0.6180020734597157, 'htop': 0, 'summaryBottom': 804.96875, 'daysBottom': 470, 'vh': 844, 'videoSrc': 'http://127.0.0.1:37689/assets/hero-480.webm', 'videoW': 390}"
+   "detail": "{'hh': 844, 'mh': 322.40625, 'ph': 521.59375, 'mfrac': 0.38199792654028436, 'pfrac': 0.6180020734597157, 'htop': 0, 'summaryBottom': 804.96875, 'daysBottom': 470, 'vh': 844, 'videoSrc': 'https://k198km-hue.github.io/genrank-korea-route/assets/hero-480.webm', 'videoW': 390}"
   },
   {
    "name": "모바일은 480본 영상(작은 파일)",
    "ok": true,
-   "detail": "http://127.0.0.1:37689/assets/hero-480.webm"
+   "detail": "https://k198km-hue.github.io/genrank-korea-route/assets/hero-480.webm"
   },
   {
    "name": "모바일 콘솔 오류 0",

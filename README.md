@@ -82,7 +82,7 @@ python -m http.server 8000 -d dist      # ⑤ → http://localhost:8000/  · 검
 
 | 시험 | 결과 |
 |---|---|
-| `python -m pytest -q` | **23 passed** — 스냅샷 무결성, 발견 숫자 **원본 응답에서 독립 재계산**(통역 0·1330 0·영어 2·외국인 13), 원본 해시 일치, 산식(기간 1·14일, 정규화, 0% 폴백, 만장일치 제외, 중복 없음), 354쪽 전부 title/description/canonical/og, 제목·설명 중복 0, `grk_` 0건, sitemap 353 URL 실파일 존재, 자산 용량 예산 |
+| `python -m pytest -q` | **26 passed** — 스냅샷 무결성, 발견 숫자 **원본 응답에서 독립 재계산**(통역 0·1330 0·영어 2·외국인 13), 원본 해시 일치, 산식(기간 1·14일, 정규화, 0% 폴백, 만장일치 제외, 중복 없음), 354쪽 전부 title/description/canonical/og, 제목·설명 중복 0, `grk_` 0건, sitemap 353 URL 실파일 존재, 자산 용량 예산 |
 | `python tests/qa_playwright.py` (로컬 dist) | **31 / 31** — 7개 폭(320·360·390·768·1024·1280·1440) × 11쪽: 콘솔 오류 0 · 가로 넘침 0 · 조작 요소 ≥44px · 본문 글자 ≥15px(본문 16~17px) |
 | 〃 `--base` 배포 주소 | **31 / 31** (https://k198km-hue.github.io/genrank-korea-route — `docs/evidence/qa_result_live.json`) |
 | 황금비 실측 | 데스크톱 1440: 왼쪽 **0.6180** · 오른쪽 **0.3820** · 모바일 390×844: 영상 **322.4px(0.3820)** · 패널 **521.6px(0.6180)**, 히어로 = 100svh(844px) |

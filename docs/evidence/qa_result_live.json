@@ -1,13 +1,13 @@
 {
- "when": "2026-12-31T09:18:54+09:00",
+ "when": "2026-12-31T09:24:41+09:00",
  "base": "https://k198km-hue.github.io/genrank-korea-route",
- "passed": 28,
+ "passed": 31,
  "total": 31,
  "checks": [
   {
    "name": "7개 폭 × 11쪽 콘솔 오류 0",
-   "ok": false,
-   "detail": "[\"320px ['Failed to load resource: the server responded with a status of 404 ()', 'Failed to load resource: the server responded with a status of 404 ()', 'Failed to load resource: the server responded with a status of 404 ()']\", \"360px ['Failed to load resource: the server responded with a status o"
+   "ok": true,
+   "detail": "[]"
   },
   {
    "name": "7개 폭 × 11쪽 가로 넘침 0",
@@ -52,12 +52,12 @@
   {
    "name": "CLS ≤ 0.02",
    "ok": true,
-   "detail": "{'lcp': 184, 'lcpSize': 800915, 'cls': 0}"
+   "detail": "{'lcp': 152, 'lcpSize': 800915, 'cls': 0.0005302726337448559}"
   },
   {
    "name": "LCP 발생(포스터)",
    "ok": true,
-   "detail": "{'lcp': 184, 'lcpSize': 800915, 'cls': 0}"
+   "detail": "{'lcp': 152, 'lcpSize': 800915, 'cls': 0.0005302726337448559}"
   },
   {
    "name": "히어로 영상 로드·재생(데스크톱)",
@@ -96,8 +96,8 @@
   },
   {
    "name": "모바일 콘솔 오류 0",
-   "ok": false,
-   "detail": "['Failed to load resource: the server responded with a status of 404 ()', 'Failed to load resource: the server responded with a status of 404 ()']"
+   "ok": true,
+   "detail": "[]"
   },
   {
    "name": "prefers-reduced-motion: 영상 없음(포스터만)",
@@ -142,12 +142,12 @@
   {
    "name": "일정 1장 PNG 저장 (다운로드)",
    "ok": true,
-   "detail": "('ten-flavors-d5-p25.0.15.70.15.10.0.0.0.10-a1.png', 246157)"
+   "detail": "('ten-flavors-d5-p25.0.15.70.15.10.0.0.0.10-a1.png', 252559)"
   },
   {
    "name": "상호작용 중 콘솔 오류 0",
-   "ok": false,
-   "detail": "['Failed to load resource: the server responded with a status of 404 ()', 'Failed to load resource: the server responded with a status of 404 ()']"
+   "ok": true,
+   "detail": "[]"
   },
   {
    "name": "#trip= 공유 링크로 같은 코스 재현",

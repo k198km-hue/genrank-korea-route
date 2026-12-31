@@ -38,7 +38,7 @@
 | 디자인과 만듦새 | 황금비 61.8:38.2 실측(0.6180/0.3820), 1.618:1 영상, 대비 16.18/13.99/5.97, 7개 폭 넘침 0, 터치 44px, 모바일 실화면 README. |
 | 검색 노출 | 354쪽 정적 HTML, 페이지별 title·description·canonical·og:image 351장, sitemap 353 URL, robots, 404, JSON-LD. |
 | GenRank.com 연결 | 모든 장소·질문·카테고리에 `/ko-kr/e|q|c/{slug}` 앵커 + 측정 주 2026-12-27 + methodology 7.3 표기. |
-| 안정성 | API 키 0건(`grk_` grep 0), 빌드 타임만 호출·주간 캐시, 영상 폴백 3종(reduced-motion·saveData·onerror), 빈 결과·오류 문구, pytest 23·QA 31/31. |
+| 안정성 | API 키 0건(`grk_` grep 0), 빌드 타임만 호출·주간 캐시, 영상 폴백 3종(reduced-motion·saveData·onerror), 빈 결과·오류 문구, pytest 26·QA 31/31. |
 
 ## 4. 시연 영상 (53.7초) 장면표
 
