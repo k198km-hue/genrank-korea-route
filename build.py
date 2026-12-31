@@ -434,7 +434,8 @@ class Site:
     def make_og_hero(self):
         """홈 공유 그림: 히어로 영상 첫 프레임 + 제목."""
         W, H = 1200, 630
-        src = ROOT / "scratch" / "hero_loop" / "f_000.png"
+        # 포스터(assets/hero-poster.webp)는 커밋된 파일 — CI 에서도 같은 그림을 쓴다
+        src = ROOT / "assets" / "hero-poster.webp"
         im = Image.open(src).convert("RGB")
         # 1200x630 크롭 (가운데)
         sw, sh = im.size
