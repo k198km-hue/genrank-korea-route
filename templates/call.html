@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page page--call">
+  <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.call_card_link }} › {{ card.name }}</p>
+  <p class="kicker">{{ ui.call_k }} · {{ ui.call_kind[mode] }}</p>
+  <h1 class="page__h">{{ card.name }}</h1>
+  {% if mode == 'village' %}
+  <p class="statline">{{ card.sido }} {{ card.sigungu }} · {{ ui.village_tag }} · {{ ui.anchor }} {{ card.anchor_name }} {{ ui.within }} {{ card.distance_km }} km</p>
+  <p class="lede lede--ink">{{ ui.village_program }}: {{ card.program }}</p>
+  <p class="cta-row">
+    <a class="btn btn--accent btn--big" href="tel:{{ card.phone_tel }}">{{ card.phone }}</a>
+    {% if card.homepage %}<a class="btn" href="{{ card.homepage }}" target="_blank" rel="noopener">{{ ui.homepage }} ↗</a>{% endif %}
+  </p>
+  <p class="honest">{{ ui.village_source_note }} ({{ ui.reference_date }} {{ card.reference_date }})</p>
+  {% else %}
+  <p class="statline">{{ card.sido }} {{ card.sigungu }} · {{ ui.theme_word }} {{ card.theme.name }}</p>
+  {% endif %}
+
+  <section class="speak-cards" aria-label="{{ ui.speak_label }}">
+    {% for c in cards %}
+    <div class="speakcard">
+      <p class="speakcard__label">{{ c.label }}</p>
+      <p class="speakcard__ko" lang="ko">{{ c.ko }}</p>
+      <p class="speakcard__rom">{{ c.rom }}</p>
+      <p class="speakcard__en">{{ c.en }}</p>
+      <p class="speakcard__acts">
+        <button type="button" class="btn btn--accent btn--big js-speak" data-speak="{{ c.ko }}">{{ ui.listen }}</button>
+        <button type="button" class="btn btn--big js-copy" data-copy="{{ c.ko }}">{{ ui.copy_btn }}</button>
+      </p>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="k1330" id="k1330">
+    <h2 class="sec-h">{{ ui.k1330_h }}</h2>
+    <p class="lede lede--ink">{{ ui.k1330_p }}</p>
+    <p class="cta-row">
+      <a class="btn btn--accent btn--big" href="tel:1330">{{ ui.k1330 }}</a>
+      <a class="btn btn--big" href="tel:+8221330">+82-2-1330</a>
+    </p>
+    <p class="honest">{{ ui.k1330_honest }}</p>
+  </section>
+
+  <p class="honest">{{ ui.call_honest }}</p>
+  <p class="cta-row"><a class="btn btn--ghost" href="{{ back_href }}">← {{ ui.back }}</a></p>
+</article>
+{% endblock %}
+{% block scripts %}
+<script src="{{ root }}assets/app.js" defer></script>
+{% endblock %}

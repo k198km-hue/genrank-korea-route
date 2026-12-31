@@ -1,0 +1,29 @@
+{% for day in course_days %}
+<section class="day" data-day="{{ day.day }}">
+  <h3 class="day__h"><span class="day__n">{{ ui.day_n }} {{ day.day }}</span><span class="day__themes">{% for t in day.themes %}<span class="tbadge tbadge--{{ t.key }}">{{ t.name }}</span>{% endfor %}</span></h3>
+  <ol class="stops">
+    {% for st in day.stops %}
+    <li class="stop" data-place="{{ st.place.id }}" data-theme="{{ st.theme.id }}">
+      <p class="stop__top"><span class="stop__theme">{{ st.theme.name }}</span>{% if st.place.unanimous %}<span class="badge badge--u">{{ ui.unanimous_badge }}</span>{% endif %}{% if st.dist_km is not none %}<span class="stop__dist">{{ ui.dist_from_prev }} {{ st.dist_km }} km</span>{% endif %}</p>
+      <h4 class="stop__name"><a href="{{ root }}{{ lang_prefix }}place/{{ st.place.slug }}/">{{ st.place.name }}</a>{% if st.place.name_en %}<span class="stop__en">{{ st.place.name_en }}</span>{% endif %}</h4>
+      <p class="stop__ev">{% if lang == 'ko' %}{{ ui.evidence_k }} {{ st.hit.answers }}/{{ st.hit.of }}{{ ui.evidence_k2 }} · {{ ui.evidence_q }} {{ st.hit.questions }}/{{ st.hit.questions_of }} · {{ st.hit.pct }}%{% else %}Named in {{ st.hit.answers }} of {{ st.hit.of }} AI answers ({{ st.hit.questions }} of {{ st.hit.questions_of }} questions, {{ st.hit.pct }}%){% endif %} · <a href="{{ st.place.genrank_url }}" target="_blank" rel="noopener">GenRank.com ↗</a> · {{ ui.week_short }} {{ week_start }}</p>
+      {% if st.place.quote %}<p class="stop__quote">“{{ st.place.quote[:120] }}{% if st.place.quote|length > 120 %}…{% endif %}” <span class="stop__qm">— {{ st.quote_model_short }}</span></p>{% endif %}
+      <p class="stop__acts">
+        <a class="chip-link" href="https://map.kakao.com/?q={{ st.place.name|urlencode }}" target="_blank" rel="noopener">카카오맵</a>
+        <a class="chip-link" href="https://map.naver.com/p/search/{{ st.place.name|urlencode }}" target="_blank" rel="noopener">네이버지도</a>
+        <a class="chip-link" href="https://www.google.com/maps/search/?api=1&query={{ st.place.name|urlencode }}" target="_blank" rel="noopener">Google Maps</a>
+        <a class="chip-link chip-link--accent" href="{{ root }}{{ lang_prefix }}call/{{ st.place.slug }}/">{{ ui.call_card_link }}</a>
+      </p>
+      {% if st.village %}
+      <div class="vmini">
+        <p class="vmini__tag">{{ ui.village_tag }} · {{ st.village.distance_km }} km · {{ ui.village_public }}</p>
+        <p class="vmini__name">{{ st.village.name }} <span>{{ st.village.sido }} {{ st.village.sigungu }}</span></p>
+        <p class="vmini__prog">{{ st.village.program[:64] }}{% if st.village.program|length > 64 %}…{% endif %}</p>
+        <p class="vmini__acts"><a class="btn btn--accent" href="tel:{{ st.village.phone_tel }}">{{ st.village.phone }}</a> <a class="btn" href="{{ root }}{{ lang_prefix }}call/{{ st.village.id }}/">{{ ui.open_call_card }}</a></p>
+      </div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endfor %}

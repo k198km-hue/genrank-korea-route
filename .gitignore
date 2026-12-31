@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+scratch/
+dist/
+assets/hero_src.png
+assets/hero_src.mp4
+scratch/
+data/raw/_questions_by_cat.json
+data/raw/_rankings_by_cat.json
+data/raw/_theme_questions.json

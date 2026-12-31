@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page">
+  <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.nav_themes }} › <a href="{{ root }}{{ lang_prefix }}theme/{{ theme.id }}/">{{ theme.name }}</a> › {{ place.name }}</p>
+  <p class="kicker">{{ ui.place_k }}</p>
+  <h1 class="page__h">{{ place.name }}{% if place.name_en %} <span class="page__en">{{ place.name_en }}</span>{% endif %}</h1>
+
+  <p class="statline">{% if place.rank %}{{ category_name }} {{ ui.rank_word }} {{ place.rank }}{% endif %}
+  {% if lang == 'ko' %}{{ ui.evidence_k }} {{ hit.answers }}/{{ hit.of }}{{ ui.evidence_k2 }} · {{ ui.evidence_q }} {{ hit.questions }}/{{ hit.questions_of }} · {{ hit.pct }}%{% else %}{{ hit.answers }}/{{ hit.of }} AI answers · {{ hit.questions }}/{{ hit.questions_of }} questions · {{ hit.pct }}%{% endif %}</p>
+  {% if place.unanimous %}<p class="note note--warn">{{ ui.unanimous_note }}</p>{% endif %}
+
+  <p class="quote">“{{ place.quote }}” <span class="quote__src">— {{ place.quote_model_short }} · <a href="{{ root }}{{ lang_prefix }}question/{{ place.hits[0].q }}/">{{ ui.answer_from }}</a></span></p>
+
+  <div class="acts-row">
+    <a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}call/{{ place.slug }}/">{{ ui.call_card_link }}</a>
+    <a class="btn" href="https://map.kakao.com/?q={{ place.name|urlencode }}" target="_blank" rel="noopener">카카오맵</a>
+    <a class="btn" href="https://map.naver.com/p/search/{{ place.name|urlencode }}" target="_blank" rel="noopener">네이버지도</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query={{ place.name|urlencode }}" target="_blank" rel="noopener">Google Maps</a>
+    <a class="btn btn--ghost" href="{{ place.genrank_url }}" target="_blank" rel="noopener">GenRank.com ↗</a>
+  </div>
+
+  <h2 class="sec-h">{{ ui.place_evidence_h }}</h2>
+  <table class="ledger">
+    <thead><tr><th scope="col">{{ ui.th_question }}</th><th scope="col">{{ ui.th_answers }}</th><th scope="col">{{ ui.th_week }}</th><th scope="col">{{ ui.th_source }}</th></tr></thead>
+    <tbody>
+    {% for h in place.hits %}
+      <tr>
+        <td><a href="{{ root }}{{ lang_prefix }}question/{{ h.q }}/">{{ h.text }}</a></td>
+        <td>{{ h.answers }} / {{ h.of }}</td>
+        <td>{{ h.week }}{% if not h.this_week %} <span class="badge">{{ ui.old_week }}</span>{% endif %}</td>
+        <td><a href="{{ qurl(h.q) }}" target="_blank" rel="noopener">GenRank.com ↗</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  {% if villages %}
+  <h2 class="sec-h">{{ ui.place_villages_h }}</h2>
+  <p class="sec-sub">{{ ui.place_villages_sub }}</p>
+  <div class="vlist">
+    {% for v in villages %}
+    <div class="vmini vmini--big">
+      <p class="vmini__tag">{{ ui.village_public }} · {{ v.distance_km }} km</p>
+      <p class="vmini__name">{{ v.name }} <span>{{ v.sido }} {{ v.sigungu }}</span></p>
+      <p class="vmini__prog">{{ v.program[:90] }}{% if v.program|length > 90 %}…{% endif %}</p>
+      <p class="vmini__acts"><a class="btn btn--accent" href="tel:{{ v.phone_tel }}">{{ v.phone }}</a> <a class="btn" href="{{ root }}{{ lang_prefix }}call/{{ v.id }}/">{{ ui.open_call_card }}</a>{% if v.homepage %} <a class="btn btn--ghost" href="{{ v.homepage }}" target="_blank" rel="noopener">홈페이지 ↗</a>{% endif %}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <h2 class="sec-h">{{ ui.place_where_h }}</h2>
+  <p class="where">{{ place.display_name }}</p>
+  <p class="honest">{{ ui.place_geo_note }}</p>
+  <p class="honest">{{ ui.place_honest }}</p>
+  <p class="cta-row"><a class="btn" href="{{ root }}{{ lang_prefix }}theme/{{ theme.id }}/">{{ ui.back_to_theme }} {{ theme.name }}</a> <a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}#course">{{ ui.use_theme }}</a></p>
+</article>
+{% endblock %}

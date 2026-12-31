@@ -1,0 +1,79 @@
+{
+ "makgeolli": [
+  {
+   "id": "e871c0d7-2040-4f81-b62d-9a6c32cc2ac6",
+   "name": "복순도가 손막걸리",
+   "answers": 12
+  },
+  {
+   "id": "ccb7a2df-e594-4378-8864-5d6999f64ce1",
+   "name": "느린마을 막걸리",
+   "answers": 6
+  },
+  {
+   "id": "c04f98da-7a78-469d-8de7-bf5cc4ce4773",
+   "name": "송명섭 막걸리",
+   "answers": 6
+  },
+  {
+   "id": "bc399aa5-c1e8-40fa-86f8-4d26968bcb5d",
+   "name": "서울 장수 생막걸리",
+   "answers": 5
+  },
+  {
+   "id": "cda80065-17bf-4933-8c6d-42654cc822f1",
+   "name": "지평 생막걸리",
+   "answers": 5
+  },
+  {
+   "id": "134b5578-f564-4bd8-8a7d-f99fbf2f6104",
+   "name": "해창 막걸리 (9도)",
+   "answers": 5
+  },
+  {
+   "id": "f1f51b80-d3e5-4e43-8247-3fb1769509f9",
+   "name": "국순당 생막걸리",
+   "answers": 3
+  },
+  {
+   "id": "545a06c2-8642-4fa0-8473-8e3d449b7219",
+   "name": "복순도가 빨간쌀 막걸리",
+   "answers": 3
+  },
+  {
+   "id": "cd0c5964-352b-4923-addc-bc653c580276",
+   "name": "선호 생막걸리",
+   "answers": 3
+  },
+  {
+   "id": "96e2100d-b9e0-426a-a463-9ea25a02b255",
+   "name": "오희",
+   "answers": 3
+  },
+  {
+   "id": "c9d1534a-70bf-48d2-a522-32a5e5eb04dd",
+   "name": "글림 Gleem",
+   "answers": 2
+  },
+  {
+   "id": "d72db2b7-37c6-45c4-ba75-5232493660ea",
+   "name": "만덕7 제주 생막걸리",
+   "answers": 2
+  },
+  {
+   "id": "dadb7d0f-3b71-4cad-8976-5d2365f52cb0",
+   "name": "문배술 헤리티지 세트",
+   "answers": 2
+  },
+  {
+   "id": "2b9add34-a1d1-44c1-bfea-b3622b481152",
+   "name": "오매락퍽 선물 세트",
+   "answers": 2
+  },
+  {
+   "id": "773b58e1-11f6-42be-b289-ae74c8e4f007",
+   "name": "오희 스파클링 막걸리",
+   "answers": 2
+  }
+ ]
+}

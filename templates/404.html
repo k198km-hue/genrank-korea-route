@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page">
+  <p class="kicker">404</p>
+  <h1 class="page__h">{{ ui.notfound_h }}</h1>
+  <p class="lede lede--ink">{{ ui.notfound_p }}</p>
+  <p class="cta-row"><a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> <a class="btn" href="{{ root }}{{ lang_prefix }}#themes">{{ ui.nav_themes }}</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,353 @@
+[
+ {
+  "id": 1,
+  "key": "korean",
+  "name_ko": "가장 한국적인 여행지",
+  "name_en": "Most Korean",
+  "desc_ko": "궁궐·유네스코 유산·한옥마을·전통시장·박물관 — AI 6곳이 '한국에서 가장 한국적인 곳'으로 꼽은 곳",
+  "desc_en": "Palaces, UNESCO sites, hanok villages, traditional markets and museums — what six AI models name as the most Korean places",
+  "status": "full",
+  "placeable": true,
+  "note_ko": "",
+  "note_en": "",
+  "categories": [
+   "places-travel-unesco",
+   "places-travel-attractions",
+   "places-cultural",
+   "places-shopping"
+  ],
+  "questions": [
+   "travel-unesco-best-general",
+   "unesco-world-heritage-sites-visit-ko",
+   "travel-attractions-best-general",
+   "landmarks-must-see-travelers-ko",
+   "cultural-best-general-8",
+   "shopping-best-general-4",
+   "cultural-landmarks-must-see-destinations-ko",
+   "heritage-sites-culturally-significant-ko",
+   "travel-unesco-best-general-2"
+  ],
+  "answers": 51,
+  "places": [
+   "eeed9687-8dec-4691-80a3-43decf81d1bc",
+   "89ca9295-39b0-4c97-8518-18ae0c0324a9",
+   "7b10d5a3-933b-498a-a9b5-72bc72e9332f",
+   "6b24e944-ffbc-4b05-906d-be536a14bf26",
+   "d66ad6b6-6d41-439a-b7b1-51f777ca824f",
+   "fb8762fc-b751-407a-a16b-59402d6f5185",
+   "0e25838f-cf7d-4a20-ba8f-0267849e37d3",
+   "e1bc2ce2-b4a4-4b6d-ae4e-28647c06b063",
+   "4a83ff6c-8b5b-4d8b-a32c-4c2da665d4bc"
+  ]
+ },
+ {
+  "id": 2,
+  "key": "future",
+  "name_ko": "미래지향 여행지",
+  "name_en": "Future-facing",
+  "desc_ko": "미래지향 여행지",
+  "desc_en": "Future-facing destinations",
+  "status": "none",
+  "placeable": false,
+  "note_ko": "GenRank.com 카테고리 657개와 질문 목록 어디에도 '미래지향 여행지'를 묻는 질문이 없습니다. 근거가 없어 이 테마로는 일정을 만들지 않습니다.",
+  "note_en": "None of GenRank.com's 657 categories has a question about a 'future-facing destination'. With no evidence, this theme is not used to build an itinerary.",
+  "categories": [],
+  "questions": [],
+  "answers": 0,
+  "places": []
+ },
+ {
+  "id": 3,
+  "key": "hiking",
+  "name_ko": "등산하기 좋은 여행지",
+  "name_en": "Hiking",
+  "desc_ko": "등산·트레킹·국립공원 — AI 6곳이 꼽은 산과 등산로",
+  "desc_en": "Mountains, trails and national parks that six AI models recommend for a hike",
+  "status": "full",
+  "placeable": true,
+  "note_ko": "",
+  "note_en": "",
+  "categories": [
+   "places-travel-mountains",
+   "places-travel-parks"
+  ],
+  "questions": [
+   "mountains-hiking-ko",
+   "mountain-trails-beginners-ko",
+   "hiking-destinations-breathtaking-ko",
+   "travel-mountains-best-general",
+   "travel-mountains-best-general-2",
+   "national-parks-visit-ko",
+   "national-parks-have-stunning-scenery-ko",
+   "national-parks-for-autumn-leaves",
+   "national-parks-for-beginner-hikers"
+  ],
+  "answers": 39,
+  "places": [
+   "27150239-4fa9-4c1c-a078-3fa3b6048f1b",
+   "2ee93fb2-3f8d-43f4-8c45-ad7a2f8c345c",
+   "bbaac6e1-7881-4f80-9f2c-331036eefe53",
+   "fc2f45e1-798d-40e0-9be5-d238921017ae",
+   "588e5ac1-4ddb-4bbe-989c-cab3c1626932",
+   "43d27af0-762b-4705-a0b5-559467f8c01d",
+   "3a31c0df-211e-4d2c-8415-dcdd08e37afb",
+   "4f01fc6b-e707-43b7-9269-bdc22f858827",
+   "b6220813-4281-40be-9317-4db532d179e9"
+  ]
+ },
+ {
+  "id": 4,
+  "key": "food",
+  "name_ko": "맛집탐방 여행지",
+  "name_en": "Food & Dining",
+  "desc_ko": "한식당·일부러 찾아갈 맛집·빵집까지 — AI 6곳이 꼽은 식당과 카페",
+  "desc_en": "Korean restaurants, destinations worth a detour, and bakeries picked by six AI models",
+  "status": "full",
+  "placeable": true,
+  "note_ko": "",
+  "note_en": "",
+  "categories": [
+   "places-dining",
+   "places-dining-korean",
+   "places-cafes"
+  ],
+  "questions": [
+   "korean-dining-foreign-guests",
+   "restaurants-worth-traveling-ko",
+   "dining-best-general-2",
+   "korean-dining-gukbap",
+   "dining-best-company-dinner",
+   "casual-restaurants-everyday-dining-ko",
+   "dining-best-general",
+   "dining-best-omakase",
+   "dining-best-buffet",
+   "dining-best-company-dinner-2",
+   "dining-best-corkage-free",
+   "cafes-best-general-6",
+   "cafes-best-general-4",
+   "cafes-best-general-3",
+   "cafes-best-general-7"
+  ],
+  "answers": 91,
+  "places": [
+   "45937973-f260-4a7a-b7d1-287e498fe98a",
+   "e23f27b2-4737-48aa-b727-7deb5754cd9e",
+   "58fd63fd-22c5-4e99-8019-51cd81e43c27",
+   "3d8f9016-55c6-4b6b-a656-b9d38c60e3fa",
+   "6ea566d0-b073-4ee8-89e1-de64f2b038d9",
+   "d4e934e2-ef7c-49e9-ae0b-22a563c49227",
+   "a2bcc64d-91cd-4757-b581-96466ce7ff1c",
+   "2121b4f6-b44a-4e37-8a86-cf9256be49a0",
+   "872142b4-2f41-487d-bdc1-352c96a54589"
+  ]
+ },
+ {
+  "id": 5,
+  "key": "experience",
+  "name_ko": "한국체험 여행지",
+  "name_en": "Korean Experience",
+  "desc_ko": "찜질방·온천·미술관·한옥 숙소 — 해 보고, 들어가 보고, 묵어 보는 한국",
+  "desc_en": "Jjimjilbangs, hot springs, art museums and hanok stays — Korea you do, soak in and sleep in",
+  "status": "partial",
+  "placeable": true,
+  "note_ko": "",
+  "note_en": "",
+  "categories": [
+   "places-bathhouses",
+   "places-cultural",
+   "places-accommodations"
+  ],
+  "questions": [
+   "famous-jjimjilbang-saunas",
+   "hot-springs-good-water",
+   "open-air-hot-spring-baths",
+   "hot-spring-water-parks-kids",
+   "accommodations-best-hanok-stay",
+   "cultural-best-general-9"
+  ],
+  "answers": 36,
+  "places": [
+   "ad0a2bc5-da74-43c7-bbf1-7bddd1f325ec",
+   "00440173-5c63-4216-b076-f5574e37d130",
+   "8b2eb074-c88f-4b4b-963e-38ff49564d9e",
+   "c0d772f3-37cf-4172-bb24-e8cb7527a537",
+   "7fa017a3-0c6a-4a3e-be66-420a23c66d1f",
+   "fbe72bce-2a66-4116-9494-e1e26c0270d5",
+   "7684fc0d-df3f-4af8-8f83-f505aa7f233b",
+   "fc9431df-916e-4ff4-8239-37287443b97c",
+   "eeed9687-8dec-4691-80a3-43decf81d1bc"
+  ]
+ },
+ {
+  "id": 6,
+  "key": "farm",
+  "name_ko": "시골 농어촌 살아보기",
+  "name_en": "Rural Korea",
+  "desc_ko": "한적한 해변·섬·캠핑장 옆의 진짜 농어촌체험휴양마을 — 공공데이터의 실제 전화번호로 예약",
+  "desc_en": "Real rural experience villages next to quiet beaches, islands and campsites — with phone numbers from official Korean public data",
+  "status": "public",
+  "placeable": true,
+  "note_ko": "GenRank.com 에는 '농어촌체험' 질문이 없습니다. 대신 한적한 해변·섬·캠핑장 답변을 앵커로 삼고, 반경 30km 안의 농어촌체험휴양마을을 공공데이터포털 「전국농어촌체험휴양마을표준데이터」에서 붙였습니다.",
+  "note_en": "GenRank.com has no rural-experience question. Its quiet-beach, island and campsite answers are the anchors; rural experience villages within 30 km come from the official Public Data Portal dataset.",
+  "categories": [
+   "places-travel-beaches",
+   "places-travel-islands",
+   "places-campsites"
+  ],
+  "questions": [
+   "travel-beaches-best-general",
+   "travel-beaches-best-general-2",
+   "travel-islands-best-general",
+   "travel-islands-best-general-2",
+   "campsites-best-general",
+   "campsites-best-general-3",
+   "islands-relaxing-getaway-ko"
+  ],
+  "answers": 42,
+  "places": [
+   "4af23cb0-a853-4a50-b299-4e7ff6eca430",
+   "3ac3ce7a-c3e8-4344-9567-30ee1b39bea9",
+   "d8eb599f-0c96-4782-8f5c-ad489b1ace8b",
+   "5340a79a-c5a4-4cdd-a40a-a876842ae622",
+   "daef7f1d-43ea-4cef-a589-9a76ff81bfcd",
+   "fa3eb4d7-1552-4c99-89d8-112d3ef04356",
+   "291ed9a1-76be-4f8f-bcfe-4ad5faf09faf",
+   "d0f8720d-0300-4717-b9da-104f4ab8afdb",
+   "41aa69cd-0cbd-4655-bcec-604f29ab18ba"
+  ]
+ },
+ {
+  "id": 7,
+  "key": "drink",
+  "name_ko": "술마시기 좋은 여행지",
+  "name_en": "Drinks",
+  "desc_ko": "전통주·막걸리",
+  "desc_en": "Traditional liquor and makgeolli",
+  "status": "products",
+  "placeable": false,
+  "note_ko": "GenRank.com 에는 '술 마시기 좋은 장소' 질문이 없습니다. 전통주·막걸리 '제품' 질문 4개의 답만 있으므로 이 테마로는 일정 장소를 만들지 않고, 테마 페이지에 전통주 제품 목록만 따로 보여 줍니다.",
+  "note_en": "GenRank.com has no 'where to drink' place question — only four questions about traditional liquor products. This theme is not used for itinerary stops; its page lists the liquor products separately.",
+  "categories": [
+   "products-food-makgeolli"
+  ],
+  "questions": [
+   "food-makgeolli-best-general",
+   "food-makgeolli-best-general-2",
+   "food-makgeolli-best-general-3",
+   "food-makgeolli-best-general-4"
+  ],
+  "answers": 24,
+  "places": []
+ },
+ {
+  "id": 8,
+  "key": "date",
+  "name_ko": "데이트하기 좋은 여행지",
+  "name_en": "Date Night",
+  "desc_ko": "야경 명소·데이트 레스토랑·커플 풀빌라",
+  "desc_en": "Night views, date restaurants and pool villas for couples",
+  "status": "partial",
+  "placeable": true,
+  "note_ko": "",
+  "note_en": "",
+  "categories": [
+   "places-travel-attractions",
+   "places-dining",
+   "places-accommodations"
+  ],
+  "questions": [
+   "travel-attractions-best-general-4",
+   "travel-attractions-best-general-3",
+   "dining-best-date-dining",
+   "accommodations-best-pool-villa"
+  ],
+  "answers": 24,
+  "places": [
+   "aba69857-9d44-4e00-bfaf-ca7798e63a50",
+   "eff253fb-28cd-4c22-8bb1-2162b92d28ae",
+   "bdbd5833-09c8-486d-94d5-c20a6133b151",
+   "d8550a5f-a1f7-4e33-b2ee-306488373e65",
+   "0dddfc2a-92be-4352-82ed-62dc29a5ea48",
+   "a286d3b1-6462-4e1b-bc50-c878b3a99508",
+   "6c6d988d-738b-437a-b6c9-d101e40d35ee",
+   "d8eb599f-0c96-4782-8f5c-ad489b1ace8b",
+   "f6287f8e-86a7-402b-a667-f8242ac8961c"
+  ]
+ },
+ {
+  "id": 9,
+  "key": "solo",
+  "name_ko": "혼자 다니기 좋은 여행지",
+  "name_en": "Solo",
+  "desc_ko": "혼자 묵기 좋은 가성비 숙소 — GenRank 에 '혼자' 질문은 없어 숙소 답변만 근거로 씁니다",
+  "desc_en": "Value stays for a solo traveller — GenRank has no 'solo' question, so only the accommodation answers are evidence",
+  "status": "partial",
+  "placeable": true,
+  "note_ko": "GenRank.com 에 '혼자 다니기 좋은 여행지' 질문은 없습니다. '차 없이 뚜벅이로 다니기 좋은 섬' 질문은 이번 주 답변이 0건이었고, 답이 있는 '가성비 좋은 숙소'·'가성비 좋은 비즈니스호텔' 두 질문의 숙소만 근거로 씁니다.",
+  "note_en": "GenRank.com has no 'solo travel' question. The car-free islands question returned no answers this week, so only the two value-stay questions are used as evidence.",
+  "categories": [
+   "places-accommodations"
+  ],
+  "questions": [
+   "islands-to-visit-without-a-car",
+   "accommodations-budget-travelers-ko",
+   "accommodations-best-general"
+  ],
+  "answers": 9,
+  "places": [
+   "137fa97c-10a3-4682-b5db-cbf9b10609fd",
+   "01fedb2e-bbed-4f99-8f6d-7cc5ededf8e4",
+   "6edaef80-720a-40d2-b417-ec042180c680",
+   "e816ff4e-b507-40fe-a491-9f82c8a74fc6",
+   "ebcff81a-40bb-4a79-b9fd-d7d8d31c7d4d",
+   "30d42d34-283f-43a5-9ca9-c958e8fe959d",
+   "d89ec86b-0628-49c0-9e09-9167345e8bff",
+   "8a39e2f7-bbe3-46fb-93c0-2b85763dc9dc",
+   "453157d8-dc6d-44f8-99fb-50faa867aafd"
+  ]
+ },
+ {
+  "id": 10,
+  "key": "together",
+  "name_ko": "함께 다니기 좋은 여행지",
+  "name_en": "Together",
+  "desc_ko": "가족·친구와 함께 — 가족 명소·가족 해변·테마파크·키즈 리조트",
+  "desc_en": "With family and friends — family attractions, family beaches, theme parks and resorts",
+  "status": "partial",
+  "placeable": true,
+  "note_ko": "",
+  "note_en": "",
+  "categories": [
+   "places-travel-attractions",
+   "places-travel-beaches",
+   "places-dining",
+   "places-accommodations",
+   "places-entertainment",
+   "places-campsites"
+  ],
+  "questions": [
+   "attractions-families-ko",
+   "beaches-families-ko",
+   "dining-best-family-gathering",
+   "accommodations-best-family-resort-2",
+   "accommodations-best-family-resort",
+   "entertainment-best-general-14",
+   "entertainment-best-general-10",
+   "educational-attractions-families-ko",
+   "campsites-best-general-2",
+   "entertainment-best-general-13"
+  ],
+  "answers": 60,
+  "places": [
+   "a99c8d3c-0072-4c5b-89d2-20efa2967843",
+   "03042b6b-adf2-4364-8359-21a7c2bc387d",
+   "9029e567-f6ed-4d2d-9d3b-827c7c4f85d4",
+   "cd8cc7dd-f240-4a39-96f0-acbbd888fba0",
+   "87e1558f-192b-459b-bce9-d8d45dd73de4",
+   "083a5c48-319e-4f93-842d-dbc36d3f8041",
+   "0470c8f2-9055-4c83-8dcf-12ff8debfa67",
+   "dcffb5f9-d226-425b-83c8-0a88fc78d647",
+   "87fbda11-6761-462b-9ef9-1eea531ba43a"
+  ]
+ }
+]

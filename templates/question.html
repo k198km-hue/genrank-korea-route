@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page">
+  <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.nav_question }} › {{ q.slug }}</p>
+  <p class="kicker">{{ ui.question_k }} · {{ ui.week }} {{ q.week_start }}{% if not q.this_week %} · {{ ui.old_week }}{% endif %}</p>
+  <h1 class="page__h">{{ q.text }}</h1>
+  <p class="statline">{% if lang == 'ko' %}AI {{ q.answers }}곳의 답변 · {{ ui.themes_word }}:{% else %}AI answers: {{ q.answers }} · Themes:{% endif %}
+    {% for t in q.theme_objs %}<a class="tbadge tbadge--{{ t.key }}" href="{{ root }}{{ lang_prefix }}theme/{{ t.id }}/">{{ t.name }}</a>{% endfor %}</p>
+  <p class="cta-row"><a class="btn btn--ghost" href="{{ q.genrank_url }}" target="_blank" rel="noopener">{{ ui.open_genrank_q }} ↗</a></p>
+
+  <h2 class="sec-h">{{ ui.q_top_h }}</h2>
+  <ol class="plist">
+    {% for e in q.top_entities %}
+    <li class="plist__item">
+      {% if e.slug %}<a href="{{ root }}{{ lang_prefix }}place/{{ e.slug }}/"><span class="plist__n">{{ loop.index }}</span><span class="plist__name">{{ e.name }}</span></a>{% else %}<span class="plist__n">{{ loop.index }}</span><span class="plist__name">{{ e.name }}</span>{% endif %}
+      <span class="plist__w">{{ e.answers }} / {{ q.answers }}</span>
+    </li>
+    {% else %}
+    <li class="plist__item">{{ ui.q_no_answers }}</li>
+    {% endfor %}
+  </ol>
+  <p class="honest">{{ ui.q_honest }}</p>
+  <p class="cta-row"><a class="btn" href="{{ root }}{{ lang_prefix }}#themes">{{ ui.use_theme }}</a></p>
+</article>
+{% endblock %}

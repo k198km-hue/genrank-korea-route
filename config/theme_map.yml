@@ -1,0 +1,267 @@
+# theme_map.yml — 외국인 한국여행 10테마 → GenRank.com 질문·카테고리 매핑 (버전 기록)
+#
+# version 1.0 (2026-12-31): 첫 작성. 질문 slug 는 GenRank API v2
+#   GET /api/v2/categories/{key}/questions 로 2026-12-31 08:1x KST 에 확인한 실제 slug 만 넣었다.
+#   질문별 답변은 GET /api/v2/questions/results?slugs=… (2026-12-27 주, methodology 7.3) 로 받았다.
+#
+# 상태 표기(status) — 정직 표시 원칙:
+#   full     : 그 테마를 직접 묻는 GenRank 질문이 충분하다
+#   partial  : 질문이 몇 개 있으나 테마를 직접 묻지는 않는다
+#   public   : GenRank 에 없는 부분을 공공데이터(농어촌체험휴양마을 표준데이터)로 채운다
+#   products : GenRank 에 '장소' 질문이 없고 '제품(전통주)' 질문만 있다 → 일정 배정 안 함
+#   none     : GenRank 에 대응 질문이 없다 → 일정 배정 안 함
+version: 1.0
+
+measurement:
+  week_start_expected: "2026-12-27"
+  methodology_version: "7.3"
+
+# 테마별 질문 목록 (질문 slug → 테마). 한 질문이 여러 테마에 속할 수 있다.
+themes:
+  - id: 1
+    key: korean
+    name_ko: "가장 한국적인 여행지"
+    name_en: "Most Korean"
+    desc_ko: "궁궐·유네스코 유산·한옥마을·전통시장·박물관 — AI 6곳이 '한국에서 가장 한국적인 곳'으로 꼽은 곳"
+    desc_en: "Palaces, UNESCO sites, hanok villages, traditional markets and museums — what six AI models name as the most Korean places"
+    status: full
+    placeable: true
+    categories: [places-travel-unesco, places-travel-attractions, places-cultural, places-shopping]
+    questions:
+      - travel-unesco-best-general
+      - unesco-world-heritage-sites-visit-ko
+      - travel-attractions-best-general
+      - landmarks-must-see-travelers-ko
+      - cultural-best-general-8
+      - shopping-best-general-4
+      - cultural-landmarks-must-see-destinations-ko
+      - heritage-sites-culturally-significant-ko
+      - travel-unesco-best-general-2
+
+  - id: 2
+    key: future
+    name_ko: "미래지향 여행지"
+    name_en: "Future-facing"
+    desc_ko: "미래지향 여행지"
+    desc_en: "Future-facing destinations"
+    status: none
+    placeable: false
+    categories: []
+    questions: []
+    note_ko: "GenRank.com 카테고리 657개와 질문 목록 어디에도 '미래지향 여행지'를 묻는 질문이 없습니다. 근거가 없어 이 테마로는 일정을 만들지 않습니다."
+    note_en: "None of GenRank.com's 657 categories has a question about a 'future-facing destination'. With no evidence, this theme is not used to build an itinerary."
+
+  - id: 3
+    key: hiking
+    name_ko: "등산하기 좋은 여행지"
+    name_en: "Hiking"
+    desc_ko: "등산·트레킹·국립공원 — AI 6곳이 꼽은 산과 등산로"
+    desc_en: "Mountains, trails and national parks that six AI models recommend for a hike"
+    status: full
+    placeable: true
+    categories: [places-travel-mountains, places-travel-parks]
+    questions:
+      - mountains-hiking-ko
+      - mountain-trails-beginners-ko
+      - hiking-destinations-breathtaking-ko
+      - travel-mountains-best-general
+      - travel-mountains-best-general-2
+      - national-parks-visit-ko
+      - national-parks-have-stunning-scenery-ko
+      - national-parks-for-autumn-leaves
+      - national-parks-for-beginner-hikers
+
+  - id: 4
+    key: food
+    name_ko: "맛집탐방 여행지"
+    name_en: "Food & Dining"
+    desc_ko: "한식당·일부러 찾아갈 맛집·빵집까지 — AI 6곳이 꼽은 식당과 카페"
+    desc_en: "Korean restaurants, destinations worth a detour, and bakeries picked by six AI models"
+    status: full
+    placeable: true
+    categories: [places-dining, places-dining-korean, places-cafes]
+    questions:
+      - korean-dining-foreign-guests
+      - restaurants-worth-traveling-ko
+      - dining-best-general-2
+      - korean-dining-gukbap
+      - dining-best-company-dinner
+      - casual-restaurants-everyday-dining-ko
+      - dining-best-general
+      - dining-best-omakase
+      - dining-best-buffet
+      - dining-best-company-dinner-2
+      - dining-best-corkage-free
+      - cafes-best-general-6
+      - cafes-best-general-4
+      - cafes-best-general-3
+      - cafes-best-general-7
+
+  - id: 5
+    key: experience
+    name_ko: "한국체험 여행지"
+    name_en: "Korean Experience"
+    desc_ko: "찜질방·온천·미술관·한옥 숙소 — 해 보고, 들어가 보고, 묵어 보는 한국"
+    desc_en: "Jjimjilbangs, hot springs, art museums and hanok stays — Korea you do, soak in and sleep in"
+    status: partial
+    placeable: true
+    categories: [places-bathhouses, places-cultural, places-accommodations]
+    questions:
+      - famous-jjimjilbang-saunas
+      - hot-springs-good-water
+      - open-air-hot-spring-baths
+      - hot-spring-water-parks-kids
+      - accommodations-best-hanok-stay
+      - cultural-best-general-9
+
+  - id: 6
+    key: farm
+    name_ko: "시골 농어촌 살아보기"
+    name_en: "Rural Korea"
+    desc_ko: "한적한 해변·섬·캠핑장 옆의 진짜 농어촌체험휴양마을 — 공공데이터의 실제 전화번호로 예약"
+    desc_en: "Real rural experience villages next to quiet beaches, islands and campsites — with phone numbers from official Korean public data"
+    status: public
+    placeable: true
+    categories: [places-travel-beaches, places-travel-islands, places-campsites]
+    questions:
+      - travel-beaches-best-general
+      - travel-beaches-best-general-2
+      - travel-islands-best-general
+      - travel-islands-best-general-2
+      - campsites-best-general
+      - campsites-best-general-3
+      - islands-relaxing-getaway-ko
+    note_ko: "GenRank.com 에는 '농어촌체험' 질문이 없습니다. 대신 한적한 해변·섬·캠핑장 답변을 앵커로 삼고, 반경 30km 안의 농어촌체험휴양마을을 공공데이터포털 「전국농어촌체험휴양마을표준데이터」에서 붙였습니다."
+    note_en: "GenRank.com has no rural-experience question. Its quiet-beach, island and campsite answers are the anchors; rural experience villages within 30 km come from the official Public Data Portal dataset."
+
+  - id: 7
+    key: drink
+    name_ko: "술마시기 좋은 여행지"
+    name_en: "Drinks"
+    desc_ko: "전통주·막걸리"
+    desc_en: "Traditional liquor and makgeolli"
+    status: products
+    placeable: false
+    categories: [products-food-makgeolli]
+    questions:
+      - food-makgeolli-best-general
+      - food-makgeolli-best-general-2
+      - food-makgeolli-best-general-3
+      - food-makgeolli-best-general-4
+    note_ko: "GenRank.com 에는 '술 마시기 좋은 장소' 질문이 없습니다. 전통주·막걸리 '제품' 질문 4개의 답만 있으므로 이 테마로는 일정 장소를 만들지 않고, 테마 페이지에 전통주 제품 목록만 따로 보여 줍니다."
+    note_en: "GenRank.com has no 'where to drink' place question — only four questions about traditional liquor products. This theme is not used for itinerary stops; its page lists the liquor products separately."
+
+  - id: 8
+    key: date
+    name_ko: "데이트하기 좋은 여행지"
+    name_en: "Date Night"
+    desc_ko: "야경 명소·데이트 레스토랑·커플 풀빌라"
+    desc_en: "Night views, date restaurants and pool villas for couples"
+    status: partial
+    placeable: true
+    categories: [places-travel-attractions, places-dining, places-accommodations]
+    questions:
+      - travel-attractions-best-general-4
+      - travel-attractions-best-general-3
+      - dining-best-date-dining
+      - accommodations-best-pool-villa
+
+  - id: 9
+    key: solo
+    name_ko: "혼자 다니기 좋은 여행지"
+    name_en: "Solo"
+    desc_ko: "혼자 묵기 좋은 가성비 숙소 — GenRank 에 '혼자' 질문은 없어 숙소 답변만 근거로 씁니다"
+    desc_en: "Value stays for a solo traveller — GenRank has no 'solo' question, so only the accommodation answers are evidence"
+    status: partial
+    placeable: true
+    categories: [places-accommodations]
+    questions:
+      - islands-to-visit-without-a-car
+      - accommodations-budget-travelers-ko
+      - accommodations-best-general
+    note_ko: "GenRank.com 에 '혼자 다니기 좋은 여행지' 질문은 없습니다. '차 없이 뚜벅이로 다니기 좋은 섬' 질문은 이번 주 답변이 0건이었고, 답이 있는 '가성비 좋은 숙소'·'가성비 좋은 비즈니스호텔' 두 질문의 숙소만 근거로 씁니다."
+    note_en: "GenRank.com has no 'solo travel' question. The car-free islands question returned no answers this week, so only the two value-stay questions are used as evidence."
+
+  - id: 10
+    key: together
+    name_ko: "함께 다니기 좋은 여행지"
+    name_en: "Together"
+    desc_ko: "가족·친구와 함께 — 가족 명소·가족 해변·테마파크·키즈 리조트"
+    desc_en: "With family and friends — family attractions, family beaches, theme parks and resorts"
+    status: partial
+    placeable: true
+    categories: [places-travel-attractions, places-travel-beaches, places-dining, places-accommodations, places-entertainment, places-campsites]
+    questions:
+      - attractions-families-ko
+      - beaches-families-ko
+      - dining-best-family-gathering
+      - accommodations-best-family-resort-2
+      - accommodations-best-family-resort
+      - entertainment-best-general-14
+      - entertainment-best-general-10
+      - educational-attractions-families-ko
+      - campsites-best-general-2
+      - entertainment-best-general-13
+
+# 기본 배분 (첫 화면 무입력 기본 코스: 3일 · 첫 방문)
+default_preset:
+  days: 3
+  pct: {1: 25, 2: 0, 3: 15, 4: 25, 5: 15, 6: 10, 7: 0, 8: 0, 9: 0, 10: 10}
+
+# 장소가 아닌 개체(예약 플랫폼·해외 장소)를 거르는 목록.
+# 해외 장소는 좌표 조회(Nominatim, countrycodes=kr)로도 걸러지지만, 우선 여기서 뺀다.
+exclude_names:
+  - 캐치테이블
+  - 테이블링
+  - 네이버 예약
+  - 에어비앤비
+  - 아고다
+  - trip.com
+  - 호텔스컴바인
+  - 네이버 호텔
+  - 마이리얼트립
+  - 클룩
+  - 야놀자
+  - 투썸
+  - 김밥천국
+  - 도미인
+  - 독채 펜션
+  - 마추픽추
+  - 타지마할
+  - 만리장성
+  - 에펠탑
+  - 요르단 페트라
+  - 로마 콜로세움
+  - 이집트의 피라미드와 스핑크스
+  - 에콰도르 갈라파고스 제도
+  - 세렝게티 국립공원
+  - Ha Long Bay
+  - 앙코르 와트
+  - 자유의 여신상
+  - 토레스 델 파이네 국립공원
+  - 요세미티 국립공원
+  - 옐로스톤 국립공원
+  - 뉴질랜드 밀포드 트랙
+  - 밴프 국립공원
+  - 뚜르 드 몽블랑
+  - 페루 잉카 트레일
+  - 몰디브
+  - 발리
+  - 보라보라
+  - 푸켓
+  - 코 사무이
+  - 길리섬
+  - 팔라완
+  - 인도네시아 길리 트라왕안
+  - 오키나와
+  - 도요코인 신주쿠 가부키초
+  - 슈퍼 호텔 신주쿠 니시구치
+  - 호텔 리브맥스 신주쿠 이스트
+
+# 테마별 후보 상한 (답변 언급 수 상위 N 개체를 후보로 → 좌표 조회 → 상위 M 개 장소 채택)
+candidate_top_n: 16
+places_per_theme: 9
+
+# 농어촌(테마 6): GenRank 앵커 좌표 반경(km) 안의 마을
+village_radius_km: 30
+villages_per_anchor: 3

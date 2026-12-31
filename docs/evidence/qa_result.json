@@ -1,0 +1,163 @@
+{
+ "when": "2026-12-31T09:01:36+09:00",
+ "base": "http://127.0.0.1:33963",
+ "passed": 31,
+ "total": 31,
+ "checks": [
+  {
+   "name": "7개 폭 × 11쪽 콘솔 오류 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "7개 폭 × 11쪽 가로 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "조작 요소 높이 ≥44px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "데스크톱 히어로 왼쪽 61.8% (±1.5%p)",
+   "ok": true,
+   "detail": "{'hw': 1440, 'mw': 889.90625, 'pw': 550.09375, 'mfrac': 0.6179904513888889, 'pfrac': 0.38200954861111114, 'hh': 930.875}"
+  },
+  {
+   "name": "데스크톱 히어로 오른쪽 38.2% (±1.5%p)",
+   "ok": true,
+   "detail": "{'hw': 1440, 'mw': 889.90625, 'pw': 550.09375, 'mfrac': 0.6179904513888889, 'pfrac': 0.38200954861111114, 'hh': 930.875}"
+  },
+  {
+   "name": "제목 대비 ≥12:1 (.hero__title)",
+   "ok": true,
+   "detail": "16.18"
+  },
+  {
+   "name": "본문 대비 ≥7:1 (.hero__panel .lede)",
+   "ok": true,
+   "detail": "13.99"
+  },
+  {
+   "name": "강조 버튼 대비 ≥4.5:1 (.btn--accent)",
+   "ok": true,
+   "detail": "5.97"
+  },
+  {
+   "name": "본문 대비 ≥7:1 (.stop__ev)",
+   "ok": true,
+   "detail": "16.76"
+  },
+  {
+   "name": "CLS ≤ 0.02",
+   "ok": true,
+   "detail": "{'lcp': 124, 'lcpSize': 800915, 'cls': 0.0005302726337448559}"
+  },
+  {
+   "name": "LCP 발생(포스터)",
+   "ok": true,
+   "detail": "{'lcp': 124, 'lcpSize': 800915, 'cls': 0.0005302726337448559}"
+  },
+  {
+   "name": "히어로 영상 로드·재생(데스크톱)",
+   "ok": true,
+   "detail": "{'src': 'http://127.0.0.1:33963/assets/hero.webm', 'paused': False, 'ready': 4, 'disp': 'block'}"
+  },
+  {
+   "name": "데스크톱 첫 화면(900px)에 기간·슬라이더·기본 코스",
+   "ok": true,
+   "detail": "[['days-out', 208.90625, 244.09375, True], ['dials', 307.5, 645.5, True], ['hero-summary', 775.6875, 874.6875, True]]"
+  },
+  {
+   "name": "본문 글자 ≥15px (14.5 미만 0개)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일 히어로 38.2 : 61.8 (영상 밴드 비율)",
+   "ok": true,
+   "detail": "{'hh': 844, 'mh': 322.40625, 'ph': 521.59375, 'mfrac': 0.38199792654028436, 'pfrac': 0.6180020734597157, 'htop': 0, 'summaryBottom': 804.96875, 'daysBottom': 470, 'vh': 844, 'videoSrc': 'http://127.0.0.1:33963/assets/hero-480.webm', 'videoW': 390}"
+  },
+  {
+   "name": "모바일 히어로 100svh 안에 들어옴",
+   "ok": true,
+   "detail": "{'hh': 844, 'mh': 322.40625, 'ph': 521.59375, 'mfrac': 0.38199792654028436, 'pfrac': 0.6180020734597157, 'htop': 0, 'summaryBottom': 804.96875, 'daysBottom': 470, 'vh': 844, 'videoSrc': 'http://127.0.0.1:33963/assets/hero-480.webm', 'videoW': 390}"
+  },
+  {
+   "name": "모바일 첫 화면에 기간 숫자·기본 코스 요약",
+   "ok": true,
+   "detail": "{'hh': 844, 'mh': 322.40625, 'ph': 521.59375, 'mfrac': 0.38199792654028436, 'pfrac': 0.6180020734597157, 'htop': 0, 'summaryBottom': 804.96875, 'daysBottom': 470, 'vh': 844, 'videoSrc': 'http://127.0.0.1:33963/assets/hero-480.webm', 'videoW': 390}"
+  },
+  {
+   "name": "모바일은 480본 영상(작은 파일)",
+   "ok": true,
+   "detail": "http://127.0.0.1:33963/assets/hero-480.webm"
+  },
+  {
+   "name": "모바일 콘솔 오류 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "prefers-reduced-motion: 영상 없음(포스터만)",
+   "ok": true,
+   "detail": "{'src': None, 'disp': 'none', 'poster': 'assets/hero-poster.webp'}"
+  },
+  {
+   "name": "saveData: 영상 미로드",
+   "ok": true,
+   "detail": "{'src': None, 'disp': 'none'}"
+  },
+  {
+   "name": "영상 onerror: poster 폴백",
+   "ok": true,
+   "detail": "{'src': None, 'disp': 'none', 'poster': 'assets/hero-poster.webp', 'posterShown': True}"
+  },
+  {
+   "name": "기간 5일 → 5일 일정으로 즉시 변경",
+   "ok": true,
+   "detail": "(5, '#trip=d5-p25.0.15.25.15.10.0.0.0.10-a0')"
+  },
+  {
+   "name": "취향 % 슬라이더 변경 → 코스·합계·해시 갱신",
+   "ok": true,
+   "detail": "('#trip=d5-p25.0.15.70.15.10.0.0.0.10-a0', '합계 145% → 100%로 환산')"
+  },
+  {
+   "name": "AI 1등 피하기 켬 → 만장일치 장소 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "공유 링크 복사 → 안내 문구",
+   "ok": true,
+   "detail": "공유 링크를 복사했습니다."
+  },
+  {
+   "name": "좋아요 → aria-pressed=true·이 브라우저 목록",
+   "ok": true,
+   "detail": "좋아요한 코스 (이 브라우저에 저장): d5-p25.0.15.70.15.10.0.0.0.10-a1"
+  },
+  {
+   "name": "일정 1장 PNG 저장 (다운로드)",
+   "ok": true,
+   "detail": "('ten-flavors-d5-p25.0.15.70.15.10.0.0.0.10-a1.png', 252559)"
+  },
+  {
+   "name": "상호작용 중 콘솔 오류 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "#trip= 공유 링크로 같은 코스 재현",
+   "ok": true,
+   "detail": "(5, '5')"
+  },
+  {
+   "name": "JS 산식 == Python 산식 (기본·7일·피하기 3케이스)",
+   "ok": true,
+   "detail": "[]"
+  }
+ ]
+}

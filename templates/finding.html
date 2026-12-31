@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page page--finding">
+  <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.nav_finding }}</p>
+  <p class="kicker">{{ ui.finding_k }} · {{ ui.week }} {{ f.week_start }} · methodology {{ f.methodology_version }}</p>
+  <h1 class="page__h">{{ ui.finding_h }}</h1>
+  <p class="lede lede--ink">{{ ui.finding_lede }}</p>
+
+  <div class="bigs" id="finding-numbers">
+    <div class="big"><b>{{ f.questions_this_week }}</b><span>{{ ui.big_q }}</span></div>
+    <div class="big"><b>{{ f.answers_this_week }}</b><span>{{ ui.big_a }}</span></div>
+    <div class="big big--accent"><b>{{ f.terms.interpreter.answers }}</b><span>{{ ui.big_interp }}</span></div>
+    <div class="big big--accent"><b>{{ f.terms.tourist_help_1330.answers }}</b><span>{{ ui.big_1330 }}</span></div>
+    <div class="big"><b>{{ f.terms.english.answers }}</b><span>{{ ui.big_english }}</span></div>
+    <div class="big"><b>{{ f.terms.foreigner.answers }}</b><span>{{ ui.big_foreigner }}</span></div>
+  </div>
+
+  <h2 class="sec-h">{{ ui.finding_how_h }}</h2>
+  <ol class="howto">
+    <li>{{ ui.finding_how_1 }}</li>
+    <li>{{ ui.finding_how_2 }}</li>
+    <li>{{ ui.finding_how_3 }}</li>
+  </ol>
+
+  <h2 class="sec-h">{{ ui.finding_table_h }}</h2>
+  <table class="ledger">
+    <thead><tr><th scope="col">{{ ui.th_term }}</th><th scope="col">{{ ui.th_answer_count }}</th><th scope="col">{{ ui.th_occurrences }}</th></tr></thead>
+    <tbody>
+    {% for t in terms_rows %}
+      <tr><td>{{ t.label }}</td><td>{{ t.answers }}</td><td>{{ t.occurrences }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="honest">{{ ui.finding_table_note }}</p>
+
+  <h2 class="sec-h">{{ ui.finding_examples_h }}</h2>
+  {% for k in ['foreigner', 'english'] %}
+  <h3 class="sub-h">{{ ui.term_labels[k] }}</h3>
+  <ul class="exlist">
+    {% for e in examples[k] %}
+    <li>“{{ e.snippet }}” <span class="exlist__src">— {{ e.model_short }} · <a href="{{ root }}{{ lang_prefix }}question/{{ e.question }}/">{{ e.question_text[:40] }}</a></span></li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+
+  <h2 class="sec-h">{{ ui.finding_honesty_h }}</h2>
+  <ul class="howto">
+    <li>{{ ui.finding_honesty_1 }}</li>
+    <li>{{ ui.finding_honesty_2 }}</li>
+    <li>{{ ui.finding_honesty_3 }}</li>
+    <li>{{ ui.finding_honesty_4 }}</li>
+  </ul>
+
+  <h2 class="sec-h">{{ ui.finding_repro_h }}</h2>
+  <p class="mono">python -m pipeline.fetch --rebuild &amp;&amp; python -m pipeline.snapshot</p>
+  <p class="statline">raw_fingerprint_sha256: <span class="mono">{{ f.raw_fingerprint_sha256 }}</span></p>
+  <p class="statline">raw files: {{ f.raw_files }} / questions {{ f.questions_total }} (this week {{ f.questions_this_week }}, older {{ f.questions_old_week }}, zero {{ f.questions_zero }}) · answers {{ f.answers_total }}</p>
+  <p class="cta-row"><a class="btn" href="{{ root }}{{ lang_prefix }}about/">{{ ui.nav_about }}</a> <a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}#course">{{ ui.use_theme }}</a></p>
+</article>
+{% endblock %}

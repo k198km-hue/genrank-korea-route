@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero" id="hero">
+  <div class="hero__media">
+    <video id="hero-video" class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+      poster="{{ root }}assets/hero-poster.webp" width="1280" height="792"
+      data-webm="{{ root }}assets/hero.webm" data-mp4="{{ root }}assets/hero.mp4"
+      data-webm-480="{{ root }}assets/hero-480.webm" data-mp4-480="{{ root }}assets/hero-480.mp4"></video>
+    <noscript><img src="{{ root }}assets/hero-poster.webp" alt="" width="1280" height="792"></noscript>
+    <div class="hero__top">
+      <a class="brand brand--hero" href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}<span>{{ ui.site_sub }}</span></a>
+      <a class="lang lang--hero" href="{{ alt_lang_href }}" hreflang="{{ 'en' if lang == 'ko' else 'ko' }}" lang="{{ 'en' if lang == 'ko' else 'ko' }}">{{ 'EN' if lang == 'ko' else 'KO' }}</a>
+    </div>
+    <p class="hero__cap">{{ ui.hero_cap }}</p>
+  </div>
+  <div class="hero__panel" id="hero-panel">
+    <p class="kicker">{{ ui.hero_kicker }}</p>
+    <h1 class="hero__title">{{ ui.hero_title|safe }}</h1>
+    <p class="lede">{{ ui.hero_lede }}</p>
+
+    <div class="ctrl ctrl--days">
+      <span class="ctrl__label" id="days-label">{{ ui.days_label }}</span>
+      <div class="stepper" role="group" aria-labelledby="days-label">
+        <button type="button" class="tap" id="days-minus" aria-label="{{ ui.days_minus }}">−</button>
+        <output id="days-out" for="days-range">3</output>
+        <button type="button" class="tap" id="days-plus" aria-label="{{ ui.days_plus }}">+</button>
+      </div>
+      <div class="chips" id="day-chips" role="group" aria-label="{{ ui.days_label }}">
+        <button type="button" class="tap" data-days="1">1</button>
+        <button type="button" class="tap" data-days="2">2</button>
+        <button type="button" class="tap" data-days="3">3</button>
+        <button type="button" class="tap" data-days="5">5</button>
+        <button type="button" class="tap" data-days="7">7</button>
+        <button type="button" class="tap" data-days="14">14</button>
+      </div>
+    </div>
+
+    <details class="dials-wrap" id="dials-wrap" open>
+      <summary>{{ ui.dials_summary }} <span id="dials-total" class="dials-total">100%</span></summary>
+      <div class="dials" id="dials">
+      {% for t in themes %}
+        <label class="dial{% if not t.placeable %} dial--off{% endif %}">
+          <span class="dial__name">{{ t.name }}</span>
+          <input type="range" min="0" max="100" step="5" value="{{ default_pct[t.id] }}" data-theme="{{ t.id }}" id="pct-{{ t.id }}"{% if not t.placeable %} disabled{% endif %} aria-label="{{ t.name }}">
+          <output class="dial__val" for="pct-{{ t.id }}">{{ default_pct[t.id] }}%</output>
+        </label>
+      {% endfor %}
+      </div>
+      <p class="dials-note">{{ ui.dials_note }}</p>
+    </details>
+
+    <label class="avoid" for="avoid-toggle"><input type="checkbox" id="avoid-toggle"><span>{{ ui.avoid_label }}</span></label>
+
+    <div id="hero-summary" class="hero__summary" aria-live="polite">
+      {% for day in course_days %}
+      <p class="hs__day"><span class="hs__n">{{ ui.day_n }} {{ loop.index }}</span>{% for st in day.stops %}<span class="hs__stop">{{ st.place.name }}</span>{% if not loop.last %} <span class="hs__arrow" aria-hidden="true">→</span> {% endif %}{% endfor %}</p>
+      {% endfor %}
+      <p class="hs__meta">{{ ui.default_course_note }}</p>
+    </div>
+    <p class="hero__cta"><a href="#course" class="link-strong">{{ ui.see_full }}</a></p>
+  </div>
+</header>
+
+<section class="banner" id="finding-banner" aria-labelledby="finding-h">
+  <h2 id="finding-h" class="banner__h">{{ ui.banner_title }}</h2>
+  <p class="banner__num">
+    <span class="bn"><b>{{ f.answers_this_week }}</b> {{ ui.bn_answers }}</span>
+    <span class="bn"><b>{{ f.terms.interpreter.answers }}</b> {{ ui.bn_interpreter }}</span>
+    <span class="bn"><b>{{ f.terms.tourist_help_1330.answers }}</b> {{ ui.bn_1330 }}</span>
+    <span class="bn"><b>{{ f.terms.english.answers }}</b> {{ ui.bn_english }}</span>
+  </p>
+  <p class="banner__p">{{ ui.banner_p }}</p>
+  <p><a class="link-strong" href="{{ root }}{{ lang_prefix }}finding/">{{ ui.banner_link }}</a></p>
+</section>
+
+<section class="section" id="course" aria-labelledby="course-h">
+  <h2 id="course-h" class="sec-h">{{ ui.course_h }}</h2>
+  <p class="sec-sub" id="course-sub">{{ ui.course_sub }}</p>
+  <div id="course-out" class="course">
+    {% include "_course_days.html" %}
+  </div>
+  <div class="course-actions">
+    <button type="button" class="btn btn--accent" id="like-btn" aria-pressed="false">{{ ui.like }}</button>
+    <button type="button" class="btn" id="share-btn">{{ ui.share }}</button>
+    <button type="button" class="btn" id="png-btn">{{ ui.png }}</button>
+    <span class="msg" id="action-msg" role="status"></span>
+  </div>
+  <p class="honest">{{ ui.like_honest }}</p>
+  <div id="liked-list" class="liked"></div>
+</section>
+
+<section class="section section--call" id="call-card" aria-labelledby="call-h">
+  <h2 id="call-h" class="sec-h">{{ ui.call_h }}</h2>
+  <p class="sec-sub">{{ ui.call_sub }}</p>
+  {% if featured_village %}
+  <div class="callcard" data-village="{{ featured_village.id }}">
+    <p class="callcard__tag">{{ ui.village_tag }} · {{ featured_village.anchor_name }} {{ ui.within }} {{ featured_village.distance_km }}km</p>
+    <h3 class="callcard__name">{{ featured_village.name }}</h3>
+    <p class="callcard__meta">{{ featured_village.sido }} {{ featured_village.sigungu }} · {{ ui.program }}: {{ featured_village.program[:70] }}{% if featured_village.program|length > 70 %}…{% endif %}</p>
+    <p class="callcard__phone">{{ featured_village.phone }}</p>
+    <div class="callcard__acts">
+      <a class="btn btn--accent btn--big" href="tel:{{ featured_village.phone_tel }}">{{ ui.call_now }}</a>
+      <button type="button" class="btn btn--big js-speak" data-speak="{{ featured_village.speak_ko }}">{{ ui.listen }}</button>
+      <a class="btn btn--big" href="{{ root }}{{ lang_prefix }}call/{{ featured_village.id }}/">{{ ui.open_call_card }}</a>
+    </div>
+    <p class="callcard__script" lang="ko">{{ featured_village.speak_ko }}</p>
+    <p class="callcard__rom">{{ featured_village.speak_rom }}</p>
+    <p class="callcard__en">{{ featured_village.speak_en }}</p>
+    <p class="callcard__1330"><a class="btn btn--ghost" href="tel:1330">{{ ui.k1330 }}</a> <a class="btn btn--ghost" href="tel:+8221330">+82-2-1330</a></p>
+    <p class="honest">{{ ui.call_honest }}</p>
+  </div>
+  {% endif %}
+  <p class="sec-sub">{{ ui.call_1330_note }}</p>
+</section>
+
+<section class="section" id="why" aria-labelledby="why-h">
+  <h2 id="why-h" class="sec-h">{{ ui.why_h }}</h2>
+  <p class="sec-sub">{{ ui.why_sub }}</p>
+  <table class="ledger" id="why-table">
+    <caption class="sr-only">{{ ui.why_h }}</caption>
+    <thead><tr><th scope="col">{{ ui.th_stop }}</th><th scope="col">{{ ui.th_theme }}</th><th scope="col">{{ ui.th_evidence }}</th><th scope="col">{{ ui.th_source }}</th></tr></thead>
+    <tbody id="why-body">
+    {% for row in why_rows %}
+      <tr>
+        <td><a href="{{ root }}{{ lang_prefix }}place/{{ row.slug }}/">{{ row.name }}</a></td>
+        <td>{{ row.theme }}</td>
+        <td>{{ row.evidence }}</td>
+        <td><a href="{{ row.genrank_url }}" rel="noopener" target="_blank">GenRank.com ↗</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="honest">{{ ui.why_honest }}</p>
+</section>
+
+<section class="section" id="themes" aria-labelledby="themes-h">
+  <h2 id="themes-h" class="sec-h">{{ ui.themes_h }}</h2>
+  <ol class="themelist">
+    {% for t in themes %}
+    <li class="themelist__item themelist__item--{{ t.status }}">
+      <a href="{{ root }}{{ lang_prefix }}theme/{{ t.id }}/">
+        <span class="themelist__n">{{ t.id }}</span>
+        <span class="themelist__name">{{ t.name }}</span>
+        <span class="themelist__st">{{ ui.status_label[t.status] }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="planner-data">{{ planner_json|safe }}</script>
+<script src="{{ root }}assets/planner.js" defer></script>
+<script src="{{ root }}assets/app.js" defer></script>
+{% endblock %}

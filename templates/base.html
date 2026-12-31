@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ 'ko' if lang == 'ko' else 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="robots" content="{{ 'noindex, follow' if noindex else 'index, follow' }}">
+<meta property="og:type" content="{{ og_type|default('website') }}">
+<meta property="og:site_name" content="{{ ui.site_name }}">
+<meta property="og:title" content="{{ og_title|default(title) }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ 'ko_KR' if lang == 'ko' else 'en_US' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ og_title|default(title) }}">
+<meta name="twitter:description" content="{{ desc }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<meta name="theme-color" content="#16181B">
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{ root }}assets/fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+{%- if jsonld %}
+<script type="application/ld+json">{{ jsonld|safe }}</script>
+{%- endif %}
+</head>
+<body class="{{ body_class|default('') }}" data-root="{{ root }}" data-lang="{{ lang }}" data-lang-prefix="{{ lang_prefix }}">
+<a class="skip" href="#main">{{ ui.skip }}</a>
+{% if not is_home %}
+<header class="top">
+  <div class="top__in">
+    <a class="brand" href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}<span>{{ ui.site_sub }}</span></a>
+    <nav class="top__nav" aria-label="{{ ui.nav_label }}">
+      <a href="{{ root }}{{ lang_prefix }}#themes">{{ ui.nav_themes }}</a>
+      <a href="{{ root }}{{ lang_prefix }}finding/">{{ ui.nav_finding }}</a>
+      <a href="{{ root }}{{ lang_prefix }}about/">{{ ui.nav_about }}</a>
+    </nav>
+    <a class="lang" href="{{ alt_lang_href }}" hreflang="{{ 'en' if lang == 'ko' else 'ko' }}" lang="{{ 'en' if lang == 'ko' else 'ko' }}">{{ 'EN' if lang == 'ko' else 'KO' }}</a>
+  </div>
+</header>
+{% endif %}
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <p class="foot__src"><strong>{{ ui.src_label }}</strong> {{ ui.src_genrank }}</p>
+    <p>{{ ui.src_more }}</p>
+    <p>{{ ui.foot_limit }}</p>
+    <p>{{ ui.foot_ai }}</p>
+    <p class="foot__meta"><a href="{{ root }}{{ lang_prefix }}about/">{{ ui.nav_about }}</a> · <a href="{{ root }}{{ lang_prefix }}finding/">{{ ui.nav_finding }}</a></p>
+  </div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

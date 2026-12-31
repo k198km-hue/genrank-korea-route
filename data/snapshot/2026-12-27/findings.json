@@ -1,0 +1,388 @@
+{
+ "week_start": "2026-12-27",
+ "week_label": "2026-53",
+ "methodology_version": "7.3",
+ "generated_at": "2026-12-31T08:52:14+09:00",
+ "questions_total": 67,
+ "questions_this_week": 58,
+ "questions_with_answers": 64,
+ "questions_old_week": 6,
+ "questions_zero": 3,
+ "old_week_questions": [
+  {
+   "slug": "accommodations-budget-travelers-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "dining-best-company-dinner-2",
+   "week_start": "2026-10-25",
+   "answers": 8
+  },
+  {
+   "slug": "dining-best-corkage-free",
+   "week_start": "2026-10-25",
+   "answers": 8
+  },
+  {
+   "slug": "heritage-sites-culturally-significant-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "national-parks-visit-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  },
+  {
+   "slug": "restaurants-worth-traveling-ko",
+   "week_start": "2026-09-27",
+   "answers": 3
+  }
+ ],
+ "zero_questions": [
+  {
+   "slug": "islands-to-visit-without-a-car",
+   "text": "차 없이 뚜벅이로 다니기 좋은 섬 어디야?"
+  },
+  {
+   "slug": "national-parks-for-autumn-leaves",
+   "text": "국내 국립공원 중에 단풍 제일 예쁜 데 어디야?"
+  },
+  {
+   "slug": "national-parks-for-beginner-hikers",
+   "text": "등산 초보가 가기 좋은 국립공원 추천해 줘"
+  }
+ ],
+ "answers_total": 376,
+ "answers_this_week": 348,
+ "models_per_question": 6,
+ "this_week": {
+  "questions": 58,
+  "answers_total": 348,
+  "terms": {
+   "foreigner": {
+    "answers": 13,
+    "occurrences": 30
+   },
+   "english": {
+    "answers": 2,
+    "occurrences": 3
+   },
+   "interpreter": {
+    "answers": 0,
+    "occurrences": 0
+   },
+   "korean_lang": {
+    "answers": 1,
+    "occurrences": 1
+   },
+   "reservation": {
+    "answers": 103,
+    "occurrences": 228
+   },
+   "foreign_language": {
+    "answers": 1,
+    "occurrences": 1
+   },
+   "tourist_help_1330": {
+    "answers": 0,
+    "occurrences": 0
+   }
+  },
+  "foreigner_answers": 13,
+  "foreigner_answers_ex_foreign_question": 7,
+  "any_foreign_help_answers": 14,
+  "any_foreign_help_answers_ex_foreign_question": 8,
+  "reservation_answers": 103,
+  "reservation_occurrences": 228,
+  "examples": {
+   "foreigner": [
+    {
+     "question": "cultural-best-general-8",
+     "question_text": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
+     "model": "serpapi/google-ai-overview",
+     "snippet": "남 공주 | 웅진 백제와 무령왕릉 | 무료 | 초등학생 동반 가족 대한민국역사박물관 | 서울 종로 | 한국 근현대사 (19세기~현재) | 무료 | 부모님 동반, 외국인 친구 리움미술관 | 서울 용산 | 고미술 명품 + 현대미술 | 고미술 무료 / 기획전 유료 | 연인, 건축·예술 애호가 국립현대미술관 서울 | 서울 종로 | 동"
+    },
+    {
+     "question": "cultural-landmarks-must-see-destinations-ko",
+     "question_text": "꼭 가봐야 할 문화 명소는?",
+     "model": "serpapi/naver-ai-mode",
+     "snippet": "관 등)를 알려주시면 더 알맞은 곳으로 추천해 드릴게요. [1] 2025–2026 한국관광공사 ‘한국관광 100선’ [2] 2025-2026 한국관광공사 추천, 외국인이 꼭 가봐야 할 한국 도시 여행지 TOP 10 [3] 한국인이 꼭 가봐야할 한국관광 100선 [4] 한국관광 100선, 2025 ~ 2026 경주여행 LIST"
+    },
+    {
+     "question": "dining-best-general",
+     "question_text": "파인다이닝 레스토랑 추천해 줘",
+     "model": "google/gemini-3.5-flash-lite",
+     "snippet": "odern Korean) * 특징: '뉴 코리안 파인 다이닝'의 개척자로 불리는 곳입니다. 친숙한 한식의 재료와 요소를 세련되고 예술적인 양식 기법으로 풀어내어 외국인 친구들이나 부모님과 방문하기에도 좋습니다. 훌륭한 와인 페어링으로도 유명합니다. * 권숙수 (KwonSookSoo) - *미쉐린 2스타* * 스타일: 하이엔드"
+    },
+    {
+     "question": "famous-jjimjilbang-saunas",
+     "question_text": "전국에서 제일 유명한 찜질방 어디야?",
+     "model": "google/gemini-3.5-flash-lite",
+     "snippet": "파묻혀 있는 유일무이한 전통 숯가마 찜질방입니다. 진짜 참숯가마에서 땀을 빼고, 야외 평상에서 숯불에 고구마나 가래떡을 구워 먹는 감성 덕분에 내국인뿐만 아니라 외국인 관광객들에게도 매우 유명합니다. * 양산 통도 참숯가마 / 경기 광주 새광주참숯가마 등 * 특징: 진짜 장작을 때워 만드는 전통 숯가마로, 찜질을 하며 곧바로"
+    },
+    {
+     "question": "famous-jjimjilbang-saunas",
+     "question_text": "전국에서 제일 유명한 찜질방 어디야?",
+     "model": "serpapi/google-ai-overview",
+     "snippet": "| 대표 곳 | 위치 | 특징 | 참고 요금·조건 규모·백화점 스파 | 신세계 센텀시티 스파랜드 | 부산 해운대구 | 대형 백화점 내 온천·테마 찜질룸 구성, 외국인 여행객 인지도 높음 | 기본 시간제 운영(후기 기준 2만 원대 중반 전후, 사전 예매 할인 변동 가능) 럭셔리·리조트형 | 씨메르 | 인천 중구 | 리조트형 스"
+    },
+    {
+     "question": "food-makgeolli-best-general",
+     "question_text": "요즘 인기 있는 막걸리 순위 알려줘",
+     "model": "google/gemini-3.5-flash-lite",
+     "snippet": "가진 천연 탄산 막걸리입니다. 병을 따는 순간 강력한 탄산이 솟구쳐 오르며 뽀글뽀글 올라오는 기포가 특징입니다. 가격대는 조금 있지만 특별한 날 분위기를 내거나 외국인 선물용, 파티용으로 인기가 높습니다. * 3위: 해창 막걸리 (해창 9도, 12도 등) * 특징: 묵직하고 진한 걸쭉함의 끝판왕입니다. 알코올 도수(6도부터 9"
+    },
+    {
+     "question": "korean-dining-foreign-guests",
+     "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+     "model": "anthropic/claude-haiku-5.5",
+     "snippet": "외국인 친구를 데려갈 만한 한식당을 상황별로 골라 봤습니다. 가격은 조사 시점마다 다를 수 있으니 방문 전에 확인하세요. 1. 고기 굽기 체험 (가장 무난한 선택) -"
+    },
+    {
+     "question": "korean-dining-foreign-guests",
+     "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+     "model": "google/gemini-3.5-flash-lite",
+     "snippet": "외국인 친구를 데려갈 때는 ① 한국적인 분위기(인테리어), ② 외국인의 입맛에 너무 맵거나 자극적이지 않은 맛, ③ 대화하기 좋은 깔끔한 환경을 고려하게 되는데요. 친"
+    }
+   ],
+   "english": [
+    {
+     "question": "korean-dining-foreign-guests",
+     "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+     "model": "anthropic/claude-haiku-5.5",
+     "snippet": "국수와 궁합이 잘 맞는 명동교자의 대표 메뉴인 만두는 외국인들도 거부감 없이 먹을 수 있는 음식으로 꾸준한 판매고를 올리며 관광객들의 두터운 지지를 얻고 있다. 영어, 중국어, 일본어 메뉴도 갖춰져 있습니다. - 사찬 (인사동): 사찰음식을 맛볼 수 있는 곳으로, 채식 식단을 원하는 친구에게 좋습니다. Sanchon at 3"
+    },
+    {
+     "question": "korean-dining-foreign-guests",
+     "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+     "model": "serpapi/google-ai-overview",
+     "snippet": ". 캐주얼·분식·주류 페어링 - 명동교자 / 구복만두: 칼국수·만두류는 호불호가 적고 쇼핑 동선과 묶기 편합니다. - 다모토리h (해방촌): 막걸리 바 콘셉트에 영어 메뉴 안내가 언급되는 곳으로, 가볍게 한잔하며 대화하기 좋습니다. 실제 방문 전에는 브레이크타임, 웨이팅 여부, 외국어 메뉴·알레르기(해산물·견과류·매운맛 조절"
+    }
+   ],
+   "interpreter": [],
+   "tourist_help_1330": []
+  }
+ },
+ "overall": {
+  "questions": 67,
+  "answers_total": 376,
+  "terms": {
+   "foreigner": {
+    "answers": 16,
+    "occurrences": 35
+   },
+   "english": {
+    "answers": 2,
+    "occurrences": 3
+   },
+   "interpreter": {
+    "answers": 0,
+    "occurrences": 0
+   },
+   "korean_lang": {
+    "answers": 1,
+    "occurrences": 1
+   },
+   "reservation": {
+    "answers": 116,
+    "occurrences": 278
+   },
+   "foreign_language": {
+    "answers": 1,
+    "occurrences": 1
+   },
+   "tourist_help_1330": {
+    "answers": 0,
+    "occurrences": 0
+   }
+  },
+  "foreigner_answers": 16,
+  "foreigner_answers_ex_foreign_question": 10,
+  "any_foreign_help_answers": 17,
+  "any_foreign_help_answers_ex_foreign_question": 11,
+  "reservation_answers": 116,
+  "reservation_occurrences": 278,
+  "examples": {
+   "foreigner": [
+    {
+     "question": "cultural-best-general-8",
+     "question_text": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
+     "model": "serpapi/google-ai-overview",
+     "snippet": "남 공주 | 웅진 백제와 무령왕릉 | 무료 | 초등학생 동반 가족 대한민국역사박물관 | 서울 종로 | 한국 근현대사 (19세기~현재) | 무료 | 부모님 동반, 외국인 친구 리움미술관 | 서울 용산 | 고미술 명품 + 현대미술 | 고미술 무료 / 기획전 유료 | 연인, 건축·예술 애호가 국립현대미술관 서울 | 서울 종로 | 동"
+    },
+    {
+     "question": "cultural-landmarks-must-see-destinations-ko",
+     "question_text": "꼭 가봐야 할 문화 명소는?",
+     "model": "serpapi/naver-ai-mode",
+     "snippet": "관 등)를 알려주시면 더 알맞은 곳으로 추천해 드릴게요. [1] 2025–2026 한국관광공사 ‘한국관광 100선’ [2] 2025-2026 한국관광공사 추천, 외국인이 꼭 가봐야 할 한국 도시 여행지 TOP 10 [3] 한국인이 꼭 가봐야할 한국관광 100선 [4] 한국관광 100선, 2025 ~ 2026 경주여행 LIST"
+    },
+    {
+     "question": "dining-best-company-dinner-2",
+     "question_text": "거래처 접대하기 좋은 한정식집 추천해 줘",
+     "model": "google/gemini-3.6-flash",
+     "snippet": "필경재 (강남 수서) * 특징: 500년 역사 가문의 고택(전통 한옥)에서 즐기는 최고급 조선 왕조 궁중 음식입니다. * 장점: 넓은 마당과 고풍스러운 분위기로 외국인 거래처나 어르신, 고위 임원 접대에 독보적입니다. * 가격대: 10만 원대 중후반 ~ 20만 원대 이상 * 석파랑 (종로 부암동) * 특징: 흥선대원군의 별장"
+    },
+    {
+     "question": "dining-best-company-dinner-2",
+     "question_text": "거래처 접대하기 좋은 한정식집 추천해 줘",
+     "model": "serpapi/google-ai-mode",
+     "snippet": "중 음식을 현대적으로 재해석한 고급스러운 코스 요리를 선보이는 곳입니다. 감각적인 플레이팅과 고급 육류 요리\\(언양식 불고기 등\\) 중심의 코스가 준비되어 있어 외국인 바이어나 젊은 세대의 비즈니스 미팅에도 인기가 높습니다. - 추천 상황: 깔끔하고 트렌디한 분위기에서 격식을 차리고 싶을 때. [1] 3. 강남/서초 비즈니스"
+    },
+    {
+     "question": "dining-best-company-dinner-2",
+     "question_text": "거래처 접대하기 좋은 한정식집 추천해 줘",
+     "model": "serpapi/google-ai-overview",
+     "snippet": "갖춰져 있습니다. 전통 궁중 요리와 돌솥밥 반상이 푸짐하게 나오며, 주차가 편리해 여의도·금융권 접대 장소로 오랜 기간 사랑받고 있습니다. 3. 초고급 국빈 및 외국인 바이어 접대 - 한국의집 (중구 퇴계로) - 특징: 도심 속 고풍스러운 독채 한옥 별채에서 중요 무형문화재 조희숙 셰프의 고증을 거친 고품격 궁중 음식을 만날"
+    },
+    {
+     "question": "dining-best-general",
+     "question_text": "파인다이닝 레스토랑 추천해 줘",
+     "model": "google/gemini-3.5-flash-lite",
+     "snippet": "odern Korean) * 특징: '뉴 코리안 파인 다이닝'의 개척자로 불리는 곳입니다. 친숙한 한식의 재료와 요소를 세련되고 예술적인 양식 기법으로 풀어내어 외국인 친구들이나 부모님과 방문하기에도 좋습니다. 훌륭한 와인 페어링으로도 유명합니다. * 권숙수 (KwonSookSoo) - *미쉐린 2스타* * 스타일: 하이엔드"
+    },
+    {
+     "question": "famous-jjimjilbang-saunas",
+     "question_text": "전국에서 제일 유명한 찜질방 어디야?",
+     "model": "google/gemini-3.5-flash-lite",
+     "snippet": "파묻혀 있는 유일무이한 전통 숯가마 찜질방입니다. 진짜 참숯가마에서 땀을 빼고, 야외 평상에서 숯불에 고구마나 가래떡을 구워 먹는 감성 덕분에 내국인뿐만 아니라 외국인 관광객들에게도 매우 유명합니다. * 양산 통도 참숯가마 / 경기 광주 새광주참숯가마 등 * 특징: 진짜 장작을 때워 만드는 전통 숯가마로, 찜질을 하며 곧바로"
+    },
+    {
+     "question": "famous-jjimjilbang-saunas",
+     "question_text": "전국에서 제일 유명한 찜질방 어디야?",
+     "model": "serpapi/google-ai-overview",
+     "snippet": "| 대표 곳 | 위치 | 특징 | 참고 요금·조건 규모·백화점 스파 | 신세계 센텀시티 스파랜드 | 부산 해운대구 | 대형 백화점 내 온천·테마 찜질룸 구성, 외국인 여행객 인지도 높음 | 기본 시간제 운영(후기 기준 2만 원대 중반 전후, 사전 예매 할인 변동 가능) 럭셔리·리조트형 | 씨메르 | 인천 중구 | 리조트형 스"
+    }
+   ],
+   "english": [
+    {
+     "question": "korean-dining-foreign-guests",
+     "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+     "model": "anthropic/claude-haiku-5.5",
+     "snippet": "국수와 궁합이 잘 맞는 명동교자의 대표 메뉴인 만두는 외국인들도 거부감 없이 먹을 수 있는 음식으로 꾸준한 판매고를 올리며 관광객들의 두터운 지지를 얻고 있다. 영어, 중국어, 일본어 메뉴도 갖춰져 있습니다. - 사찬 (인사동): 사찰음식을 맛볼 수 있는 곳으로, 채식 식단을 원하는 친구에게 좋습니다. Sanchon at 3"
+    },
+    {
+     "question": "korean-dining-foreign-guests",
+     "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+     "model": "serpapi/google-ai-overview",
+     "snippet": ". 캐주얼·분식·주류 페어링 - 명동교자 / 구복만두: 칼국수·만두류는 호불호가 적고 쇼핑 동선과 묶기 편합니다. - 다모토리h (해방촌): 막걸리 바 콘셉트에 영어 메뉴 안내가 언급되는 곳으로, 가볍게 한잔하며 대화하기 좋습니다. 실제 방문 전에는 브레이크타임, 웨이팅 여부, 외국어 메뉴·알레르기(해산물·견과류·매운맛 조절"
+    }
+   ],
+   "interpreter": [],
+   "tourist_help_1330": []
+  }
+ },
+ "terms": {
+  "foreigner": {
+   "answers": 13,
+   "occurrences": 30
+  },
+  "english": {
+   "answers": 2,
+   "occurrences": 3
+  },
+  "interpreter": {
+   "answers": 0,
+   "occurrences": 0
+  },
+  "korean_lang": {
+   "answers": 1,
+   "occurrences": 1
+  },
+  "reservation": {
+   "answers": 103,
+   "occurrences": 228
+  },
+  "foreign_language": {
+   "answers": 1,
+   "occurrences": 1
+  },
+  "tourist_help_1330": {
+   "answers": 0,
+   "occurrences": 0
+  }
+ },
+ "foreigner_answers": 13,
+ "foreigner_answers_ex_foreign_question": 7,
+ "foreign_question_slug": "korean-dining-foreign-guests",
+ "any_foreign_help_answers": 14,
+ "any_foreign_help_answers_ex_foreign_question": 8,
+ "reservation_answers": 103,
+ "reservation_occurrences": 228,
+ "examples": {
+  "foreigner": [
+   {
+    "question": "cultural-best-general-8",
+    "question_text": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
+    "model": "serpapi/google-ai-overview",
+    "snippet": "남 공주 | 웅진 백제와 무령왕릉 | 무료 | 초등학생 동반 가족 대한민국역사박물관 | 서울 종로 | 한국 근현대사 (19세기~현재) | 무료 | 부모님 동반, 외국인 친구 리움미술관 | 서울 용산 | 고미술 명품 + 현대미술 | 고미술 무료 / 기획전 유료 | 연인, 건축·예술 애호가 국립현대미술관 서울 | 서울 종로 | 동"
+   },
+   {
+    "question": "cultural-landmarks-must-see-destinations-ko",
+    "question_text": "꼭 가봐야 할 문화 명소는?",
+    "model": "serpapi/naver-ai-mode",
+    "snippet": "관 등)를 알려주시면 더 알맞은 곳으로 추천해 드릴게요. [1] 2025–2026 한국관광공사 ‘한국관광 100선’ [2] 2025-2026 한국관광공사 추천, 외국인이 꼭 가봐야 할 한국 도시 여행지 TOP 10 [3] 한국인이 꼭 가봐야할 한국관광 100선 [4] 한국관광 100선, 2025 ~ 2026 경주여행 LIST"
+   },
+   {
+    "question": "dining-best-general",
+    "question_text": "파인다이닝 레스토랑 추천해 줘",
+    "model": "google/gemini-3.5-flash-lite",
+    "snippet": "odern Korean) * 특징: '뉴 코리안 파인 다이닝'의 개척자로 불리는 곳입니다. 친숙한 한식의 재료와 요소를 세련되고 예술적인 양식 기법으로 풀어내어 외국인 친구들이나 부모님과 방문하기에도 좋습니다. 훌륭한 와인 페어링으로도 유명합니다. * 권숙수 (KwonSookSoo) - *미쉐린 2스타* * 스타일: 하이엔드"
+   },
+   {
+    "question": "famous-jjimjilbang-saunas",
+    "question_text": "전국에서 제일 유명한 찜질방 어디야?",
+    "model": "google/gemini-3.5-flash-lite",
+    "snippet": "파묻혀 있는 유일무이한 전통 숯가마 찜질방입니다. 진짜 참숯가마에서 땀을 빼고, 야외 평상에서 숯불에 고구마나 가래떡을 구워 먹는 감성 덕분에 내국인뿐만 아니라 외국인 관광객들에게도 매우 유명합니다. * 양산 통도 참숯가마 / 경기 광주 새광주참숯가마 등 * 특징: 진짜 장작을 때워 만드는 전통 숯가마로, 찜질을 하며 곧바로"
+   },
+   {
+    "question": "famous-jjimjilbang-saunas",
+    "question_text": "전국에서 제일 유명한 찜질방 어디야?",
+    "model": "serpapi/google-ai-overview",
+    "snippet": "| 대표 곳 | 위치 | 특징 | 참고 요금·조건 규모·백화점 스파 | 신세계 센텀시티 스파랜드 | 부산 해운대구 | 대형 백화점 내 온천·테마 찜질룸 구성, 외국인 여행객 인지도 높음 | 기본 시간제 운영(후기 기준 2만 원대 중반 전후, 사전 예매 할인 변동 가능) 럭셔리·리조트형 | 씨메르 | 인천 중구 | 리조트형 스"
+   },
+   {
+    "question": "food-makgeolli-best-general",
+    "question_text": "요즘 인기 있는 막걸리 순위 알려줘",
+    "model": "google/gemini-3.5-flash-lite",
+    "snippet": "가진 천연 탄산 막걸리입니다. 병을 따는 순간 강력한 탄산이 솟구쳐 오르며 뽀글뽀글 올라오는 기포가 특징입니다. 가격대는 조금 있지만 특별한 날 분위기를 내거나 외국인 선물용, 파티용으로 인기가 높습니다. * 3위: 해창 막걸리 (해창 9도, 12도 등) * 특징: 묵직하고 진한 걸쭉함의 끝판왕입니다. 알코올 도수(6도부터 9"
+   },
+   {
+    "question": "korean-dining-foreign-guests",
+    "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+    "model": "anthropic/claude-haiku-5.5",
+    "snippet": "외국인 친구를 데려갈 만한 한식당을 상황별로 골라 봤습니다. 가격은 조사 시점마다 다를 수 있으니 방문 전에 확인하세요. 1. 고기 굽기 체험 (가장 무난한 선택) -"
+   },
+   {
+    "question": "korean-dining-foreign-guests",
+    "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+    "model": "google/gemini-3.5-flash-lite",
+    "snippet": "외국인 친구를 데려갈 때는 ① 한국적인 분위기(인테리어), ② 외국인의 입맛에 너무 맵거나 자극적이지 않은 맛, ③ 대화하기 좋은 깔끔한 환경을 고려하게 되는데요. 친"
+   }
+  ],
+  "english": [
+   {
+    "question": "korean-dining-foreign-guests",
+    "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+    "model": "anthropic/claude-haiku-5.5",
+    "snippet": "국수와 궁합이 잘 맞는 명동교자의 대표 메뉴인 만두는 외국인들도 거부감 없이 먹을 수 있는 음식으로 꾸준한 판매고를 올리며 관광객들의 두터운 지지를 얻고 있다. 영어, 중국어, 일본어 메뉴도 갖춰져 있습니다. - 사찬 (인사동): 사찰음식을 맛볼 수 있는 곳으로, 채식 식단을 원하는 친구에게 좋습니다. Sanchon at 3"
+   },
+   {
+    "question": "korean-dining-foreign-guests",
+    "question_text": "외국인 친구 데려가기 좋은 한식당 추천해 줘",
+    "model": "serpapi/google-ai-overview",
+    "snippet": ". 캐주얼·분식·주류 페어링 - 명동교자 / 구복만두: 칼국수·만두류는 호불호가 적고 쇼핑 동선과 묶기 편합니다. - 다모토리h (해방촌): 막걸리 바 콘셉트에 영어 메뉴 안내가 언급되는 곳으로, 가볍게 한잔하며 대화하기 좋습니다. 실제 방문 전에는 브레이크타임, 웨이팅 여부, 외국어 메뉴·알레르기(해산물·견과류·매운맛 조절"
+   }
+  ],
+  "interpreter": [],
+  "tourist_help_1330": []
+ },
+ "raw_fingerprint_sha256": "234a7f16bb6367bc702851a5c34edd128f0a6cf22ec64b5e07274ebd11b53327",
+ "raw_files": 2,
+ "reproduce": "python -m pipeline.fetch --rebuild && python -m pipeline.snapshot",
+ "raw_file_sha256": {
+  "2ce84ecf5fce21abba5c4a1f5dd2d2410ad6dd58.json": "f522ee8b666fa153ae89efeb11a827a1cfc01160d5be1740b9b85705bdb1acd6",
+  "789b846c119aa9b6bc5539d9044770d790f7d085.json": "4d106b9f4dfeb58f7a0419348f5e75be57e6caf534dc5e5658e73d33fe66d8f6"
+ }
+}

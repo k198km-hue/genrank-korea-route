@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page">
+  <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.nav_category }} › {{ cat.name }}</p>
+  <p class="kicker">{{ ui.category_k }} · {{ ui.week }} {{ week_start }}</p>
+  <h1 class="page__h">{{ cat.name }} <span class="page__en">{{ cat.name_en }}</span></h1>
+  <p class="statline">{{ cat.total }} {{ ui.brands_unit }} · {{ ui.week_label }} {{ week_label }}</p>
+  <p class="cta-row">
+    <a class="btn btn--ghost" href="https://www.genrank.com/ko-kr/c/{{ cat.key }}" target="_blank" rel="noopener">{{ ui.open_genrank_c }} ↗</a>
+    <a class="btn btn--ghost" href="https://www.genrank.com/ko-kr/w/{{ week_label }}/c/{{ cat.key }}" target="_blank" rel="noopener">{{ ui.open_genrank_edition }} ↗</a>
+  </p>
+
+  <h2 class="sec-h">{{ ui.cat_places_h }}</h2>
+  <p class="sec-sub">{{ ui.cat_places_sub }}</p>
+  <table class="ledger">
+    <thead><tr><th scope="col">{{ ui.th_rank }}</th><th scope="col">{{ ui.th_place }}</th><th scope="col">{{ ui.th_themes }}</th><th scope="col">{{ ui.th_source }}</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.rank }}</td>
+        <td><a href="{{ root }}{{ lang_prefix }}place/{{ r.slug }}/">{{ r.name }}</a>{% if r.name_en %} <span class="muted">{{ r.name_en }}</span>{% endif %}</td>
+        <td>{{ r.theme_names }}</td>
+        <td><a href="{{ r.genrank_url }}" target="_blank" rel="noopener">GenRank.com ↗</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4">{{ ui.no_places }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="honest">{{ ui.cat_honest }}</p>
+</article>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page">
+  <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.nav_themes }} › {{ theme.name }}</p>
+  <p class="kicker">{{ ui.theme_n }} {{ theme.id }} · {{ ui.status_label[theme.status] }}</p>
+  <h1 class="page__h">{{ theme.name }}</h1>
+  <p class="lede lede--ink">{{ theme.desc }}</p>
+  {% if theme.note %}<p class="note note--warn">{{ theme.note }}</p>{% endif %}
+
+  <p class="statline">{% if lang == 'ko' %}{{ ui.theme_stat_k }} {{ theme.questions|length }} · {{ ui.theme_ans_k }} {{ theme.answers }}{% else %}{{ theme.questions|length }} questions · {{ theme.answers }} AI answers{% endif %}</p>
+
+  {% if theme.placeable %}
+  <p class="cta-row"><a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}#course">{{ ui.use_theme }}</a></p>
+
+  <h2 class="sec-h">{{ ui.theme_places_h }}</h2>
+  <ol class="plist">
+    {% for p in places %}
+    <li class="plist__item">
+      <a href="{{ root }}{{ lang_prefix }}place/{{ p.slug }}/"><span class="plist__n">{{ loop.index }}</span><span class="plist__name">{{ p.name }}</span>{% if p.name_en %}<span class="plist__en">{{ p.name_en }}</span>{% endif %}</a>
+      <span class="plist__w">{% if lang == 'ko' %}{{ ui.evidence_k }} {{ p.hit.answers }}/{{ p.hit.of }}{{ ui.evidence_k2 }} ({{ p.hit.pct }}%){% else %}{{ p.hit.answers }}/{{ p.hit.of }} answers ({{ p.hit.pct }}%){% endif %}</span>
+      {% if p.place.unanimous %}<span class="badge badge--u">{{ ui.unanimous_badge }}</span>{% endif %}
+      <span class="plist__src"><a href="{{ p.place.genrank_url }}" target="_blank" rel="noopener">GenRank.com ↗</a></span>
+    </li>
+    {% else %}
+    <li class="plist__item">{{ ui.no_places }}</li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  {% if theme.id == 7 and products %}
+  <h2 class="sec-h">{{ ui.products_h }}</h2>
+  <p class="sec-sub">{{ ui.products_sub }}</p>
+  <ol class="plist">
+    {% for x in products %}
+    <li class="plist__item"><span class="plist__n">{{ loop.index }}</span><span class="plist__name">{{ x.name }}</span><span class="plist__w">{{ ui.theme_ans_k }} {{ x.answers }}</span></li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  <h2 class="sec-h">{{ ui.theme_questions_h }}</h2>
+  <ul class="qlist">
+    {% for q in questions %}
+    <li><a href="{{ root }}{{ lang_prefix }}question/{{ q.slug }}/">{{ q.text }}</a> <span class="qlist__meta">{{ q.answers }}{{ ui.answers_unit }} · {{ q.week_start }}{% if not q.this_week %} · {{ ui.old_week }}{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+
+  {% if categories %}
+  <h2 class="sec-h">{{ ui.theme_cats_h }}</h2>
+  <ul class="catlist">
+    {% for c in categories %}<li><a href="{{ root }}category/{{ c.key }}/">{{ c.name }}</a> <span>{{ c.total }} {{ ui.brands_unit }}</span></li>{% endfor %}
+  </ul>
+  {% endif %}
+  <p class="honest">{{ ui.theme_honest }}</p>
+</article>
+{% endblock %}

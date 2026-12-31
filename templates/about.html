@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page page--about">
+  <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.nav_about }}</p>
+  <p class="kicker">{{ ui.about_k }}</p>
+  <h1 class="page__h">{{ ui.about_h }}</h1>
+  <p class="lede lede--ink">{{ ui.about_lede }}</p>
+
+  <h2 class="sec-h">{{ ui.about_how_h }}</h2>
+  <ol class="howto">
+    <li>{{ ui.about_how_1 }}</li>
+    <li>{{ ui.about_how_2 }}</li>
+    <li>{{ ui.about_how_3 }}</li>
+    <li>{{ ui.about_how_4 }}</li>
+  </ol>
+
+  <h2 class="sec-h">{{ ui.about_sources_h }}</h2>
+  <table class="ledger">
+    <thead><tr><th scope="col">{{ ui.th_data }}</th><th scope="col">{{ ui.th_what }}</th><th scope="col">{{ ui.th_link }}</th></tr></thead>
+    <tbody>
+      <tr><td>GenRank.com API v2</td><td>{{ ui.src_genrank_row }} · {{ ui.week }} {{ f.week_start }} · methodology {{ f.methodology_version }} · {{ f.answers_total }}{{ ui.answers_unit }}</td><td><a href="https://www.genrank.com/" target="_blank" rel="noopener">genrank.com ↗</a></td></tr>
+      <tr><td>전국농어촌체험휴양마을표준데이터</td><td>{{ ui.src_village_row }} · {{ meta.counts.villages_public_total }}{{ ui.rows_unit }} · {{ ui.phone_known }} {{ meta.counts.villages_public_with_phone }} · {{ ui.reference_date }} {{ meta.public_data.villages.reference_date }}</td><td><a href="{{ meta.public_data.villages.portal }}" target="_blank" rel="noopener">data.go.kr ↗</a></td></tr>
+      <tr><td>OpenStreetMap Nominatim</td><td>{{ ui.src_osm_row }}</td><td><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors (ODbL)</a></td></tr>
+      <tr><td>1330 관광통역안내</td><td>{{ ui.src_1330_row }}</td><td><a href="tel:1330">tel:1330</a> · <a href="tel:+8221330">+82-2-1330</a></td></tr>
+      <tr><td>Pretendard</td><td>{{ ui.src_font_row }}</td><td><a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">SIL OFL 1.1</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-h">{{ ui.about_limits_h }}</h2>
+  <ul class="howto">
+    <li>{{ ui.about_limit_1 }}</li>
+    <li>{{ ui.about_limit_2 }}</li>
+    <li>{{ ui.about_limit_3 }}</li>
+    <li>{{ ui.about_limit_4 }}</li>
+    <li>{{ ui.about_limit_5 }}</li>
+    <li>{{ ui.about_limit_6 }}</li>
+  </ul>
+
+  <h2 class="sec-h">{{ ui.about_ai_h }}</h2>
+  <ul class="howto">
+    <li>{{ ui.about_ai_1 }}</li>
+    <li>{{ ui.about_ai_2 }}</li>
+    <li>{{ ui.about_ai_3 }}</li>
+  </ul>
+  <p class="honest">{{ ui.about_foot }}</p>
+</article>
+{% endblock %}

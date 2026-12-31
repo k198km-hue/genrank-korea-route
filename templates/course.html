@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page page--course">
+  <p class="crumbs"><a href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}</a> › {{ ui.nav_course }} › {{ preset.name }}</p>
+  <p class="kicker">{{ ui.course_k }} · {{ preset.days }}{{ ui.days_unit }}</p>
+  <h1 class="page__h">{{ preset.name }}</h1>
+  <p class="lede lede--ink">{{ preset.desc }}</p>
+  <p class="statline">
+    {% for t in preset_pcts %}<span class="tbadge tbadge--{{ t.key }}">{{ t.name }} {{ t.pct }}%</span>{% endfor %}
+    {% if preset.avoid %}<span class="badge badge--u">{{ ui.avoid_short }}</span>{% endif %}
+  </p>
+  <p class="cta-row"><a class="btn btn--accent" href="{{ root }}{{ lang_prefix }}#course" data-share="{{ share }}">{{ ui.adjust_this }}</a> <a class="btn btn--ghost" href="{{ root }}{{ lang_prefix }}theme/6/">{% if lang == 'ko' %}농어촌 전화 카드 보기{% else %}Rural phone cards{% endif %}</a></p>
+
+  <div id="course-out" class="course">
+    {% include "_course_days.html" %}
+  </div>
+  <div class="course-actions">
+    <button type="button" class="btn btn--accent" id="like-btn" aria-pressed="false" data-sig="{{ course.sig }}" data-share="{{ share }}">{{ ui.like }}</button>
+    <button type="button" class="btn" id="share-btn">{{ ui.share }}</button>
+    <button type="button" class="btn" id="png-btn">{{ ui.png }}</button>
+    <span class="msg" id="action-msg" role="status"></span>
+  </div>
+  <p class="honest">{{ ui.like_honest }}</p>
+  <p class="honest">{{ ui.course_honest }}</p>
+</article>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="planner-data">{{ planner_json|safe }}</script>
+<script src="{{ root }}assets/planner.js" defer></script>
+<script src="{{ root }}assets/app.js" defer></script>
+{% endblock %}
