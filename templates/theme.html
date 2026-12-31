@@ -40,14 +40,14 @@
   <h2 class="sec-h">{{ ui.theme_questions_h }}</h2>
   <ul class="qlist">
     {% for q in questions %}
-    <li><a href="{{ root }}question/{{ q.slug }}/">{{ q.text }}</a> <span class="qlist__meta">{{ q.answers }}{{ ui.answers_unit }} · {{ q.week_start }}{% if not q.this_week %} · {{ ui.old_week }}{% endif %}</span></li>
+    <li><a href="{{ root }}ko/question/{{ q.slug }}/">{{ q.text }}</a> <span class="qlist__meta">{{ q.answers }}{{ ui.answers_unit }} · {{ q.week_start }}{% if not q.this_week %} · {{ ui.old_week }}{% endif %}</span></li>
     {% endfor %}
   </ul>
 
   {% if categories %}
   <h2 class="sec-h">{{ ui.theme_cats_h }}</h2>
   <ul class="catlist">
-    {% for c in categories %}<li><a href="{{ root }}category/{{ c.key }}/">{{ c.name }}</a> <span>{{ c.total }} {{ ui.brands_unit }}</span></li>{% endfor %}
+    {% for c in categories %}<li><a href="{{ root }}ko/category/{{ c.key }}/">{{ c.name }}</a> <span>{{ c.total }} {{ ui.brands_unit }}</span></li>{% endfor %}
   </ul>
   {% endif %}
   <p class="honest">{{ ui.theme_honest }}</p>

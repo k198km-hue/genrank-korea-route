@@ -3,15 +3,15 @@
 <header class="hero" id="hero">
   <div class="hero__media">
     <video id="hero-video" class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-      poster="{{ root }}assets/hero-poster.webp" width="1280" height="792"
-      data-webm="{{ root }}assets/hero.webm" data-mp4="{{ root }}assets/hero.mp4"
-      data-webm-480="{{ root }}assets/hero-480.webm" data-mp4-480="{{ root }}assets/hero-480.mp4"></video>
-    <noscript><img src="{{ root }}assets/hero-poster.webp" alt="" width="1280" height="792"></noscript>
+      poster="{{ hero_clips[0].poster }}" width="1280" height="792"
+      data-clips='{{ hero_clips|tojson }}'></video>
+    <noscript><img src="{{ hero_clips[0].poster }}" alt="" width="1280" height="792"></noscript>
+    <img id="hero-still" class="hero__still" src="{{ hero_clips[0].poster }}" alt="" width="1280" height="792" hidden>
     <div class="hero__top">
       <a class="brand brand--hero" href="{{ root }}{{ lang_prefix }}">{{ ui.site_name }}<span>{{ ui.site_sub }}</span></a>
       <a class="lang lang--hero" href="{{ alt_lang_href }}" hreflang="{{ 'en' if lang == 'ko' else 'ko' }}" lang="{{ 'en' if lang == 'ko' else 'ko' }}">{{ 'EN' if lang == 'ko' else 'KO' }}</a>
     </div>
-    <p class="hero__cap">{{ ui.hero_cap }}</p>
+    <p class="hero__cap"><span id="hero-dot" class="hero__dot" aria-hidden="true"></span>{{ ui.hero_cap }}</p>
   </div>
   <div class="hero__panel" id="hero-panel">
     <p class="kicker">{{ ui.hero_kicker }}</p>
@@ -40,7 +40,7 @@
       <div class="dials" id="dials">
       {% for t in themes %}
         <label class="dial{% if not t.placeable %} dial--off{% endif %}">
-          <span class="dial__name">{{ t.name }}</span>
+          <span class="dial__name">{{ t.name }}{% if not t.placeable %} <span class="dial__off">{{ ui.status_label["none"] }}</span>{% endif %}</span>
           <input type="range" min="0" max="100" step="5" value="{{ default_pct[t.id] }}" data-theme="{{ t.id }}" id="pct-{{ t.id }}"{% if not t.placeable %} disabled{% endif %} aria-label="{{ t.name }}">
           <output class="dial__val" for="pct-{{ t.id }}">{{ default_pct[t.id] }}%</output>
         </label>
@@ -53,7 +53,7 @@
 
     <div id="hero-summary" class="hero__summary" aria-live="polite">
       {% for day in course_days %}
-      <p class="hs__day"><span class="hs__n">{{ ui.day_n }} {{ loop.index }}</span>{% for st in day.stops %}<span class="hs__stop">{{ st.place.name }}</span>{% if not loop.last %} <span class="hs__arrow" aria-hidden="true">→</span> {% endif %}{% endfor %}</p>
+      <p class="hs__day"><span class="hs__n">{{ ui.day_n }} {{ loop.index }}</span><span class="hs__zone">{{ day.zone_name }}</span><span class="hs__stops">{% for it in day["items"] if it.kind != 'note' and it.key != 'stay' %}<span class="hs__stop">{% if it.place %}{{ it.place.name_en if (lang == "en" and it.place.name_en) else it.place.name }}{% else %}{{ it.village.get("name_en") if (lang == "en" and it.village.get("name_en")) else it.village.name }}{% endif %}</span>{% if not loop.last %}<span class="hs__arrow" aria-hidden="true"> → </span>{% endif %}{% endfor %}</span></p>
       {% endfor %}
       <p class="hs__meta">{{ ui.default_course_note }}</p>
     </div>
@@ -101,7 +101,7 @@
     <div class="callcard__acts">
       <a class="btn btn--accent btn--big" href="tel:{{ featured_village.phone_tel }}">{{ ui.call_now }}</a>
       <button type="button" class="btn btn--big js-speak" data-speak="{{ featured_village.speak_ko }}">{{ ui.listen }}</button>
-      <a class="btn btn--big" href="{{ root }}call/{{ featured_village.id }}/">{{ ui.open_call_card }}</a>
+      <a class="btn btn--big" href="{{ root }}ko/call/{{ featured_village.id }}/">{{ ui.open_call_card }}</a>
     </div>
     <p class="callcard__script" lang="ko">{{ featured_village.speak_ko }}</p>
     <p class="callcard__rom">{{ featured_village.speak_rom }}</p>

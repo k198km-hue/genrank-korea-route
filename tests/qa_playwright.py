@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Playwright QA — 데스크톱 1440×900 · 모바일 390×844 포함 7개 폭 점검.
+"""Playwright QA — 열 가지 한국 (2026-12-31 동선 재설계·영문 기본·다중 영상·맑은 고딕)
 
-  python tests/qa_playwright.py                 # 로컬 dist/ 를 띄워 검사
-  python tests/qa_playwright.py --base URL      # 배포 주소 검사 (예: https://k198km-hue.github.io/genrank-korea-route)
-결과: 콘솔 출력 + docs/evidence/qa_result.json · 스크린샷 screenshots/
+  python tests/qa_playwright.py                 # dist/ 를 로컬 서버로 열어 검사
+  python tests/qa_playwright.py --base URL      # 배포 주소로 검사
+결과: docs/evidence/qa_result.json · screenshots/*.png
 """
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ import argparse
 import functools
 import http.server
 import json
+import sys
 import threading
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -20,320 +20,334 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SHOTS = ROOT / "screenshots"
-KST = timezone(timedelta(hours=9))
+sys.path.insert(0, str(ROOT))
+from pipeline import planner  # noqa: E402
 
-RESULTS = []
+CHECKS = []
 
 
 def check(name, ok, detail=""):
-    RESULTS.append({"name": name, "ok": bool(ok), "detail": str(detail)[:300]})
-    print(("PASS " if ok else "FAIL ") + name + ((" — " + str(detail)[:160]) if detail else ""))
+    CHECKS.append({"name": name, "ok": bool(ok), "detail": str(detail)[:400]})
+    print(("PASS " if ok else "FAIL ") + name + (f" — {detail}" if detail != "" else ""))
+    return ok
 
 
-def serve():
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
-    handler.log_message = lambda *a, **k: None
-
-    class Quiet(http.server.ThreadingHTTPServer):
-        allow_reuse_address = True
-
-    httpd = Quiet(("127.0.0.1", 0), handler)
+def serve_dist():
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a, **k):
+            pass
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(DIST)))
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    return httpd
+    return httpd, f"http://127.0.0.1:{httpd.server_address[1]}"
 
 
-CONTRAST_JS = r"""
-() => {
-  function rgb(s){ const m = s.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); return m ? [ +m[1], +m[2], +m[3] ] : null; }
-  function lum(c){ const a = c.map(v => { v/=255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }); return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]; }
-  function ratio(fg, bg){ const L1 = lum(fg), L2 = lum(bg); const hi = Math.max(L1,L2), lo = Math.min(L1,L2); return (hi+0.05)/(lo+0.05); }
-  function bgOf(el){ let e = el; while (e) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && getComputedStyle(e).backgroundColor.indexOf('rgba') === -1 || (c && !/,\s*0(\.\d+)?\)/.test(getComputedStyle(e).backgroundColor) && getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)')) return c; e = e.parentElement; } return [22,24,27]; }
-  const out = {};
-  ['.hero__title', '.hero__panel .lede', '.stop__ev', '.honest', '.btn--accent', '.banner__p', '.day__h', '.sec-sub'].forEach(sel => {
-    const el = document.querySelector(sel); if (!el) return;
-    const cs = getComputedStyle(el); const fg = rgb(cs.color); const bg = bgOf(el);
-    out[sel] = fg && bg ? Math.round(ratio(fg, bg)*100)/100 : null;
-  });
-  return out;
-}
-"""
+def contrast(fg, bg):
+    def lum(c):
+        v = []
+        for x in c[:3]:
+            x = x / 255.0
+            v.append(x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+    a, b = lum(fg), lum(bg)
+    hi, lo = max(a, b), min(a, b)
+    return round((hi + 0.05) / (lo + 0.05), 2)
 
-LCP_CLS_JS = r"""
-() => {
-  const lcp = (window.__lcp || []).slice(-1)[0];
-  const cls = window.__cls || 0;
-  return { lcp: lcp ? lcp.startTime : null, lcpSize: lcp ? lcp.size : null, cls };
-}
-"""
 
-OBSERVER_INIT = r"""
-window.__lcp = []; window.__cls = 0;
-try {
-  new PerformanceObserver((list) => { for (const e of list.getEntries()) window.__lcp.push({ startTime: e.startTime, size: e.size }); }).observe({type:'largest-contentful-paint', buffered:true});
-} catch(e) {}
-try {
-  new PerformanceObserver((list) => { for (const e of list.getEntries()) { if (!e.hadRecentInput) window.__cls += e.value; } }).observe({type:'layout-shift', buffered:true});
-} catch(e) {}
-"""
+def parse_rgb(s):
+    import re
+    m = re.findall(r"[\d.]+", s)
+    return [float(x) for x in m[:3]] if m else [0, 0, 0]
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default=None)
+    ap.add_argument("--base", default="")
     args = ap.parse_args()
     httpd = None
     if args.base:
         base = args.base.rstrip("/")
     else:
-        httpd = serve()
-        base = f"http://127.0.0.1:{httpd.server_address[1]}"
+        httpd, base = serve_dist()
     SHOTS.mkdir(exist_ok=True)
+    out = {}
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch()
 
-    with sync_playwright() as p:
-        b = p.chromium.launch()
+            # ── 1) 7개 폭 × 페이지: 콘솔 오류·가로 넘침·터치 44px·글자 ≥15px
+            widths = [320, 360, 390, 768, 1024, 1280, 1440]
+            pages = ["/", "/ko/", "/theme/4/", "/place/gyeongbokgung-palace/", "/ko/question/mountains-hiking-ko/",
+                     "/ko/category/places-dining/", "/course/3d-first/", "/ko/call/v0040/", "/finding/", "/about/", "/ko/"]
+            errs, over, small_tap, small_text = [], [], [], []
+            for w in widths:
+                pg = b.new_page(viewport={"width": w, "height": 900 if w > 500 else 844})
+                cerr = []
+                pg.on("console", lambda m: cerr.append(m.text) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: cerr.append(str(e)))
+                for path in pages:
+                    pg.goto(base + path, wait_until="load")
+                    pg.wait_for_timeout(300)
+                    if cerr:
+                        errs.append((w, path, cerr[:2])); cerr.clear()
+                    r = pg.evaluate("""() => {
+                        const sw = document.documentElement.scrollWidth, cw = document.documentElement.clientWidth;
+                        const taps = [...document.querySelectorAll('button, a.btn, .chip-link, input[type=range], select, summary')]
+                          .filter(e => e.offsetParent !== null)
+                          .map(e => ({t: (e.textContent||e.id||e.tagName).trim().slice(0,12), h: Math.round(e.getBoundingClientRect().height)}))
+                          .filter(x => x.h < 44);
+                        const txt = [...document.querySelectorAll('main p, main li, main td')]
+                          .filter(e => e.offsetParent !== null && parseFloat(getComputedStyle(e).fontSize) < 14.5)
+                          .map(e => e.className + ':' + getComputedStyle(e).fontSize).slice(0, 3);
+                        return {sw, cw, taps: taps.slice(0, 4), txt};
+                    }""")
+                    if r["sw"] > r["cw"] + 1:
+                        over.append((w, path, r["sw"], r["cw"]))
+                    if r["taps"]:
+                        small_tap.append((w, path, r["taps"]))
+                    if r["txt"]:
+                        small_text.append((w, path, r["txt"]))
+                pg.close()
+            check("7개 폭 × 11쪽 콘솔 오류 0", not errs, errs[:2])
+            check("7개 폭 × 11쪽 가로 넘침 0", not over, over[:3])
+            check("조작 요소 높이 ≥44px", not small_tap, small_tap[:3])
+            check("본문 글자 ≥15px (14.5 미만 0개)", not small_text, small_text[:3])
 
-        # ── 1. 7개 폭 × 여러 쪽: 콘솔 오류 0 · 가로 넘침 0 · 터치 44px ──
-        pages = ["/", "/theme/4/", "/place/gyeongbokgung-palace/", "/question/mountains-hiking-ko/",
-                 "/category/places-dining/", "/course/3d-first/", "/call/v0040/", "/call/gyeongbokgung-palace/",
-                 "/finding/", "/about/", "/en/"]
-        widths = [320, 360, 390, 768, 1024, 1280, 1440]
-        overflow_bad, console_bad, touch_bad = [], [], []
-        for w in widths:
-            ctx = b.new_context(viewport={"width": w, "height": 900 if w >= 768 else 844})
+            # ── 2) 데스크톱 1440×900
+            pg = b.new_page(viewport={"width": 1440, "height": 900})
+            cerr = []
+            pg.on("console", lambda m: cerr.append(m.text) if m.type == "error" else None)
+            pg.goto(base + "/", wait_until="load")
+            pg.wait_for_timeout(900)
+            m = pg.evaluate("""() => {
+                const hero = document.querySelector('.hero').getBoundingClientRect();
+                const media = document.querySelector('.hero__media').getBoundingClientRect();
+                const panel = document.querySelector('.hero__panel').getBoundingClientRect();
+                const gs = (el, p) => getComputedStyle(el)[p];
+                const title = document.querySelector('.hero__title');
+                const lede = document.querySelector('.hero__panel .lede');
+                const cta = document.querySelector('.btn--accent, .chip-link--accent');
+                const stop = document.querySelector('.tl__ev');
+                const sum = document.querySelector('#hero-summary').getBoundingClientRect();
+                const days = document.querySelector('#days-out').getBoundingClientRect();
+                const dials = document.querySelector('#dials').getBoundingClientRect();
+                return {hw: hero.width, hh: hero.height, mw: media.width, pw: panel.width,
+                  lang: document.documentElement.lang, title: title.textContent,
+                  tc: [gs(title,'color'), getComputedStyle(document.querySelector('.hero__panel')).backgroundColor],
+                  lc: [gs(lede,'color'), getComputedStyle(document.querySelector('.hero__panel')).backgroundColor],
+                  ac: cta ? [gs(cta,'color'), gs(cta,'backgroundColor')] : null,
+                  stc: stop ? [gs(stop,'color'), getComputedStyle(document.body).backgroundColor] : null,
+                  sumBottom: sum.bottom, daysTop: days.top, dialsTop: dials.top,
+                  font: gs(document.body, 'fontFamily'), summaryText: document.querySelector('#hero-summary').innerText.slice(0, 200),
+                  nDays: document.querySelectorAll('#course-out .day').length,
+                  videoSrc: (document.querySelector('#hero-video').currentSrc || '') ,
+                  videoCount: document.querySelectorAll('.hero__video').length,
+                  heroFirst: document.querySelector('#hero-summary').innerText.split('\\n')[0]};
+            }""")
+            mfrac = m["mw"] / m["hw"]
+            check("첫 진입 기본 언어 English (lang=en)", m["lang"] == "en", m["lang"])
+            check("데스크톱 히어로 왼쪽 61.8% (±1.5%p)", abs(mfrac - 0.618) <= 0.015, round(mfrac, 4))
+            check("데스크톱 히어로 오른쪽 38.2% (±1.5%p)", abs(m["pw"] / m["hw"] - 0.382) <= 0.015, round(m["pw"] / m["hw"], 4))
+            tc = contrast(parse_rgb(m["tc"][0]), parse_rgb(m["tc"][1]))
+            lc = contrast(parse_rgb(m["lc"][0]), parse_rgb(m["lc"][1]))
+            check("제목 대비 ≥12:1 (.hero__title)", tc >= 12, tc)
+            check("본문 대비 ≥7:1 (.hero__panel .lede)", lc >= 7, lc)
+            if m["ac"]:
+                ac = contrast(parse_rgb(m["ac"][0]), parse_rgb(m["ac"][1]))
+                check("강조 버튼 대비 ≥4.5:1", ac >= 4.5, ac)
+            if m["stc"]:
+                sc = contrast(parse_rgb(m["stc"][0]), parse_rgb(m["stc"][1]))
+                check("일정 본문 대비 ≥7:1 (.tl__ev)", sc >= 7, sc)
+            check("데스크톱 첫 화면(900px)에 기간·슬라이더·기본 코스 요약", m["daysTop"] < 900 and m["dialsTop"] < 600 and m["sumBottom"] <= 900,
+                  {"sumBottom": round(m["sumBottom"], 1), "dialsTop": round(m["dialsTop"], 1)})
+            check("맑은 고딕 우선 글꼴", "Malgun Gothic" in m["font"], m["font"][:80])
+            check("기본 3일 코스 SSR 렌더 (영문)", m["nDays"] == 3 and len(m["summaryText"]) > 20, m["summaryText"][:90].replace("\n", " / "))
+            # LCP/CLS
+            perf = pg.evaluate("""() => new Promise(res => {
+                let lcp = 0, cls = 0;
+                try { new PerformanceObserver(l => { for (const e of l.getEntries()) lcp = Math.max(lcp, e.startTime); }).observe({type:'largest-contentful-paint', buffered:true}); } catch(e) {}
+                try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) cls += e.value; }).observe({type:'layout-shift', buffered:true}); } catch(e) {}
+                setTimeout(() => res({lcp, cls}), 600);
+            })""")
+            check("CLS ≤ 0.02", perf["cls"] <= 0.02, perf)
+            check("LCP 기록됨", perf["lcp"] > 0, perf)
+            # 영상 로드 + 다중 로테이션
+            v0 = pg.evaluate("() => ({src: (document.querySelector('#hero-video').currentSrc||document.querySelector('#hero-video').src||''), paused: document.querySelector('#hero-video').paused, disp: getComputedStyle(document.querySelector('#hero-video')).display, ready: document.querySelector('#hero-video').readyState})")
+            check("히어로 영상 로드·재생(데스크톱)", bool(v0["src"]) and v0["disp"] != "none" and v0["ready"] >= 2, v0)
+            pg.wait_for_timeout(8500)
+            v1 = pg.evaluate("() => [...document.querySelectorAll('.hero__video')].map(v => ({src: v.currentSrc.split('/').pop(), op: v.style.opacity, paused: v.paused, err: v.error ? v.error.code : null}))")
+            rotated = any((x["src"] or "").startswith("hero") and x["src"] not in ("", None) for x in v1) and (len(v1) == 2)
+            first_src = (v0["src"] or "").split("/")[-1]
+            changed = any(x["src"] not in (first_src, "") for x in v1) or any(x["op"] == "1" and x["src"] != first_src for x in v1)
+            check("히어로 영상 다중 로테이션 (8초 뒤 다른 클립으로 교체)", rotated and changed, {"first": first_src, "layers": v1})
+            pg.screenshot(path=str(SHOTS / "desktop-home.png"))
+            pg.screenshot(path=str(SHOTS / "desktop-home-en.png"))
+            pg.evaluate("document.getElementById('course').scrollIntoView()")
+            pg.wait_for_timeout(400)
+            pg.screenshot(path=str(SHOTS / "desktop-result.png"))
+            pg.evaluate("document.querySelector('.day').scrollIntoView()")
+            pg.wait_for_timeout(300)
+            pg.screenshot(path=str(SHOTS / "desktop-day1.png"))
+            pg.evaluate("document.getElementById('call-card').scrollIntoView()")
+            pg.wait_for_timeout(300)
+            pg.screenshot(path=str(SHOTS / "desktop-call-1330.png"))
+            # 일차별 텍스트가 물리적으로 가능한지(화면 글자에서 직접 확인)
+            day_texts = pg.evaluate("() => [...document.querySelectorAll('#course-out .day')].map(d => ({day: d.dataset.day, region: d.dataset.region, zone: d.dataset.zone, text: d.innerText}))")
+            ok_days = len(day_texts) == 3 and all(("DAY" in d["text"]) and (":" in d["text"]) and ("km" in d["text"] or "min" in d["text"]) for d in day_texts)
+            check("1~3일차 화면 타임라인에 시각·이동거리 표시", ok_days, [(d["day"], d["region"], d["zone"]) for d in day_texts])
+            same_day_region = len({d["region"] for d in day_texts[1:2]}) == 1
+            check("2일차는 한 권역 안에서만 (서울)", day_texts[1]["region"] == "seoul" and same_day_region, day_texts[1]["region"])
+            has_hours_or_check = all(("Hours checked" in d["text"] or "check map" in d["text"] or "Hours" in d["text"]) for d in day_texts[:2])
+            check("영업시간 표시(확인값 또는 '확인 필요')", has_hours_or_check, "ok" if has_hours_or_check else day_texts[0]["text"][:120])
+            pg.close()
+
+            # ── 3) 모바일 390×844
+            pg = b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+            cerr = []
+            pg.on("console", lambda m: cerr.append(m.text) if m.type == "error" else None)
+            pg.goto(base + "/", wait_until="load")
+            pg.wait_for_timeout(900)
+            mm = pg.evaluate("""() => {
+                const hero = document.querySelector('.hero').getBoundingClientRect();
+                const media = document.querySelector('.hero__media').getBoundingClientRect();
+                const panel = document.querySelector('.hero__panel').getBoundingClientRect();
+                const sum = document.querySelector('#hero-summary').getBoundingClientRect();
+                return {hh: hero.height, vh: window.innerHeight, mh: media.height, ph: panel.height, htop: hero.top, sumBottom: sum.bottom,
+                        videoSrc: document.querySelector('#hero-video').currentSrc || document.querySelector('#hero-video').src,
+                        nDays: document.querySelectorAll('#course-out .day').length};
+            }""")
+            check("모바일 히어로 38.2 : 61.8", abs(mm["mh"] / mm["hh"] - 0.382) <= 0.02 and abs(mm["ph"] / mm["hh"] - 0.618) <= 0.02,
+                  {"m": round(mm["mh"] / mm["hh"], 4), "p": round(mm["ph"] / mm["hh"], 4)})
+            check("모바일 히어로가 한 화면(100svh) 안", abs(mm["hh"] - mm["vh"]) <= 2 and mm["htop"] == 0, {"hh": mm["hh"], "vh": mm["vh"]})
+            check("모바일 첫 화면에 기간·기본 코스 요약", mm["sumBottom"] <= mm["vh"] + 1, round(mm["sumBottom"], 1))
+            check("모바일은 480본 영상", "480" in (mm["videoSrc"] or ""), (mm["videoSrc"] or "").split("/")[-1])
+            check("모바일 콘솔 오류 0", not cerr, cerr[:2])
+            pg.screenshot(path=str(SHOTS / "mobile-home.png"))
+            pg.screenshot(path=str(SHOTS / "mobile-home-en.png"))
+            pg.evaluate("document.getElementById('course').scrollIntoView()")
+            pg.wait_for_timeout(400)
+            pg.screenshot(path=str(SHOTS / "mobile-result.png"))
+            pg.evaluate("document.querySelector('.day').scrollIntoView()")
+            pg.wait_for_timeout(300)
+            pg.screenshot(path=str(SHOTS / "mobile-day1.png"))
+            pg.goto(base + "/ko/call/v0040/", wait_until="load")
+            pg.wait_for_timeout(400)
+            pg.screenshot(path=str(SHOTS / "mobile-call-1330.png"))
+            pg.goto(base + "/ko/", wait_until="load")
+            pg.wait_for_timeout(500)
+            pg.screenshot(path=str(SHOTS / "mobile-home-ko.png"))
+            pg.close()
+
+            # ── 4) 폴백: reduced-motion / saveData / onerror
+            ctx = b.new_context(viewport={"width": 1280, "height": 800}, reduced_motion="reduce")
             pg = ctx.new_page()
-            errs = []
-            pg.on("console", lambda m, errs=errs: errs.append(m.text) if m.type == "error" else None)
-            pg.on("pageerror", lambda e, errs=errs: errs.append(str(e)))
-            for path in pages:
-                pg.goto(base + path, wait_until="load")
-                pg.wait_for_timeout(120)
-                sw, cw = pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
-                if sw > cw + 1:
-                    overflow_bad.append(f"{w}px {path} {sw}>{cw}")
-                # 조작 요소 최소 높이
-                small = pg.evaluate("""() => {
-                  const els = [...document.querySelectorAll('button, .btn, .chip-link, .chips button, .stepper button, .lang, .top__nav a')];
-                  return els.filter(e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && r.height < 43.5; })
-                            .map(e => (e.id || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height)).slice(0, 5);
-                }""")
-                if small:
-                    touch_bad.append(f"{w}px {path} {small}")
-            if errs:
-                console_bad.append(f"{w}px {errs[:3]}")
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(800)
+            r = pg.evaluate("() => ({src: document.querySelector('#hero-video').getAttribute('src'), disp: getComputedStyle(document.querySelector('#hero-video')).display, still: !document.querySelector('#hero-still').hidden})")
+            check("prefers-reduced-motion: 영상 없음(포스터만)", (not r["src"]) and r["disp"] == "none" and r["still"], r)
             ctx.close()
-        check("7개 폭 × 11쪽 콘솔 오류 0", not console_bad, console_bad[:3])
-        check("7개 폭 × 11쪽 가로 넘침 0", not overflow_bad, overflow_bad[:4])
-        check("조작 요소 높이 ≥44px", not touch_bad, touch_bad[:4])
+            ctx = b.new_context(viewport={"width": 1280, "height": 800})
+            pg = ctx.new_page()
+            pg.add_init_script("Object.defineProperty(navigator, 'connection', {value: {saveData: true, effectiveType: '4g'}, configurable: true});")
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(800)
+            r = pg.evaluate("() => ({src: document.querySelector('#hero-video').getAttribute('src'), disp: getComputedStyle(document.querySelector('#hero-video')).display})")
+            check("saveData: 영상 미로드", not r["src"] and r["disp"] == "none", r)
+            ctx.close()
+            ctx = b.new_context(viewport={"width": 1280, "height": 800})
+            pg = ctx.new_page()
+            pg.route("**/hero*.webm", lambda route: route.abort())
+            pg.route("**/hero*.mp4", lambda route: route.abort())
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(1500)
+            r = pg.evaluate("() => ({disp: getComputedStyle(document.querySelector('#hero-video')).display, still: !document.querySelector('#hero-still').hidden})")
+            check("영상 onerror: 포스터 폴백", r["disp"] == "none" and r["still"], r)
+            ctx.close()
 
-        # ── 2. 데스크톱 1440×900 — 첫 화면·황금비율·대비·성능 ─────
-        ctx = b.new_context(viewport={"width": 1440, "height": 900})
-        ctx.add_init_script(OBSERVER_INIT)
-        pg = ctx.new_page()
-        errs = []
-        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-        pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.goto(base + "/", wait_until="load")
-        pg.wait_for_timeout(2500)
-        geo = pg.evaluate("""() => {
-          const h = document.querySelector('.hero').getBoundingClientRect();
-          const m = document.querySelector('.hero__media').getBoundingClientRect();
-          const p = document.querySelector('.hero__panel').getBoundingClientRect();
-          return { hw: h.width, mw: m.width, pw: p.width, mfrac: m.width / h.width, pfrac: p.width / h.width, hh: h.height };
-        }""")
-        check("데스크톱 히어로 왼쪽 61.8% (±1.5%p)", abs(geo["mfrac"] - 0.618) <= 0.015, geo)
-        check("데스크톱 히어로 오른쪽 38.2% (±1.5%p)", abs(geo["pfrac"] - 0.382) <= 0.015, geo)
-        cont = pg.evaluate(CONTRAST_JS)
-        check("제목 대비 ≥12:1 (.hero__title)", (cont.get(".hero__title") or 0) >= 12, cont.get(".hero__title"))
-        check("본문 대비 ≥7:1 (.hero__panel .lede)", (cont.get(".hero__panel .lede") or 0) >= 7, cont.get(".hero__panel .lede"))
-        check("강조 버튼 대비 ≥4.5:1 (.btn--accent)", (cont.get(".btn--accent") or 0) >= 4.5, cont.get(".btn--accent"))
-        check("본문 대비 ≥7:1 (.stop__ev)", (cont.get(".stop__ev") or 0) >= 7, cont.get(".stop__ev"))
-        perf = pg.evaluate(LCP_CLS_JS)
-        check("CLS ≤ 0.02", (perf["cls"] or 0) <= 0.02, perf)
-        check("LCP 발생(포스터)", perf["lcp"] is not None, perf)
-        # 영상: 첫 페인트 뒤 로드되어 재생 중
-        v = pg.evaluate("""() => { const v = document.getElementById('hero-video'); return { src: v.currentSrc || v.src, paused: v.paused, ready: v.readyState, disp: getComputedStyle(v).display }; }""")
-        check("히어로 영상 로드·재생(데스크톱)", ("hero" in v["src"]) and v["ready"] >= 2 and v["disp"] != "none", v)
-        # 첫 화면 안에 기간·코스 요약·슬라이더
-        vis = pg.evaluate("""() => { const ids = ['days-out','dials','hero-summary']; return ids.map(id => { const e = document.getElementById(id); const r = e.getBoundingClientRect(); return [id, r.top, r.bottom, r.bottom <= window.innerHeight + 1]; }); }""")
-        check("데스크톱 첫 화면(900px)에 기간·슬라이더·기본 코스", vis[0][3] and vis[1][3] and vis[2][3], vis)
-        pg.screenshot(path=str(SHOTS / "desktop-home.png"))
+            # ── 5) 상호작용
+            ctx = b.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
+            pg = ctx.new_page()
+            cerr = []
+            pg.on("console", lambda m: cerr.append(m.text) if m.type == "error" else None)
+            pg.goto(base + "/", wait_until="load"); pg.wait_for_timeout(600)
+            pg.click("#days-plus"); pg.click("#days-plus"); pg.wait_for_timeout(200)
+            st = pg.evaluate("() => ({days: document.querySelector('#days-out').textContent, nDays: document.querySelectorAll('#course-out .day').length, hash: location.hash})")
+            check("기간 3 → 5일: 일차 5개·해시 d5", st["days"] == "5" and st["nDays"] == 5 and "d5-" in st["hash"], st)
+            pg.eval_on_selector("#pct-4", "el => el.focus()")
+            for _ in range(9):
+                pg.keyboard.press("ArrowRight")
+            pg.wait_for_timeout(200)
+            s2 = pg.evaluate("() => ({v: document.querySelector('#pct-4').value, total: document.querySelector('#dials-total').textContent, hash: location.hash})")
+            check("슬라이더(맛집 70%) → 합계 환산·해시 갱신", s2["v"] == "70" and "d5-" in s2["hash"], s2)
+            hash70 = s2["hash"]
+            pg.click("#avoid-toggle"); pg.wait_for_timeout(200)
+            s3 = pg.evaluate("() => ({hash: location.hash, n: document.querySelectorAll('#course-out .tl__name a').length})")
+            check("AI 1등 피하기 토글 → 코스 갱신", s3["hash"].endswith("-a1") and s3["n"] > 0, s3)
+            pg.click("#share-btn"); pg.wait_for_timeout(300)
+            msg1 = pg.evaluate("() => document.querySelector('#action-msg').textContent")
+            check("공유 링크 복사 → 안내 문구", "copied" in msg1.lower(), msg1[:70])
+            pg.click("#like-btn"); pg.wait_for_timeout(200)
+            lk = pg.evaluate("() => ({pressed: document.querySelector('#like-btn').getAttribute('aria-pressed'), list: document.querySelector('#liked-list').innerText})")
+            check("좋아요 → aria-pressed=true·이 브라우저 목록", lk["pressed"] == "true" and "d5-" in lk["list"], lk["list"][:60])
+            with pg.expect_download() as dl:
+                pg.click("#png-btn")
+            d = dl.value
+            png_path = SHOTS / "route-card.png"
+            d.save_as(str(png_path))
+            check("일정 1장 PNG 저장(다운로드)", png_path.exists() and png_path.stat().st_size > 20000, (d.suggested_filename, png_path.stat().st_size))
+            check("상호작용 중 콘솔 오류 0", not cerr, cerr[:2])
+            # 해시 재현
+            pg2 = ctx.new_page()
+            pg2.goto(base + "/" + hash70, wait_until="load"); pg2.wait_for_timeout(500)
+            h = pg2.evaluate("() => ({days: document.querySelector('#days-out').textContent, nDays: document.querySelectorAll('#course-out .day').length})")
+            check("#trip= 공유 링크로 같은 코스 재현(5일·70%)", h["days"] == "5" and h["nDays"] == 5, h)
+            pg2.close()
+            # JS == Python (3 케이스)
+            payload = json.loads((ROOT / "scratch" / "planner_payload.json").read_text(encoding="utf-8")) if (ROOT / "scratch" / "planner_payload.json").exists() else None
+            themes = json.loads((ROOT / "data/snapshot/2026-12-27/themes.json").read_text(encoding="utf-8"))
+            places = json.loads((ROOT / "data/snapshot/2026-12-27/places.json").read_text(encoding="utf-8"))
+            villages = json.loads((ROOT / "data/snapshot/2026-12-27/villages.json").read_text(encoding="utf-8"))
+            regions, meta = planner.load_config(ROOT)
+            pm, vm = planner.enrich(places, villages, regions, meta)
+            import yaml
+            cfg = yaml.safe_load((ROOT / "config" / "theme_map.yml").read_text(encoding="utf-8"))
+            dpct = {int(k): v for k, v in cfg["default_preset"]["pct"].items()}
+            pl = {"default_pct": {str(k): v for k, v in dpct.items()},
+                  "themes": [{"id": t["id"], "key": t["key"], "name_ko": t["name_ko"], "name_en": t["name_en"], "status": t["status"], "placeable": t["placeable"]} for t in themes],
+                  "places": [{k: q.get(k) for k in ("id", "slug", "name", "name_en", "theme_ids", "w", "unanimous", "mention_answers", "lat", "lon", "zone", "kind", "duration", "hours")} for q in pm],
+                  "villages": [{"id": v["id"], "name": v["name"], "name_en": v.get("name_en", ""), "zone": v["zone"], "lat": v["lat"], "lon": v["lon"]} for v in vm],
+                  "regions": regions}
+            cases = [(3, dpct, False), (7, dpct, False), (14, dpct, False), (5, dpct, True),
+                     (7, {1: 0, 3: 40, 4: 0, 5: 0, 6: 0, 8: 0, 9: 0, 10: 60, 2: 0, 7: 0}, False),
+                     (10, {1: 0, 3: 0, 4: 0, 5: 0, 6: 100, 8: 0, 9: 0, 10: 0, 2: 0, 7: 0}, False)]
+            def canon(x):
+                if isinstance(x, float):
+                    return int(x) if abs(x - round(x)) < 1e-9 else round(x, 6)
+                if isinstance(x, dict):
+                    return {k: canon(v) for k, v in x.items()}
+                if isinstance(x, list):
+                    return [canon(v) for v in x]
+                return x
+            same = True
+            detail = []
+            for days, pct, avoid in cases:
+                py = planner.build_course(days, pct, avoid, themes, pm, vm, dpct, regions)
+                js = pg2.evaluate("(o) => TFPlanner.buildCourse(o)", {"days": days, "pct": {str(k): v for k, v in pct.items()}, "avoid": avoid, "themes": pl["themes"], "places": pl["places"], "villages": pl["villages"], "regions": pl["regions"], "defaultPct": pl["default_pct"]}) if False else None
+                # evaluate on the home page (planner.js loaded there)
+                js = pg.evaluate("(o) => TFPlanner.buildCourse(o)", {"days": days, "pct": {str(k): v for k, v in pct.items()}, "avoid": avoid, "themes": pl["themes"], "places": pl["places"], "villages": pl["villages"], "regions": pl["regions"], "defaultPct": pl["default_pct"]})
+                if json.dumps(canon(js), sort_keys=True) != json.dumps(canon(py), sort_keys=True):
+                    same = False
+                    detail.append((days, js.get("sig"), py.get("sig")))
+            check("JS 산식 == Python 산식 (6케이스: sig·일정 전부)", same, detail[:2])
+            ctx.close()
+            b.close()
+    finally:
+        if httpd:
+            httpd.shutdown()
 
-        # 화면 첫 html 기준 글자 크기 ≥16px
-        tiny = pg.evaluate("""() => [...document.querySelectorAll('main p, main li, main td')].filter(e => e.offsetParent && parseFloat(getComputedStyle(e).fontSize) < 14.5).length""")
-        check("본문 글자 ≥15px (14.5 미만 0개)", tiny == 0, tiny)
-        ctx.close()
-
-        # ── 3. 모바일 390×844 — 세로 38.2 : 61.8 · 첫 화면 코스 노출 ──
-        ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
-        ctx.add_init_script(OBSERVER_INIT)
-        pg = ctx.new_page()
-        errs_m = []
-        pg.on("console", lambda m: errs_m.append(m.text) if m.type == "error" else None)
-        pg.on("pageerror", lambda e: errs_m.append(str(e)))
-        pg.goto(base + "/", wait_until="load")
-        pg.wait_for_timeout(2200)
-        gm = pg.evaluate("""() => {
-          const h = document.querySelector('.hero').getBoundingClientRect();
-          const m = document.querySelector('.hero__media').getBoundingClientRect();
-          const p = document.querySelector('.hero__panel').getBoundingClientRect();
-          const s = document.getElementById('hero-summary').getBoundingClientRect();
-          const d = document.getElementById('days-out').getBoundingClientRect();
-          const v = document.getElementById('hero-video');
-          return { hh: h.height, mh: m.height, ph: p.height, mfrac: m.height / h.height, pfrac: p.height / h.height, htop: h.top,
-                   summaryBottom: s.bottom, daysBottom: d.bottom, vh: window.innerHeight,
-                   videoSrc: v.currentSrc || v.src, videoW: v.getBoundingClientRect().width };
-        }""")
-        check("모바일 히어로 38.2 : 61.8 (영상 밴드 비율)", abs(gm["mfrac"] - 0.382) <= 0.02, gm)
-        check("모바일 히어로 100svh 안에 들어옴", abs(gm["hh"] - gm["vh"]) <= 2, gm)
-        check("모바일 첫 화면에 기간 숫자·기본 코스 요약", gm["summaryBottom"] <= gm["vh"] + 1 and gm["daysBottom"] <= gm["vh"], gm)
-        check("모바일은 480본 영상(작은 파일)", "480" in (gm["videoSrc"] or ""), gm["videoSrc"])
-        check("모바일 콘솔 오류 0", not errs_m, errs_m[:3])
-        pg.screenshot(path=str(SHOTS / "mobile-home.png"))
-        # 스크롤 후 코스 결과 화면
-        pg.evaluate("document.getElementById('course').scrollIntoView()")
-        pg.wait_for_timeout(300)
-        pg.screenshot(path=str(SHOTS / "mobile-course.png"))
-        ctx.close()
-
-        # ── 4. 영상 폴백: prefers-reduced-motion · saveData · onerror ─
-        ctx = b.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
-        pg = ctx.new_page()
-        pg.goto(base + "/", wait_until="load")
-        pg.wait_for_timeout(1200)
-        r = pg.evaluate("""() => { const v = document.getElementById('hero-video'); return { src: v.getAttribute('src'), disp: getComputedStyle(v).display, poster: v.getAttribute('poster') }; }""")
-        check("prefers-reduced-motion: 영상 없음(포스터만)", (not r["src"]) and r["disp"] == "none" and r["poster"], r)
-        ctx.close()
-
-        ctx = b.new_context(viewport={"width": 1440, "height": 900})
-        ctx.add_init_script("Object.defineProperty(navigator, 'connection', { value: { saveData: true, effectiveType: '4g' }, configurable: true });")
-        pg = ctx.new_page()
-        pg.goto(base + "/", wait_until="load")
-        pg.wait_for_timeout(1200)
-        r = pg.evaluate("() => { const v = document.getElementById('hero-video'); return { src: v.getAttribute('src'), disp: getComputedStyle(v).display }; }")
-        check("saveData: 영상 미로드", (not r["src"]) and r["disp"] == "none", r)
-        ctx.close()
-
-        ctx = b.new_context(viewport={"width": 1440, "height": 900})
-        ctx.route("**/hero.webm", lambda route: route.abort())
-        ctx.route("**/hero.mp4", lambda route: route.abort())
-        pg = ctx.new_page()
-        pg.goto(base + "/", wait_until="load")
-        pg.wait_for_timeout(2600)
-        r = pg.evaluate("() => { const v = document.getElementById('hero-video'); return { src: v.getAttribute('src'), disp: getComputedStyle(v).display, poster: v.getAttribute('poster'), posterShown: !!v.getAttribute('poster') }; }")
-        check("영상 onerror: poster 폴백", (not r["src"]) and r["disp"] == "none", r)
-        ctx.close()
-
-        # ── 5. 상호작용: 기간·슬라이더·AI 1등 피하기·공유·좋아요·PNG ──
-        ctx = b.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=True)
-        pg = ctx.new_page()
-        errs_i = []
-        pg.on("console", lambda m: errs_i.append(m.text) if m.type == "error" else None)
-        pg.on("pageerror", lambda e: errs_i.append(str(e)))
-        pg.goto(base + "/", wait_until="load")
-        pg.wait_for_timeout(1200)
-        s0 = pg.inner_text("#hero-summary")
-        pg.click('#days-plus'); pg.click('#days-plus')   # 3 → 5 (데스크톱에서는 칩 대신 −/+ 사용)
-        pg.wait_for_timeout(150)
-        n5 = pg.eval_on_selector_all("#course-out .day", "e => e.length")
-        s5 = pg.inner_text("#hero-summary")
-        h5 = pg.evaluate("location.hash")
-        check("기간 5일 → 5일 일정으로 즉시 변경", n5 == 5 and "trip=d5" in h5 and s5 != s0, (n5, h5))
-        pg.eval_on_selector("#pct-4", "el => { el.value = 70; el.dispatchEvent(new Event('input', {bubbles:true})); }")
-        pg.wait_for_timeout(150)
-        h4 = pg.evaluate("location.hash")
-        tot = pg.inner_text("#dials-total")
-        s4 = pg.inner_text("#hero-summary")
-        check("취향 % 슬라이더 변경 → 코스·합계·해시 갱신", "p25.0.15.25.15" not in h4 and "70" in h4 and "환산" in tot and s4 != s5, (h4, tot))
-        pg.check("#avoid-toggle")
-        pg.wait_for_timeout(150)
-        u = pg.eval_on_selector_all("#course-out .badge--u", "e => e.length")
-        check("AI 1등 피하기 켬 → 만장일치 장소 0", u == 0 and "a1" in pg.evaluate("location.hash"), u)
-        pg.click("#share-btn")
-        pg.wait_for_timeout(300)
-        msg = pg.inner_text("#action-msg")
-        check("공유 링크 복사 → 안내 문구", "복사" in msg, msg[:80])
-        pg.click("#like-btn")
-        pg.wait_for_timeout(150)
-        pressed = pg.get_attribute("#like-btn", "aria-pressed")
-        liked = pg.inner_text("#liked-list")
-        check("좋아요 → aria-pressed=true·이 브라우저 목록", pressed == "true" and "d5-" in liked, liked[:80])
-        with pg.expect_download() as dl:
-            pg.click("#png-btn")
-        d = dl.value
-        png_path = SHOTS / "route-card.png"
-        d.save_as(str(png_path))
-        ok_png = png_path.exists() and png_path.stat().st_size > 20000
-        check("일정 1장 PNG 저장 (다운로드)", ok_png, (d.suggested_filename, png_path.stat().st_size if png_path.exists() else 0))
-        check("상호작용 중 콘솔 오류 0", not errs_i, errs_i[:3])
-        # 해시 공유 링크로 새 탭 열면 같은 코스
-        shared = base + "/#trip=d5-p25.0.15.70.15.10.0.0.0.10-a1"
-        pg2 = ctx.new_page()
-        pg2.goto(shared, wait_until="load")
-        pg2.wait_for_timeout(900)
-        n5b = pg2.eval_on_selector_all("#course-out .day", "e => e.length")
-        days_out = pg2.inner_text("#days-out")
-        check("#trip= 공유 링크로 같은 코스 재현", n5b == 5 and days_out.strip() == "5", (n5b, days_out))
-        pg2.close()
-        ctx.close()
-
-        # ── 6. JS 산식 == Python 산식 ──────────────────────────
-        import sys
-        sys.path.insert(0, str(ROOT))
-        from pipeline import planner
-        snap = sorted((ROOT / "data" / "snapshot").iterdir())[-1]
-        themes = json.loads((snap / "themes.json").read_text(encoding="utf-8"))
-        places = json.loads((snap / "places.json").read_text(encoding="utf-8"))
-        import yaml
-        cfg = yaml.safe_load((ROOT / "config" / "theme_map.yml").read_text(encoding="utf-8"))
-        dpct = {int(k): v for k, v in cfg["default_preset"]["pct"].items()}
-        cases = [(3, dpct, False), (7, {1: 20, 3: 15, 4: 20, 5: 15, 6: 15, 8: 5, 9: 5, 10: 5}, False), (2, {4: 60, 1: 40}, True)]
-        ctx = b.new_context(viewport={"width": 1280, "height": 800})
-        pg = ctx.new_page()
-        pg.goto(base + "/", wait_until="load")
-        pg.wait_for_timeout(800)
-        same = True
-        detail = []
-        for days, pct, avoid in cases:
-            py = planner.build_course(days, pct, avoid, themes, places, dpct)
-            js = pg.evaluate("([d, p, a]) => TFPlanner.buildCourse(d, p, a, JSON.parse(document.getElementById('planner-data').textContent))", [days, {str(k): v for k, v in pct.items()}, avoid])
-            py_i = [[(x["theme_id"], x["place_id"]) for x in day] for day in py["itinerary"]]
-            js_i = [[(x["theme_id"], x["place_id"]) for x in day] for day in js["itinerary"]]
-            if py_i != js_i or py["share"] != js["share"]:
-                same = False
-                detail.append((days, py_i[:1], js_i[:1]))
-        check("JS 산식 == Python 산식 (기본·7일·피하기 3케이스)", same, detail)
-        ctx.close()
-
-        # ── 7. 주요 쪽 스크린샷 (데스크톱·모바일) ─────────────────
-        ctx = b.new_context(viewport={"width": 1440, "height": 900})
-        pg = ctx.new_page()
-        for path, name in [("/course/3d-first/", "desktop-course.png"), ("/call/v0040/", "desktop-call-1330.png"),
-                           ("/place/gyeongbokgung-palace/", "desktop-place.png"), ("/finding/", "desktop-finding.png"),
-                           ("/theme/4/", "desktop-theme-4.png")]:
-            pg.goto(base + path, wait_until="load")
-            pg.wait_for_timeout(300)
-            pg.screenshot(path=str(SHOTS / name))
-        ctx.close()
-        ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
-        pg = ctx.new_page()
-        for path, name in [("/call/v0040/", "mobile-call-1330.png"), ("/place/gyeongbokgung-palace/", "mobile-place.png")]:
-            pg.goto(base + path, wait_until="load")
-            pg.wait_for_timeout(300)
-            pg.screenshot(path=str(SHOTS / name))
-        ctx.close()
-        b.close()
-
-    if httpd:
-        httpd.shutdown()
-
-    passed = sum(1 for r in RESULTS if r["ok"])
-    total = len(RESULTS)
-    out = {"when": datetime.now(KST).isoformat(timespec="seconds"), "base": base, "passed": passed, "total": total, "checks": RESULTS}
+    passed = sum(1 for c in CHECKS if c["ok"])
+    res = {"base": base, "passed": passed, "total": len(CHECKS), "checks": CHECKS}
     ev = ROOT / "docs" / "evidence"
     ev.mkdir(parents=True, exist_ok=True)
-    (ev / "qa_result.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\nQA {passed}/{total} passed → docs/evidence/qa_result.json")
-    return 0 if passed == total else 1
+    (ev / "qa_result.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"QA {passed}/{len(CHECKS)} passed → docs/evidence/qa_result.json")
+    return 0 if passed == len(CHECKS) else 1
 
 
 if __name__ == "__main__":

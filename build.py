@@ -55,7 +55,7 @@ UI = {
  "hero_title": "AI가 추천한 한국,<br>외국인은 정말 갈 수 있나",
  "hero_lede": "AI 6곳(GenRank.com)이 꼽은 한국 여행지를 기간과 10가지 취향 %로 날짜별 코스로. 예약 전화번호·1330 통역·한국어 통화 카드까지.",
  "days_label": "며칠 머무르나요?", "days_minus": "하루 줄이기", "days_plus": "하루 늘리기",
- "dials_summary": "10가지 취향 % — 손가락으로 바꾸면 코스가 바로 바뀝니다", "dials_note": "합계가 100%가 아니어도 100%로 환산합니다. ‘근거 없음’ 테마는 0%로 잠겨 있습니다.",
+ "dials_summary": "10가지 취향 % — 손가락으로 바꾸면 코스가 바로 바뀝니다", "dials_note": "합계가 100%가 아니어도 100%로 환산합니다. ‘근거 없음’ 테마는 0%로 잠깁니다.",
  "avoid_label": "AI 1등 피하기 — 6개 AI 중 5개 이상이 똑같이 꼽은 곳은 빼고 (정렬: 이 코스 기준)", "default_course_note": "기본: 3일 · 첫 방문 배분 — 열자마자 이 코스가 나옵니다.",
  "see_full": "전체 일정 보기 ↓",
  "banner_title": "AI 답변을 전수로 세 보니", "bn_answers": "개 AI 답변", "bn_interpreter": "답변에서 ‘통역’을 말함", "bn_1330": "답변에서 ‘1330’을 말함", "bn_english": "답변에서 ‘영어’를 말함",
@@ -133,9 +133,25 @@ UI = {
  "about_ai_2": "화면·문장·코드·테스트는 AI 어시스턴트(아이비)가 작성했고, 숫자·링크는 GenRank.com API v2 실제 응답과 공공데이터로 검증했습니다.",
  "about_ai_3": "출처 표기: GenRank.com · 공공데이터포털(한국농어촌공사) · © OpenStreetMap contributors (ODbL) · Pretendard (SIL OFL 1.1).",
  "about_foot": "문의·정정: 이 페이지의 숫자는 재현 명령과 원본 해시(/finding/)로 누구나 다시 셀 수 있습니다.",
+ "notes": {
+  "arrive": "도착 · 호텔에 짐 맡기기(체크인 15:00부터, 짐 보관 가능)",
+  "checkout": "체크아웃 — 11:00까지",
+  "transfer": "",
+  "return": "숙소로 복귀(막차 전)",
+  "depart": "공항·역으로 출발 — 국내선 60분·KTX 20분 여유",
+  "free_morning": "오전 자유 시간 — 이 구역에 GenRank 근거가 남아 있지 않습니다",
+  "free_lunch": "점심 자유 — 이 구역에 GenRank 식당 근거가 없습니다(지도에서 고르세요)",
+  "lunch_onsite": "점심은 현장에서 — 종일 일정이라 GenRank 식당을 넣지 않았습니다",
+  "free_afternoon": "오후 자유 시간 — 이 구역에 GenRank 근거가 남아 있지 않습니다",
+  "free_dinner": "저녁 자유 — 이 구역에 GenRank 저녁 식당 근거가 없습니다",
+  "no_stay": "숙소 근거 없음 — GenRank 답변에 이 권역 숙소가 없습니다. 현지 예약 필요"
+ },
+ "mode": {"walk": "도보", "transit": "대중교통", "rail": "KTX·열차", "flight": "항공", "bus": "버스", "ferry": "여객선", "metro": "전철"},
+ "role": {"arrival": "도착일", "normal": "일정일", "travel_in": "이동일", "final": "귀국일", "travel_in_final": "이동일 · 귀국일"},
+ "hp": {"verified": "영업시간 확인", "check": "영업시간·휴무 확인 필요", "check_map": "지도에서 확인", "closed": "휴무", "break": "브레이크", "full": "종일", "travel": "이동", "transfer": "이동", "move": "이동", "km": "km", "min": "분", "stay_night": "숙박", "day_region": "권역", "zone": "구역", "notes_h": "일정 메모", "transit_h": "대중교통", "checkout_by": "11:00 체크아웃", "checkin_from": "15:00 체크인", "no_hours_src": "시간 확인 전 — 지도에서 확인"}
 },
 "en": {
- "site_name": "Ten Flavors", "site_sub": "열 가지 한국 · Korea route builder for visitors", "skip": "Skip to content",
+ "site_name": "Ten Flavors", "site_sub": "Korea route builder for visitors", "skip": "Skip to content",
  "nav_label": "Main menu", "nav_themes": "10 themes", "nav_finding": "Finding", "nav_about": "About & sources",
  "src_label": "Source:", "src_genrank": "GenRank.com API v2 (week of 2026-12-27 · methodology 7.3) — mentions counted across the answers of six AI models; not a quality or sales ranking.",
  "src_more": "Rural villages: Public Data Portal standard dataset (Korea Rural Community Corporation) · Coordinates © OpenStreetMap contributors (ODbL) · 1330 Travel Helpline: Korea Tourism Organization · Typeface Pretendard (SIL OFL 1.1)",
@@ -143,10 +159,10 @@ UI = {
  "foot_ai": "Hero video: AI-generated (made in-house, silent 8 s loop) · Site, copy and code written with an AI assistant and verified against real GenRank.com responses and public data.",
  "hero_cap": "Theme 10 · Best with others — AI-generated background video (silent, 8 s loop)",
  "hero_kicker": "Theme 10 · Best with others",
- "hero_title": "Korea as six AIs<br>recommend it — can a<br>foreigner really go?",
- "hero_lede": "Six AIs (GenRank.com) pick places in Korea; you set days and ten taste sliders and get a day-by-day route — with real booking phones, 1330 interpretation and Korean call cards.",
+ "hero_title": "Six AIs pick Korea.<br>Can a foreigner actually go?",
+ "hero_lede": "Set days and ten taste sliders: a day-by-day route from six AIs (GenRank.com) — with real booking phones, 1330 interpretation and Korean call cards.",
  "days_label": "How many days?", "days_minus": "One day fewer", "days_plus": "One day more",
- "dials_summary": "Ten taste sliders — move one and the route is rebuilt", "dials_note": "Totals are rescaled to 100%. Themes with no evidence stay locked at 0%.",
+ "dials_summary": "Ten taste sliders — move one and the route is rebuilt", "dials_note": "Totals are rescaled to 100%. No-evidence themes stay locked at 0%.",
  "avoid_label": "Skip the AI #1s — hide places 5 of 6 AIs named together (sorting: this route only)", "default_course_note": "Default: 3 days, first visit — this route appears the moment you open the page.",
  "see_full": "See the whole route ↓",
  "banner_title": "Counting every AI answer", "bn_answers": "AI answers", "bn_interpreter": "answers mention ‘interpretation’", "bn_1330": "answers mention ‘1330’", "bn_english": "answers mention ‘English’",
@@ -224,6 +240,22 @@ UI = {
  "about_ai_2": "The interface, copy, code and tests were written by an AI assistant and verified against real GenRank.com API v2 responses and public data.",
  "about_ai_3": "Credits: GenRank.com · Public Data Portal (Korea Rural Community Corporation) · © OpenStreetMap contributors (ODbL) · Pretendard (SIL OFL 1.1).",
  "about_foot": "Every number on this page can be recounted by anyone with the reproduce command and raw hashes (/finding/).",
+ "notes": {
+  "arrive": "Arrive · drop your bags at the hotel (check-in from 15:00; luggage storage is standard)",
+  "checkout": "Check out — by 11:00",
+  "transfer": "",
+  "return": "Back to the hotel (before the last train)",
+  "depart": "Head to the airport / station — allow 60 min for a domestic flight, 20 min for KTX",
+  "free_morning": "Free morning — no GenRank place left in this area",
+  "free_lunch": "Lunch on your own — no GenRank restaurant here (pick one on the map)",
+  "lunch_onsite": "Lunch on site — it is a full-day stop, so no GenRank restaurant is scheduled",
+  "free_afternoon": "Free afternoon — no GenRank place left in this area",
+  "free_dinner": "Dinner on your own — no GenRank dinner restaurant here",
+  "no_stay": "No GenRank hotel for this region — book locally (map / booking site)"
+ },
+ "mode": {"walk": "walk", "transit": "transit", "rail": "KTX/rail", "flight": "flight", "bus": "bus", "ferry": "ferry", "metro": "metro"},
+ "role": {"arrival": "Arrival day", "normal": "Day plan", "travel_in": "Travel day", "final": "Departure day", "travel_in_final": "Travel + departure day"},
+ "hp": {"verified": "Hours checked", "check": "Hours & closed days: check map", "check_map": "Check on the map", "closed": "Closed", "break": "Break", "full": "Full day", "travel": "Travel", "transfer": "Transfer", "move": "Move", "km": "km", "min": "min", "stay_night": "Stay", "day_region": "Region", "zone": "Area", "notes_h": "Day notes", "transit_h": "Local transit", "checkout_by": "Check out by 11:00", "checkin_from": "Check-in from 15:00", "no_hours_src": "Not checked yet — see the map"}
 },
 }
 
@@ -263,6 +295,11 @@ class Site:
         self.place_by_slug = {p["slug"]: p for p in self.places_raw}
         self.q_by_slug = {q["slug"]: q for q in self.questions_raw}
         self.village_by_id = {v["id"]: v for v in self.villages_raw}
+        # 동선 엔진(2026-12-31 재설계): 권역·구역·영업시간 메타
+        self.regions, self.place_meta = planner.load_config(ROOT)
+        self.places, self.villages = planner.enrich(self.places_raw, self.villages_raw, self.regions, self.place_meta)
+        self.place_m = {p["id"]: p for p in self.places}
+        self.village_m = {v["id"]: v for v in self.villages}
         self.villages_by_anchor = {}
         for v in self.villages_raw:
             self.villages_by_anchor.setdefault(v["anchor"], []).append(v)
@@ -313,39 +350,59 @@ class Site:
         # 첫 번째(가장 강한) 테마
         return max(p["theme_ids"], key=lambda tid: p["w"].get(str(tid), 0))
 
-    def course_days(self, course: dict, lang: str):
-        themes = self.all_themes(lang)
-        tmap = {t["id"]: t for t in themes}
-        days = []
-        for d, day in enumerate(course["itinerary"], start=1):
-            stops = []
-            prev = None
-            for st in day:
-                p = self.place_by_id[st["place_id"]]
-                tid = st["theme_id"]
-                hit = p["theme_hits"][str(tid)]
-                dist = None
-                if prev and prev.get("lat") is not None and p.get("lat") is not None:
-                    dist = round(planner.haversine(prev["lat"], prev["lon"], p["lat"], p["lon"]))
-                v = None
-                if tid == 6 and p["id"] in self.villages_by_anchor:
-                    v = self.villages_by_anchor[p["id"]][0]
-                stops.append({
-                    "place": p, "theme": tmap[tid], "hit": hit, "dist_km": dist, "village": v,
-                    "quote_model_short": short_model(p.get("quote_model", "")),
-                })
-                prev = p
-            day_themes = []
-            seen = set()
-            for s in stops:
-                if s["theme"]["id"] not in seen:
-                    seen.add(s["theme"]["id"])
-                    day_themes.append(s["theme"])
-            days.append({"day": d, "stops": stops, "themes": day_themes})
-        return days
+    def course_view(self, course: dict, lang: str):
+        """동선 코스 → 템플릿용 일차별 타임라인 뷰 (장소 카드 + 노트 + 이동 줄)."""
+        ui = UI[lang]
+        tmap = {t["id"]: self.theme(t["id"], lang) for t in self.themes_raw}
+        notes = ui["notes"]
+        out = []
+        for d in course["itinerary"]:
+            reg = self.regions["regions"][d["region"]]
+            zn = self.regions["zones"].get(d["zone"], {})
+            items = []
+            for it in d["items"]:
+                base = {"key": it["key"], "start": it["start"], "end": it["end"], "full": it.get("full"),
+                        "km": it["km"], "mode": it["mode"], "minutes": it["minutes"], "text": None, "place": None, "village": None}
+                if it.get("place_id"):
+                    if it["place_id"] in self.place_m:
+                        p = self.place_m[it["place_id"]]
+                        tid = self.theme_for_place(p)
+                        base["place"] = p
+                        base["theme"] = tmap[tid]
+                        base["hit"] = p["theme_hits"].get(str(tid))
+                        base["quote_model_short"] = short_model(p.get("quote_model", ""))
+                    else:
+                        v = self.village_m[it["place_id"]]
+                        base["village"] = v
+                    base["kind"] = "village" if base["village"] else "place"
+                else:
+                    base["kind"] = "note"
+                    if it["key"] == "transfer":
+                        tr = self.regions["regions"][d["region"]]["transfer"]
+                        base["text"] = tr[lang]
+                    else:
+                        base["text"] = notes.get(it.get("text_key") or "", "")
+                base["mode_text"] = ui["mode"].get(it["mode"] or "", "")
+                items.append(base)
+            out.append({
+                "day": d["day"], "region": d["region"], "zone": d["zone"], "role": d["role"],
+                "region_name": reg["name_" + lang], "zone_name": zn.get("name_" + lang, ""),
+                "transit": reg.get("transit_" + lang, ""),
+                "transfer": ({"mode": d["transfer"]["mode"], "minutes": d["transfer"]["minutes"],
+                              "text": reg["transfer"][lang]} if d.get("transfer") else None),
+                "items": items,
+                "role_label": ui["role"].get(d["role"], ""),
+            })
+        return out
 
-    def planner_payload(self) -> dict:
+    def course_counts(self, course_view):
+        n = sum(1 for d in course_view for i in d["items"] if i["kind"] != "note")
+        return n
+
+    def planner_payload(self, lang: str = "en") -> dict:
+        ui = UI[lang]
         return {
+            "ui": {k: ui[k] for k in ("notes", "mode", "role", "hp", "village_tag", "village_public", "call_card_link", "call_now", "open_call_card", "unanimous_badge", "evidence_k", "evidence_k2", "day_n", "week_short", "default_course_note", "hero_cap")},
             "week_start": self.week_start,
             "default_pct": {str(k): v for k, v in self.default_pct.items()},
             "themes": [
@@ -354,22 +411,25 @@ class Site:
                 for t in self.themes_raw
             ],
             "places": [
-                {k: p[k] for k in ("id", "slug", "name", "name_en", "theme_ids", "w", "unanimous", "mention_answers",
-                                   "rank", "rank_category", "theme_hits", "genrank_url", "quote", "quote_model",
-                                   "lat", "lon", "sido_ko", "sido_en", "name") }
-                for p in self.places_raw
+                {k: p.get(k) for k in ("id", "slug", "name", "name_en", "theme_ids", "w", "unanimous", "mention_answers",
+                                       "rank", "rank_category", "theme_hits", "genrank_url", "quote", "quote_model",
+                                       "lat", "lon", "sido_ko", "sido_en", "zone", "kind", "duration", "hours",
+                                       "hours_note_ko", "hours_note_en")}
+                for p in self.places
             ],
             "villages": [
-                {k: v[k] for k in ("id", "name", "phone", "phone_tel", "program", "distance_km", "sido", "sigungu", "anchor", "anchor_name")}
-                for v in self.villages_raw
+                {k: v.get(k) for k in ("id", "name", "name_en", "phone", "phone_tel", "program", "distance_km",
+                                       "sido", "sigungu", "anchor", "anchor_name", "zone", "lat", "lon")}
+                for v in self.villages
             ],
+            "regions": self.regions,
         }
 
     def base_ctx(self, lang: str, root: str, alt_href: str, title: str, desc: str, canonical: str, og_image: str, **kw) -> dict:
         ctx = {
             "lang": lang, "root": root, "alt_lang_href": alt_href, "title": title, "desc": desc,
             "canonical": canonical, "og_image": og_image, "ui": UI[lang], "week_start": self.week_start,
-            "lang_prefix": "" if lang == "ko" else "en/", "jsonld": None, "is_home": False,
+            "lang_prefix": "" if lang == "en" else "ko/", "jsonld": None, "is_home": False,
             "noindex": False, "og_type": "website", "og_title": title, "body_class": "",
         }
         ctx.update(kw)
@@ -481,7 +541,6 @@ class Site:
         self.build_404()
         self.build_sitemap()
         self.build_meta_tsv()
-        self.subset_fonts()
         print("built", self.built, "pages;", len(self.map_meta), "meta rows")
 
     def copy_assets(self):
@@ -492,19 +551,18 @@ class Site:
                 shutil.copy2(f, out / f.name)
         for name in ("hero.webm", "hero.mp4", "hero-480.webm", "hero-480.mp4", "hero-poster.webp", "hero-poster-480.webp"):
             shutil.copy2(ROOT / "assets" / name, out / name)
-        (out / "fonts").mkdir(exist_ok=True)
-        # 미리 만들어 둔 서브셋 woff2 (pyftsubset 이 없는 CI 에서도 글꼴이 빠지지 않도록) — 커밋된 파일
-        for f in (ROOT / "assets" / "fonts").glob("*.woff2"):
-            shutil.copy2(f, out / "fonts" / f.name)
+        for n in (2, 3, 4):   # 히어로 회전 클립(서울 야경 · 설악산 · 야시장)
+            for suf in (".webm", ".mp4", "-480.webm", "-480.mp4", "-poster.webp", "-poster-480.webp"):
+                shutil.copy2(ROOT / "assets" / f"hero{n}{suf}", out / f"hero{n}{suf}")
 
     # 홈 ─────────────────────────────────────────────
     def build_home(self):
         for lang in ("ko", "en"):
-            root = "" if lang == "ko" else "../"
-            prefix = "" if lang == "ko" else "en/"
-            alt = "./en/" if lang == "ko" else "../"
-            course = planner.build_course(3, self.default_pct, False, self.themes_raw, self.places_raw, self.default_pct)
-            days = self.course_days(course, lang)
+            root = "" if lang == "en" else "../"
+            prefix = "" if lang == "en" else "ko/"
+            alt = "./ko/" if lang == "en" else "../"
+            course = planner.build_course(3, self.default_pct, False, self.themes_raw, self.places, self.villages, self.default_pct, self.regions)
+            days = self.course_view(course, lang)
             ui = UI[lang]
             title = ("열 가지 한국 — AI가 추천한 한국, 외국인은 정말 갈 수 있나 · 10테마 % 코스" if lang == "ko"
                      else "Ten Flavors — Korea as six AIs recommend it, built into a % route with real phone numbers")
@@ -519,7 +577,9 @@ class Site:
                 featured["speak_ko"], featured["speak_rom"], featured["speak_en"] = self.village_phrases(featured)
             why_rows = []
             for day in days[:2]:
-                for st in day["stops"]:
+                for st in day["items"]:
+                    if st["kind"] == "note" or not st.get("place"):
+                        continue
                     p = st["place"]
                     h = st["hit"]
                     why_rows.append({
@@ -531,7 +591,12 @@ class Site:
                 lang, root, alt, title, desc, self.abs(prefix), SITE + og,
                 is_home=True, themes=self.all_themes(lang), default_pct=self.default_pct,
                 default_course=course, course_days=days, f=f, featured_village=featured,
-                why_rows=why_rows, planner_json=json.dumps(self.planner_payload(), ensure_ascii=False),
+                hero_clips=[{"webm": f"{root}assets/hero{s}.webm", "mp4": f"{root}assets/hero{s}.mp4",
+                             "webm480": f"{root}assets/hero{s}-480.webm", "mp4480": f"{root}assets/hero{s}-480.mp4",
+                             "poster": f"{root}assets/hero{s}-poster.webp", "poster480": f"{root}assets/hero{s}-poster-480.webp"}
+                            for s in ("", 2, 3, 4)],
+                course_share=course["share"],
+                why_rows=why_rows, planner_json=json.dumps(self.planner_payload(lang), ensure_ascii=False),
                 body_class="page-home",
             )
             jsonld = {"@context": "https://schema.org", "@type": "WebSite", "name": ui["site_name"], "url": self.abs(prefix),
@@ -545,11 +610,11 @@ class Site:
     # 테마 ───────────────────────────────────────────
     def build_themes(self):
         for lang in ("ko", "en"):
-            prefix = "" if lang == "ko" else "en/"
+            prefix = "" if lang == "en" else "ko/"
             for t in self.themes_raw:
                 tid = t["id"]
-                root = "../../" if lang == "ko" else "../../../"
-                alt = f"../../en/theme/{tid}/" if lang == "ko" else f"../../../theme/{tid}/"
+                root = "../../" if lang == "en" else "../../../"
+                alt = f"../../ko/theme/{tid}/" if lang == "en" else f"../../../theme/{tid}/"
                 th = self.theme(tid, lang)
                 ui = UI[lang]
                 places = []
@@ -578,13 +643,13 @@ class Site:
     # 장소 ───────────────────────────────────────────
     def build_places(self):
         for lang in ("ko", "en"):
-            prefix = "" if lang == "ko" else "en/"
+            prefix = "" if lang == "en" else "ko/"
             for p in self.places_raw:
                 tid = self.theme_for_place(p)
                 th = self.theme(tid, lang)
                 ui = UI[lang]
-                root = "../../" if lang == "ko" else "../../../"
-                alt = f"../../en/place/{p['slug']}/" if lang == "ko" else f"../../../place/{p['slug']}/"
+                root = "../../" if lang == "en" else "../../../"
+                alt = f"../../ko/place/{p['slug']}/" if lang == "en" else f"../../../place/{p['slug']}/"
                 hit = p["theme_hits"][str(tid)]
                 hits = []
                 for h in p["hits"]:
@@ -617,7 +682,7 @@ class Site:
     def build_questions(self):
         lang = "ko"
         ui = UI[lang]
-        prefix = ""
+        prefix = "ko/"
         for q in self.questions_raw:
             q2 = dict(q)
             ents = []
@@ -629,10 +694,10 @@ class Site:
             title = f"{q['text']} — AI 6곳의 답변과 장소 | {ui['site_name']}"
             desc = f"GenRank.com 질문 '{q['text']}' — 2026-12-27 주 측정, AI 답변 {q['answers']}개. AI 6곳이 꼽은 장소와 원문 링크. 출처: GenRank.com"
             og = self.make_og(f"og/question-{q['slug']}.jpg", f"GenRank.com 질문 · {q['week_start']}", q["text"], f"AI {q['answers']}곳의 답변 · 관련 테마 {len(q['themes'])}개")
-            ctx = self.base_ctx(lang, "../../", "../../en/", title, desc, self.abs(f"question/{q['slug']}/"), SITE + og,
+            ctx = self.base_ctx(lang, "../../../", "../../../", title, desc, self.abs(f"ko/question/{q['slug']}/"), SITE + og,
                                 q=q2, body_class="page-question")
-            self.write(f"question/{q['slug']}/index.html", self.env.get_template("question.html").render(**ctx))
-            self.log_meta(f"/question/{q['slug']}/", title, desc, og)
+            self.write(f"ko/question/{q['slug']}/index.html", self.env.get_template("question.html").render(**ctx))
+            self.log_meta(f"/ko/question/{q['slug']}/", title, desc, og)
 
     # 카테고리 ───────────────────────────────────────
     def build_categories(self):
@@ -650,10 +715,10 @@ class Site:
             title = f"{c['name_ko']} — GenRank.com 2026-12-27 주 순위와 국내 장소 | {ui['site_name']}"
             desc = f"GenRank.com {c['name_ko']} 카테고리(전체 {c['total']}곳) 2026-12-27 주 순위 중 국내 장소 {len(rows)}곳. 장소별 근거·출처 링크. 출처: GenRank.com"
             og = self.make_og(f"og/category-{key}.jpg", "GenRank.com 카테고리", c["name_ko"], f"{c['total']}곳 · 2026-12-27 주")
-            ctx = self.base_ctx("ko", "../../", f"../../en/", title, desc, self.abs(f"category/{key}/"), SITE + og,
+            ctx = self.base_ctx("ko", "../../../", "../../../", title, desc, self.abs(f"ko/category/{key}/"), SITE + og,
                                 cat=cat, rows=rows, week_label=c["week_start"], body_class="page-category")
-            self.write(f"category/{key}/index.html", self.env.get_template("category.html").render(**ctx))
-            self.log_meta(f"/category/{key}/", title, desc, og)
+            self.write(f"ko/category/{key}/index.html", self.env.get_template("category.html").render(**ctx))
+            self.log_meta(f"/ko/category/{key}/", title, desc, og)
 
     # 코스(프리셋) ────────────────────────────────────
     def presets(self):
@@ -680,24 +745,24 @@ class Site:
 
     def build_courses(self):
         for lang in ("ko", "en"):
-            prefix = "" if lang == "ko" else "en/"
+            prefix = "" if lang == "en" else "ko/"
             ui = UI[lang]
             for (slug, name_ko, name_en, days, pct, avoid, desc_ko, desc_en) in self.presets():
-                root = "../../" if lang == "ko" else "../../../"
-                alt = f"../../en/course/{slug}/" if lang == "ko" else f"../../../course/{slug}/"
+                root = "../../" if lang == "en" else "../../../"
+                alt = f"../../ko/course/{slug}/" if lang == "en" else f"../../../course/{slug}/"
                 pct_full = {i: int(pct.get(i, 0)) for i in range(1, 11)}
-                course = planner.build_course(days, pct_full, avoid, self.themes_raw, self.places_raw, self.default_pct)
-                cdays = self.course_days(course, lang)
+                course = planner.build_course(days, pct_full, avoid, self.themes_raw, self.places, self.villages, self.default_pct, self.regions)
+                cdays = self.course_view(course, lang)
                 name = name_ko if lang == "ko" else name_en
                 desc_p = desc_ko if lang == "ko" else desc_en
                 preset_pcts = [{"key": t["key"], "name": t["name_ko"] if lang == "ko" else t["name_en"], "pct": pct.get(t["id"], 0)} for t in self.themes_raw if pct.get(t["id"], 0) > 0]
                 title = f"{name} — {ui['site_name']} 코스" if lang == "ko" else f"{name} — {ui['site_name']} route"
-                desc = f"{desc_p} 장소 {sum(len(d['stops']) for d in cdays)}곳 · GenRank.com 2026-12-27 주 측정."
+                desc = f"{desc_p} " + (f"장소 {self.course_counts(cdays)}곳 · " if lang == "ko" else f"{self.course_counts(cdays)} stops · ") + "GenRank.com 2026-12-27 주 측정."
                 og = self.make_og(f"og/course-{slug}-{lang}.jpg", ui["course_k"], name, desc_p[:80])
                 ctx = self.base_ctx(lang, root, alt, title, desc, self.abs(f"{prefix}course/{slug}/"), SITE + og,
                                     preset={"name": name, "desc": desc_p, "days": days, "avoid": avoid},
                                     preset_pcts=preset_pcts, course=course, course_days=cdays, share=course["share"],
-                                    planner_json=json.dumps(self.planner_payload(), ensure_ascii=False), body_class="page-course")
+                                    planner_json=json.dumps(self.planner_payload(lang), ensure_ascii=False), body_class="page-course")
                 self.write(f"{prefix}course/{slug}/index.html", self.env.get_template("course.html").render(**ctx))
                 self.log_meta(f"/{prefix}course/{slug}/", title, desc, og)
 
@@ -724,12 +789,12 @@ class Site:
             title = f"{v['name']} 전화·통역 카드 — {v['phone']} | {ui['site_name']}"
             desc = f"공공데이터 전국농어촌체험휴양마을표준데이터의 실제 번호 {v['phone']}. 한국어 통화 문장·발음·듣기·1330 통역 연결. {v['anchor_name']}에서 {v['distance_km']}km."
             og = self.make_og(f"og/call-{v['id']}.jpg", "전화·통역 카드 · 농어촌체험휴양마을", v["name"], f"{v['phone']}")
-            ctx = self.base_ctx("ko", "../../", "../../en/", title, desc, self.abs(f"call/{v['id']}/"), SITE + og,
+            ctx = self.base_ctx("ko", "../../../", "../../../ko/", title, desc, self.abs(f"ko/call/{v['id']}/"), SITE + og,
                                 mode="village", card=card, cards=cards,
-                                back_href=(f"../../place/{self.place_by_id[v['anchor']]['slug']}/" if v["anchor"] in self.place_by_id else "../../theme/6/"),
+                                back_href=(f"../../../place/{self.place_by_id[v['anchor']]['slug']}/" if v["anchor"] in self.place_by_id else "../../../theme/6/"),
                                 body_class="page-call")
-            self.write(f"call/{v['id']}/index.html", self.env.get_template("call.html").render(**ctx))
-            self.log_meta(f"/call/{v['id']}/", title, desc, og)
+            self.write(f"ko/call/{v['id']}/index.html", self.env.get_template("call.html").render(**ctx))
+            self.log_meta(f"/ko/call/{v['id']}/", title, desc, og)
         # 장소 카드
         for p in self.places_raw:
             tid = self.theme_for_place(p)
@@ -747,10 +812,10 @@ class Site:
             title = f"{p['name']} 전화·통역 카드 — 택시·식당 제시 문장과 1330 | {ui['site_name']}"
             desc = f"{p['name']}에서 쓸 한국어 제시 카드(택시·주문·예약 확인)와 큰 글씨 문장, 듣기, 1330 관광통역안내 연결."
             og = self.make_og(f"og/call-{p['slug']}.jpg", "전화·통역 카드 · " + th["name"], p["name"], "택시 · 주문 · 1330")
-            ctx = self.base_ctx("ko", "../../", f"../../en/place/{p['slug']}/", title, desc, self.abs(f"call/{p['slug']}/"), SITE + og,
-                                mode="place", card=card, cards=cards, back_href=f"../../place/{p['slug']}/", body_class="page-call")
-            self.write(f"call/{p['slug']}/index.html", self.env.get_template("call.html").render(**ctx))
-            self.log_meta(f"/call/{p['slug']}/", title, desc, og)
+            ctx = self.base_ctx("ko", "../../../", f"../../../ko/", title, desc, self.abs(f"ko/call/{p['slug']}/"), SITE + og,
+                                mode="place", card=card, cards=cards, back_href=f"../../../place/{p['slug']}/", body_class="page-call")
+            self.write(f"ko/call/{p['slug']}/index.html", self.env.get_template("call.html").render(**ctx))
+            self.log_meta(f"/ko/call/{p['slug']}/", title, desc, og)
 
     # 발견 ───────────────────────────────────────────
     def build_finding(self):
@@ -771,9 +836,9 @@ class Site:
             examples[k] = [{"snippet": e["snippet"], "model_short": short_model(e["model"]), "question": e["question"],
                             "question_text": e["question_text"]} for e in tw["examples"][k][:6]]
         for lang in ("ko", "en"):
-            prefix = "" if lang == "ko" else "en/"
-            root = "../" if lang == "ko" else "../../"
-            alt = "../en/finding/" if lang == "ko" else "../../finding/"
+            prefix = "" if lang == "en" else "ko/"
+            root = "../" if lang == "en" else "../../"
+            alt = "../ko/finding/" if lang == "en" else "../../finding/"
             ui_l = UI[lang]
             title = (f"발견: AI 답변 {f['answers_this_week']}건 중 ‘통역’ {tw['terms']['interpreter']['answers']}건 · ‘1330’ {tw['terms']['tourist_help_1330']['answers']}건 | {ui_l['site_name']}" if lang == "ko"
                      else f"Finding: 0 of {f['answers_this_week']} AI answers mention interpretation or 1330 | {ui_l['site_name']}")
@@ -789,9 +854,9 @@ class Site:
     # 안내 ───────────────────────────────────────────
     def build_about(self):
         for lang in ("ko", "en"):
-            prefix = "" if lang == "ko" else "en/"
-            root = "../" if lang == "ko" else "../../"
-            alt = "../en/about/" if lang == "ko" else "../../about/"
+            prefix = "" if lang == "en" else "ko/"
+            root = "../" if lang == "en" else "../../"
+            alt = "../ko/about/" if lang == "en" else "../../about/"
             ui = UI[lang]
             title = f"{ui['nav_about']} — {ui['site_name']}" if lang == "ko" else f"About & sources — {ui['site_name']}"
             desc = ("열 가지 한국의 산식·데이터 출처·라이선스·한계(전화·통역을 대신하지 않음, 좋아요는 브라우저에만 저장, TourAPI 미사용) · AI 도구 제작 기재."
@@ -806,7 +871,7 @@ class Site:
         ui = UI["ko"]
         og = "/assets/og-hero.jpg"
         # GH Pages 404 는 어느 깊이에서도 열리므로 사이트 루트 절대경로(/genrank-korea-route/)를 쓴다
-        ctx = self.base_ctx("ko", "/genrank-korea-route/", "/genrank-korea-route/en/", f"찾는 페이지가 없습니다 — {ui['site_name']}", "요청한 주소의 페이지가 없습니다. 첫 화면으로 돌아가세요.", SITE + "/404.html", SITE + og, noindex=True, body_class="page-404")
+        ctx = self.base_ctx("en", "/genrank-korea-route/", "/genrank-korea-route/ko/", "Page not found — Ten Flavors", "The page you asked for does not exist. Go back to the start.", SITE + "/404.html", SITE + og, noindex=True, body_class="page-404")
         self.write("404.html", self.env.get_template("404.html").render(**ctx))
 
     # sitemap / meta / fonts ─────────────────────────
@@ -815,7 +880,7 @@ class Site:
         body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
         for u in sorted(urls):
             loc = SITE + (u if u.startswith("/") else "/" + u)
-            pri = "1.0" if u in ("/", "/en/") else ("0.8" if u.startswith("/theme") or u.startswith("/en/theme") else "0.6")
+            pri = "1.0" if u in ("/", "/ko/") else ("0.8" if u.startswith("/theme") or u.startswith("/ko/theme") else "0.6")
             body.append(f"  <url><loc>{loc}</loc><changefreq>weekly</changefreq><priority>{pri}</priority></url>")
         body.append("</urlset>")
         (DIST / "sitemap.xml").write_text("\n".join(body) + "\n", encoding="utf-8")

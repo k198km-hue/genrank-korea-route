@@ -40,6 +40,11 @@ def default_pct():
     return {int(k): v for k, v in cfg["default_preset"]["pct"].items()}
 
 
+REGIONS, PLACE_META = planner.load_config(ROOT)
+PLACES_M, VILLAGES_M = planner.enrich(PLACES, VILLAGES, REGIONS, PLACE_META)
+SITES = {s["id"]: s for s in planner.build_sites(PLACES_M, VILLAGES_M, REGIONS)}
+
+
 # ── 1. 스냅샷 무결성 ─────────────────────────────────────────────
 def test_meta_counts_consistent():
     c = META["counts"]
@@ -149,63 +154,183 @@ def test_raw_fingerprint_stable():
     assert len(res) >= 67
 
 
-# ── 3. 산식 ────────────────────────────────────────────────────
+# ── 3. 동선 산식 + 현실 제약 (2026-12-31 전면 재설계) ──────────────
 def build(days, pct, avoid=False):
-    return planner.build_course(days, pct, avoid, THEMES, PLACES, default_pct())
+    return planner.build_course(days, pct, avoid, THEMES, PLACES_M, VILLAGES_M, default_pct(), REGIONS)
 
 
-def test_default_course():
+def ids_of(course):
+    """하루의 장소들(숙소는 연박으로 반복되므로 제외)."""
+    return [i["place_id"] for d in course["itinerary"] for i in d["items"] if i["place_id"] and i["key"] != "stay"]
+
+
+PRESETS = {
+    "default": default_pct(),
+    "farm": {1: 0, 3: 0, 4: 0, 5: 0, 6: 100, 8: 0, 9: 0, 10: 0, 2: 0, 7: 0},
+    "hike": {1: 0, 3: 40, 4: 0, 5: 0, 6: 0, 8: 0, 9: 0, 10: 60, 2: 0, 7: 0},
+    "food": {1: 0, 3: 0, 4: 100, 5: 0, 6: 0, 8: 0, 9: 0, 10: 0, 2: 0, 7: 0},
+    "korean": {1: 100, 3: 0, 4: 0, 5: 0, 6: 0, 8: 0, 9: 0, 10: 0, 2: 0, 7: 0},
+    "date": {1: 0, 3: 0, 4: 0, 5: 0, 6: 0, 8: 100, 9: 0, 10: 0, 2: 0, 7: 0},
+    "solo": {1: 0, 3: 0, 4: 0, 5: 0, 6: 0, 8: 0, 9: 100, 10: 0, 2: 0, 7: 0},
+    "together": {1: 0, 3: 0, 4: 0, 5: 0, 6: 0, 8: 0, 9: 0, 10: 100, 2: 0, 7: 0},
+    "experience": {1: 0, 3: 0, 4: 0, 5: 100, 6: 0, 8: 0, 9: 0, 10: 0, 2: 0, 7: 0},
+}
+ALL_CASES = [(name, days, avoid) for name in PRESETS for days in range(1, 15) for avoid in (False, True)]
+
+
+def test_default_course_basic():
     c = build(3, default_pct())
-    assert sum(c["alloc"].values()) == 9
-    assert len(c["itinerary"]) == 3 and all(len(d) == 3 for d in c["itinerary"])
-    ids = [x["place_id"] for d in c["itinerary"] for x in d]
-    assert len(ids) == len(set(ids)) == 9
+    assert len(c["itinerary"]) == 3
+    assert c["blocks"] == [{"region": "seoul", "days": 2}, {"region": "gyeonggi", "days": 1}]
     assert c["share"] == "d3-p25.0.15.25.15.10.0.0.0.10-a0"
-    # 기본 배분： 7·8·9 테마(0%)는 나오지 않는다
-    tids = {x["theme_id"] for d in c["itinerary"] for x in d}
-    assert tids <= {1, 3, 4, 5, 6, 10}
+    ids = ids_of(c)
+    assert len(ids) == len(set(ids)) and len(ids) >= 6
 
 
-def test_theme_only_and_round_robin():
-    pct = {4: 100}
-    c = build(2, pct)
-    assert all(x["theme_id"] == 4 for d in c["itinerary"] for x in d)
-    assert c["alloc"]["4"] == 6
-
-
-def test_pct_normalization_when_sum_not_100():
+def test_pct_normalization_and_zero_fallback():
     a = build(3, {1: 50, 4: 50})
     b = build(3, {1: 100, 4: 100})
     assert a["itinerary"] == b["itinerary"]
-
-
-def test_zero_pct_falls_back_to_default():
     z = build(3, {i: 0 for i in range(1, 11)})
-    d = build(3, default_pct())
-    assert z["itinerary"] == d["itinerary"]
+    assert z["itinerary"] == build(3, default_pct())["itinerary"]
 
 
-def test_days_limits_and_no_duplicates():
-    c = build(14, default_pct())
-    stops = [x["place_id"] for d in c["itinerary"] for x in d]
-    assert len(stops) == 42 == len(set(stops))
-    assert len(c["itinerary"]) == 14
-    c1 = build(1, default_pct())
-    assert len(c1["itinerary"]) == 1 and len(c1["itinerary"][0]) == 3
+def test_every_day_has_a_place_except_ulleungdo_transfer_days():
+    for name, days, avoid in ALL_CASES:
+        c = build(days, PRESETS[name], avoid)
+        for d in c["itinerary"]:
+            has = any(i["place_id"] and i["key"] != "stay" for i in d["items"])
+            if not has:
+                assert d["region"] == "ulleungdo" and d["role"] in ("travel_in", "final"), (name, days, avoid, d["day"], d["region"], d["role"])
 
 
-def test_avoid_unanimous():
+def test_hard_rule_no_mixed_regions_in_a_day():
+    for name, days, avoid in ALL_CASES:
+        c = build(days, PRESETS[name], avoid)
+        for d in c["itinerary"]:
+            regs = {SITES[i["place_id"]]["region"] for i in d["items"] if i["place_id"]}
+            assert len(regs) <= 1 and (not regs or regs == {d["region"]}), (name, days, avoid, d["day"], regs, d["region"])
+
+
+def test_hard_rule_zone_uniform_and_island_blocks():
+    for name, days, avoid in ALL_CASES:
+        c = build(days, PRESETS[name], avoid)
+        runs = []
+        for d in c["itinerary"]:
+            if runs and runs[-1][0] == d["region"]:
+                runs[-1][1] += 1
+            else:
+                runs.append([d["region"], 1])
+            zones = {SITES[i["place_id"]]["zone"] for i in d["items"] if i["place_id"] and i["key"] != "stay"}
+            assert len(zones) <= 1, (name, days, avoid, d["day"], zones)
+            kinds = [SITES[i["place_id"]]["kind"] for i in d["items"] if i["place_id"]]
+            assert not ("island" in kinds and len(kinds) > 1), (name, days, avoid, d["day"], kinds)   # 섬+다른 곳 같은 날 금지
+        assert [(b["region"], b["days"]) for b in c["blocks"]] == [(r, n) for r, n in runs], (name, days, avoid)
+        for r, n in runs:
+            if r == "ulleungdo":
+                assert n >= 3, (name, days, avoid)      # 울릉도는 3일 단독 블록
+            if r == "jeju":
+                assert n >= 2, (name, days, avoid)      # 제주는 2일 이상 단독 블록
+        if days <= 5:
+            assert not any(r == "ulleungdo" for r, _ in runs)
+
+
+def test_hard_rule_distance_and_travel_time():
+    for name, days, avoid in ALL_CASES:
+        c = build(days, PRESETS[name], avoid)
+        for d in c["itinerary"]:
+            lim = 25 if d["region"] == "seoul" else 60
+            for it in d["items"]:
+                if it["km"] is not None:
+                    assert it["km"] <= lim, (name, days, avoid, d["day"], it["key"], it["km"])
+                if it["minutes"] is not None and it["mode"] in ("walk", "transit"):
+                    assert it["minutes"] <= 45, (name, days, avoid, d["day"], it["key"], it["minutes"])
+
+
+def test_hard_rule_timeline_hours_checkin_checkout_last_train():
+    def hm(s):
+        h, m = s.split(":")
+        return int(h) * 60 + int(m)
+    for name, days, avoid in ALL_CASES:
+        c = build(days, PRESETS[name], avoid)
+        for d in c["itinerary"]:
+            items = d["items"]
+            # 1) 시간 단조 증가·겹침 0
+            for a, b in zip(items, items[1:]):
+                if b["key"] == "lunch" and b.get("text_key") == "lunch_onsite":
+                    continue      # 종일 일정 안의 '현장 점심' 메모는 겹침 허용
+                assert hm(b["start"]) >= hm(a["end"]), (name, days, avoid, d["day"], a["key"], a["end"], b["key"], b["start"])
+            # 2) 이동시간 반영: 도착 ≤ 다음 일정 시작
+            prev = None
+            for it in items:
+                if it["place_id"] is None:
+                    continue
+                if prev is not None and it["minutes"] is not None:
+                    assert hm(it["start"]) >= hm(prev["end"]) + it["minutes"], (name, days, avoid, d["day"], it["key"], it["start"], prev["end"], it["minutes"])
+                prev = it
+            # 3) 체크인 15:00 이후 · 체크아웃 11:00 이전
+            for it in items:
+                if it["key"] == "stay" and it["place_id"]:
+                    assert hm(it["start"]) >= 900, (name, days, avoid, d["day"], it["start"])
+                if it["key"] == "checkout":
+                    assert hm(it["end"]) <= 660, (name, days, avoid, d["day"], it["end"])
+            # 4) 막차 안전: 22:30 이후 새 이동 0 · 하루 종료 ≤ 22:30
+            for it in items:
+                assert hm(it["start"]) <= 1350, (name, days, avoid, d["day"], it["key"], it["start"])
+            assert hm(items[-1]["end"]) <= 1350
+            # 5) 점심 12:00~14:00 · 저녁 18:00~20:30 안
+            for it in items:
+                if it["key"] == "lunch" and it["place_id"]:
+                    assert 720 <= hm(it["start"]) <= 810 and hm(it["end"]) <= 840, (name, days, avoid, d["day"], it["start"], it["end"])
+                if it["key"] == "dinner" and it["place_id"]:
+                    assert 1080 <= hm(it["start"]) <= 1140 and hm(it["end"]) <= 1260, (name, days, avoid, d["day"], it["start"], it["end"])
+                # 6) 확인된 영업시간 안에 들어갔는가
+                if it["place_id"]:
+                    site = SITES[it["place_id"]]
+                    if site.get("hours"):
+                        slot = it["key"] if it["key"] in ("lunch", "dinner") else "view"
+                        w = planner._hours_fit(site, slot, hm(it["start"]), hm(it["end"]) - hm(it["start"]))
+                        assert w == hm(it["start"]), (name, days, avoid, d["day"], it["key"], site["name"], it["start"], it["end"])
+
+
+def test_hours_data_is_only_for_verified_places():
+    verified = [s for s in SITES.values() if s.get("hours")]
+    assert len(verified) >= 12
+    for s in verified:
+        h = s["hours"]
+        assert h.get("src") and h.get("checked") == "2026-12-31" and h.get("note_ko") and h.get("note_en")
+    # 대표 식당(밍글스·정식당·우래옥)은 실제 시간이 들어 있다
+    byname = {s["name"]: s for s in SITES.values()}
+    assert byname["밍글스"]["hours"]["break"] == ["15:00", "18:00"] and "Mon" in byname["밍글스"]["hours"]["closed"]
+    assert byname["정식당"]["hours"]["break"] == ["15:00", "17:30"]
+    assert "Mon" in byname["우래옥"]["hours"]["closed"]
+
+
+def test_avoid_unanimous_and_variety():
     c = build(3, default_pct(), avoid=True)
-    ids = [x["place_id"] for d in c["itinerary"] for x in d]
+    ids = ids_of(c)
     by_id = {p["id"]: p for p in PLACES}
-    assert len(ids) == 9 and len(set(ids)) == 9
+    assert len(ids) == len(set(ids))
     assert all(not by_id[i]["unanimous"] for i in ids)
-    plain = [x["place_id"] for d in build(3, default_pct())["itinerary"] for x in d]
-    assert ids != plain  # 만장일치를 뺐으므로 다른 코스가 나와야 한다
+    assert ids != ids_of(build(3, default_pct()))
+    # 14일은 여러 권역을 순서대로 (서울 → … ) 돈다
+    c14 = build(14, default_pct())
+    assert [b["region"] for b in c14["blocks"]][0] == "seoul"
+    assert len(c14["blocks"]) >= 3
+    # 1일은 서울만
+    assert build(1, default_pct())["blocks"] == [{"region": "seoul", "days": 1}]
+
+
+def test_ulleungdo_jeju_blocks_when_asked():
+    # 농어촌 100% · 7일 → 울릉도 3일 단독 블록
+    c = build(7, PRESETS["farm"])
+    assert any(b["region"] == "ulleungdo" and b["days"] == 3 for b in c["blocks"])
+    # 기본 · 7일 → 제주 3일 (서울 4 + 제주 3)
+    c7 = build(7, default_pct())
+    assert [(b["region"], b["days"]) for b in c7["blocks"]] == [("seoul", 4), ("jeju", 3)]
 
 
 def test_unanimous_definition():
-    # 만장일치 = 한 질문에서 6개 중 5개 이상이 답으로 꼽음
     for p in PLACES:
         if p["unanimous"]:
             top = max(p["hits"], key=lambda h: h["answers"])
@@ -228,9 +353,14 @@ def test_dist_exists_and_page_kinds():
             k = "en/" + (rel[1] if len(rel) > 2 else "home")
         kinds[k] = kinds.get(k, 0) + 1
     assert kinds.get("theme") == 10 and kinds.get("place") == 70
-    assert kinds.get("question") == 67 and kinds.get("category") == 17
-    assert kinds.get("course") == 8 and kinds.get("call") == 87 and kinds.get("finding") == 1
-    assert kinds.get("en/place") == 70 and kinds.get("en/theme") == 10
+    assert kinds.get("course") == 8 and kinds.get("finding") == 1 and kinds.get("about") == 1
+    assert kinds.get("ko") >= 1
+    ko = {}
+    for p in pages:
+        rel = p.relative_to(DIST).parts
+        if rel[0] == "ko" and len(rel) > 1:
+            ko[rel[1]] = ko.get(rel[1], 0) + 1
+    assert ko.get("theme") == 10 and ko.get("place") == 70 and ko.get("question") == 67 and ko.get("category") == 17 and ko.get("call") == 87 and ko.get("course") == 8
 
 
 def test_every_page_has_meta_and_unique_titles():
@@ -296,21 +426,31 @@ def test_assets_budget():
 def test_home_contains_first_screen_default_course():
     html = (DIST / "index.html").read_text(encoding="utf-8")
     # 첫 화면(무입력) 기본 코스가 HTML 안에 그대로 있다(SSR)
-    assert "hero-summary" in html and "국립중앙박물관" in html
-    assert 'id="hero-video"' in html and 'poster="assets/hero-poster.webp"' in html
+    # 첫 진입은 영어(lang="en") · 첫 화면 무입력 기본 코스가 HTML 안에 그대로 있다(SSR)
+    assert html.startswith("<!doctype html>\n<html lang=\"en\">")
+    assert "hero-summary" in html and "hero-video" in html
     assert html.count('data-theme="') >= 10
-    # 10개 테마 슬라이더
     assert len(re.findall(r'id="pct-\d+"', html)) == 10
-    # 영상에 src 를 미리 넣지 않는다(preload none, JS 가 첫 페인트 뒤 주입)
+    # 영상은 여러 클립(4편) — src 를 미리 넣지 않는다(preload none, JS 가 첫 페인트 뒤 주입·회전)
     v = re.search(r"<video[^>]*>", html).group(0)
-    assert "src=" not in v and 'preload="none"' in v
-    # 폰트 프리로드
-    assert "pretendard-400.woff2" in html
+    assert "src=" not in v and 'preload="none"' in v and "data-clips" in v
+    import json as _json
+    clips = _json.loads(re.search(r"data-clips='([^']+)'", v).group(1).replace("&#39;", "'"))
+    assert len(clips) == 4
+    for c in clips:
+        for k in ("webm", "mp4", "webm480", "mp4480", "poster"):
+            assert (DIST / c[k].replace("../", "")).exists(), c[k]
+    # 맑은 고딕 우선(웹폰트 없음)
+    assert 'Malgun Gothic' in html or "Malgun Gothic" in (DIST / "assets" / "style.css").read_text(encoding="utf-8")
+    assert "pretendard" not in (DIST / "assets" / "style.css").read_text(encoding="utf-8").lower()
+    # 한국어 판은 /ko/
+    ko = (DIST / "ko" / "index.html").read_text(encoding="utf-8")
+    assert '<html lang="ko">' in ko and "AI가 추천한 한국" in ko
 
 
 def test_call_pages_have_real_phone_and_1330():
     v = VILLAGES[0]
-    html = (DIST / "call" / v["id"] / "index.html").read_text(encoding="utf-8")
+    html = (DIST / "ko" / "call" / v["id"] / "index.html").read_text(encoding="utf-8")
     assert f'href="tel:{v["phone_tel"]}"' in html
     assert 'href="tel:1330"' in html and 'href="tel:+8221330"' in html
     assert "speechSynthesis" in (DIST / "assets" / "app.js").read_text(encoding="utf-8")
@@ -334,10 +474,12 @@ def test_no_fake_social_proof():
         assert "좋아요한 사람" not in t or "서버가 아니라" in t or "N명" in t
 
 
-def test_fonts_present_in_dist():
-    f = DIST / "assets" / "fonts"
-    for n in ("pretendard-400.woff2", "pretendard-700.woff2"):
-        assert (f / n).stat().st_size > 20_000, n
+def test_hero_rotation_clips_present():
+    for n in ("hero2", "hero3", "hero4"):
+        for suf in (".webm", ".mp4", "-480.webm", "-480.mp4", "-poster.webp", "-poster-480.webp"):
+            f = DIST / "assets" / f"{n}{suf}"
+            assert f.exists() and f.stat().st_size > 10_000, f.name
+    assert not (DIST / "assets" / "fonts").exists()
 
 
 def test_internal_links_and_assets_exist():

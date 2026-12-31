@@ -1,19 +1,38 @@
-"""코스 짜기 산식 — Python 판. static/planner.js 와 같은 규칙(테스트가 둘의 결과를 대조한다).
+"""코스 짜기 산식 — Python 판. static/planner.js 와 **같은 규칙·같은 결과**(테스트가 대조한다).
 
-입력: days(1~14), pct({테마id: 0~100}), avoid(bool, 'AI 1등 피하기')
-1) 배정 가능한 테마(placeable)만으로 pct 를 정규화(모두 0이면 기본 배분).
-2) 슬롯 = days × 3. 최대잔여법으로 테마별 슬롯 수를 배정(동률이면 테마 번호 작은 쪽).
-3) 슬롯 순서를 하루 3칸에 라운드로빈으로 펼침: 하루 d 의 s번째 칸 = 슬롯[s*days + d].
-4) 하루 안에서 장소를 고를 때: 같은 날 이미 고른 곳과 35km 이내면 가중치 그대로,
-   90km 이내 0.35배, 그 밖 0.12배(좌표 없는 곳 0.5배). avoid 면 만장일치(unanimous) 장소 제외.
-   그 테마 장소가 떨어지면 남은 슬롯이 있는 다음 테마(배정 많은 순)에서 채운다.
+2026-12-31 전면 재설계: 현실 동선(권역·구역·섬 단독 블록·영업시간·이동시간·체크인/아웃·막차).
+
+입력  days(1~14), pct({테마id:0~100}), avoid(bool), themes, places(메타 병합), villages, default_pct, regions
+
+1) 정규화: 배정 가능한 테마(placeable)로 pct 를 합 1 로. 모두 0이면 기본 배분.
+2) 장소 점수 s(p) = Σ_t pct[t] × w(p,t)  (농어촌 마을은 테마6 가중 0.55 고정)
+3) 권역 배분(plan_blocks):
+   - 1~2일: 서울만
+   - 3~4일: 서울 (days-1) + 당일권역 1일(경기·인천 또는 강원, 점수 높은 쪽)
+   - 5~7일: 서울 + 최대 1개 권역 (남은 일수만큼: 제주 2~3일 · 부산 2일 · 경기 1일 …)
+   - 8~14일: 서울 + 최대 3개 권역(8~10일 3, 11~14일 4개 권역)
+   - 섬(제주 min 2, 울릉도 min 3, 남해안 1)은 통째 블록으로만, 육지와 같은 날 섞지 않는다. 울릉도는 7일 이상만.
+4) 구역(zone): 한 날은 반드시 한 구역 안에서만. 구역 안에서도 연속 장소 간 이동 ≤ 45분(대략 도보/대중교통 추정).
+5) 하루 타임라인(분 단위):
+   오전 09:30–11:30 · 점심 12:00–13:30 · 오후 14:00–17:00 · 체크인 15:00 이후 · 저녁 18:00–20:30 · 21:30 전 복귀
+   - 첫날: 짐 맡기기 09:30, 오전 10:00~12:00
+   - 권역 이동일: 08:30 체크아웃 → 전이(비행·KTX·버스·여객선) → 도착 후 점심·오후·저녁
+   - 마지막 날: 09:00 오전 → 10:30~11:00 체크아웃 → 점심 → 오후 → 공항/역 이동(국내선 60분·KTX 20분 여유)
+   - 종일 장소(설악산·한라산·에버랜드…)는 오전~오후를 통째로 채운다.
+6) 영업시간: 확인된 곳(hours)만 시간표에 맞춘다(열기 전이면 늦춰 시작, 닫기 전이면 그 슬롯 후보에서 제외).
+   확인 안 된 곳은 시간 제약 없이 넣되 화면에 'Hours & closed days: check map' 로 표시한다.
 """
 from __future__ import annotations
 
 import hashlib
 import math
 
-SLOTS_PER_DAY = 3
+SLOT_KEYS = ["morning", "lunch", "afternoon", "dinner", "stay"]
+FULL_KINDS = {"heritage", "attraction", "experience", "mountain", "themepark", "beach", "island", "village"}
+MEAL_KINDS = {"food", "cafe"}
+DINNER_KINDS = {"food"}
+MAX_LEG_MIN = 45
+VILLAGE_W6 = 0.55
 
 
 def haversine(lat1, lon1, lat2, lon2):
@@ -25,32 +44,31 @@ def haversine(lat1, lon1, lat2, lon2):
     return 2 * r * math.asin(math.sqrt(min(1.0, a)))
 
 
+def hhmm(s: str) -> int:
+    h, m = s.split(":")
+    return int(h) * 60 + int(m)
+
+
+def fmt(m: int) -> str:
+    return f"{m // 60:02d}:{m % 60:02d}"
+
+
+def transit(km: float):
+    """(mode, minutes) — 도보 1.2km 이하, 그 밖은 대중교통 추정(6분 대기 + 2분/km)."""
+    if km <= 1.2:
+        return "walk", max(3, int(round(km / 4.5 * 60)))
+    return "transit", int(round(6 + 2.0 * km))
+
+
+# ── 준비 ────────────────────────────────────────────────────────────────
 def normalize_pct(pct: dict, themes: list, default_pct: dict) -> dict:
     placeable = [t["id"] for t in themes if t.get("placeable")]
     vals = {tid: max(0, int(round(float(pct.get(tid, pct.get(str(tid), 0)) or 0)))) for tid in placeable}
     total = sum(vals.values())
     if total <= 0:
         vals = {tid: int(default_pct.get(tid, 0)) for tid in placeable}
-        total = sum(vals.values())
-    return {tid: vals[tid] / total for tid in placeable}  # 0..1
-
-
-def allocate_slots(slots: int, pct_norm: dict) -> dict:
-    """최대잔여법. 반환: {tid: 슬롯 수} (합 = slots)."""
-    raw = {tid: slots * v for tid, v in pct_norm.items()}
-    base = {tid: int(math.floor(x + 1e-9)) for tid, x in raw.items()}
-    rem = slots - sum(base.values())
-    order = sorted(raw.keys(), key=lambda t: (-(raw[t] - base[t]), t))
-    for i in range(rem):
-        base[order[i % len(order)]] += 1
-    return base
-
-
-def slot_theme_sequence(alloc: dict) -> list:
-    seq = []
-    for tid in sorted(alloc.keys()):
-        seq.extend([tid] * alloc[tid])
-    return seq
+        total = sum(vals.values()) or 1
+    return {tid: vals[tid] / total for tid in placeable}
 
 
 def check_sig(days: int, pct: dict, avoid: bool) -> str:
@@ -58,88 +76,536 @@ def check_sig(days: int, pct: dict, avoid: bool) -> str:
     return f"d{days}-p{p}-a{1 if avoid else 0}"
 
 
-def build_course(days: int, pct: dict, avoid: bool, themes: list, places: list, default_pct: dict) -> dict:
+def site_score(site: dict, pct_norm: dict) -> float:
+    w = site.get("w", {})
+    return sum(pct_norm.get(tid, 0.0) * float(w.get(str(tid), 0.0)) for tid in pct_norm)
+
+
+def _wc(s: dict) -> int:
+    return 9 if s["kind"] == "village" else 0
+
+
+def usable(site: dict) -> bool:
+    return site.get("duration") in ("half", "full", "meal", "stay") and site["kind"] not in ("hub", "stay")
+
+
+def build_sites(places: list, villages: list, regions: dict) -> list:
+    """places(메타 병합) + villages → 동선 후보 site 목록."""
+    sites = []
+    for p in places:
+        if not p.get("zone"):
+            continue
+        sites.append({
+            "id": p["id"], "slug": p["slug"], "name": p["name"], "name_en": p.get("name_en") or "",
+            "zone": p["zone"], "region": regions["zones"][p["zone"]]["region"],
+            "kind": p["kind"], "duration": p["duration"], "lat": p.get("lat"), "lon": p.get("lon"),
+            "theme_ids": p.get("theme_ids", []), "w": p.get("w", {}),
+            "unanimous": bool(p.get("unanimous")), "mention": int(p.get("mention_answers", 0)),
+            "hours": p.get("hours"), "source": "genrank", "village": None,
+        })
+    for v in villages:
+        zone = v.get("zone")
+        if not zone:
+            continue
+        sites.append({
+            "id": v["id"], "slug": v["id"], "name": v["name"], "name_en": v.get("name_en") or "",
+            "zone": zone, "region": regions["zones"][zone]["region"], "kind": "village", "duration": "half",
+            "lat": v.get("lat"), "lon": v.get("lon"), "theme_ids": [6], "w": {"6": VILLAGE_W6},
+            "unanimous": False, "mention": 0, "hours": None, "source": "public", "village": v,
+        })
+    return sites
+
+
+# ── 권역 배분 ──────────────────────────────────────────────────────────
+def region_affinity(pct_norm: dict, sites: list, regions: dict) -> dict:
+    out = {}
+    for rid in regions["regions"]:
+        best = {}
+        for s in sites:
+            if s["region"] != rid or not usable(s):
+                continue
+            for tid in pct_norm:
+                w = float(s["w"].get(str(tid), 0)) if s["kind"] != "village" else (VILLAGE_W6 if tid == 6 else 0)
+                if w > best.get(tid, 0):
+                    best[tid] = w
+        out[rid] = round(sum(pct_norm[t] * best.get(t, 0) for t in pct_norm) + 0.03 * min(1.0, len(best) / 5), 6)
+    return out
+
+
+def region_capacity_days(rid: str, sites: list) -> int:
+    n = sum(1 for s in sites if s["region"] == rid and usable(s))
+    return n // 2
+
+
+def plan_blocks(days: int, pct_norm: dict, sites: list, regions: dict) -> list:
+    """[(region_id, n_days)] — 서울이 먼저, 그다음 권역 order 순. 섬은 통째 블록."""
+    R = regions["regions"]
+    aff0 = region_affinity(pct_norm, sites, regions)
+    aff = {r: round(aff0[r] + (0.12 if R[r].get("island") else 0), 6) for r in R}
+    cap = {r: region_capacity_days(r, sites) for r in R}
+    seoul_nonstay = sum(1 for s in sites if s["region"] == "seoul" and usable(s) and s["kind"] != "stay")
+    seoul_cap = max(1, seoul_nonstay // 3)          # 서울 하루 ~2.5곳 소비 기준
+    if days <= 2:
+        return [("seoul", days)]
+    maxr = 2 if days <= 7 else (3 if days <= 10 else 4)
+    if days <= 4:
+        cands = [r for r in ("gyeonggi", "gangwon") if cap[r] >= 1]
+        best = max(cands, key=lambda r: (aff[r], -R[r]["order"]))
+        return [("seoul", days - 1), (best, 1)]
+    if days <= 7:
+        seoul_days = min(seoul_cap, max(2, int(days * 0.5 + 0.5)), days - 2)
+        remaining = days - seoul_days
+        best = None
+        for relax in (False, True):
+            for r, cfg in R.items():
+                if r == "seoul":
+                    continue
+                if cfg.get("island"):
+                    mn, mx = int(cfg.get("min_days", 1)), int(cfg.get("max_days", 1))
+                    if not (mn <= remaining <= mx):
+                        continue
+                    if r == "ulleungdo" and (days < 7 or aff0[r] < 0.3):
+                        continue
+                elif cap[r] < remaining:
+                    continue
+                if (not relax) and aff0[r] < 0.12:
+                    continue
+                key = (aff[r], -cfg["order"])
+                if best is None or key > best[0]:
+                    best = (key, r)
+            if best is not None:
+                break
+        if best is None:
+            return [("seoul", days)]
+        return [("seoul", seoul_days), (best[1], remaining)]
+    # 8~14일: 서울 + 최대 (maxr-1)개 권역 (모자라면 완화·확장)
+    seoul_days = min(seoul_cap, max(3, days // 2))
+    remaining = days - seoul_days
+    chosen = []
+    for relax, ignore_maxr in ((False, False), (True, False), (True, True)):
+        while remaining > 0 and (ignore_maxr or len(chosen) < maxr - 1):
+            best = None
+            for r, cfg in R.items():
+                if r == "seoul" or any(c[0] == r for c in chosen):
+                    continue
+                if cfg.get("island"):
+                    mn, mx = int(cfg.get("min_days", 1)), int(cfg.get("max_days", 1))
+                    if remaining < mn:
+                        continue
+                    if r == "ulleungdo" and (days < 7 or aff0[r] < 0.3):
+                        continue
+                    bd = min(remaining, mx)
+                else:
+                    if cap[r] < 1:
+                        continue
+                    bd = min(remaining, cap[r], int(cfg.get("typical", 2)))
+                    if bd < 1:
+                        continue
+                if (not relax) and aff0[r] < 0.12:
+                    continue
+                key = (aff[r], -cfg["order"])
+                if best is None or key > best[0]:
+                    best = (key, r, bd)
+            if best is None:
+                break
+            chosen.append((best[1], best[2]))
+            remaining -= best[2]
+        if remaining <= 0:
+            break
+    # 남은 일수: 고른 권역의 여유(섬 최대일수 포함) → 서울(한도 안) → 그래도 남으면 서울
+    for i, (r, nd) in enumerate(chosen):
+        if remaining <= 0:
+            break
+        mx = int(R[r].get("max_days", cap[r]))
+        room = min(cap[r], mx) - nd
+        if room > 0:
+            add = min(room, remaining)
+            chosen[i] = (r, nd + add)
+            remaining -= add
+    if remaining > 0:
+        add = min(remaining, max(0, seoul_cap - seoul_days))
+        seoul_days += add
+        remaining -= add
+    seoul_days += remaining
+    return [("seoul", seoul_days)] + sorted(chosen, key=lambda x: R[x[0]]["order"])
+
+
+# ── 슬롯·시간 ───────────────────────────────────────────────────────────
+def _hours_fit(site: dict, slot: str, earliest: int, dur: int):
+    """영업시간에 맞춘 시작 시각(분) 또는 None(그 슬롯에 못 넣음). hours 없으면 earliest 그대로."""
+    h = site.get("hours")
+    if not h:
+        return earliest
+    o, c = hhmm(h["open"]), hhmm(h["close"])
+    br = h.get("break")
+    if slot == "lunch":
+        w0, w1 = o, (hhmm(br[0]) if br else c)
+    elif slot == "dinner":
+        w0, w1 = (hhmm(br[1]) if br else o), c
+    else:
+        w0, w1 = o, c
+    s = max(earliest, w0)
+    if s + dur > w1:
+        return None
+    return s
+
+
+def _leg(prev, site):
+    """prev → site 이동. 반환 (km(1자리), mode, minutes). prev 없으면 None."""
+    if prev is None:
+        return None
+    if prev.get("lat") is None or site.get("lat") is None:
+        return (None, "transit", 20)
+    km = haversine(prev["lat"], prev["lon"], site["lat"], site["lon"])
+    mode, mins = transit(km)
+    return (round(km, 1), mode, mins)
+
+
+def _candidate_pick(avail, slot, earliest, dur, prev, used, scores):
+    """슬롯 하나에 넣을 최선의 후보 → (site, start, leg) 또는 None."""
+    best = None
+    for s in avail:
+        if s["id"] in used:
+            continue
+        leg = _leg(prev, s) if prev is not None else None
+        t0 = earliest
+        if leg is not None:
+            if leg[2] > MAX_LEG_MIN:
+                continue
+            t0 = max(earliest, prev["_end"] + leg[2])
+        st = _hours_fit(s, slot, t0, dur)
+        if st is None:
+            continue
+        sc = scores.get(s["id"], 0.0)
+        key = (round(sc, 6), -s["mention"], -_wc(s), -len(s["name"]), s["name"])
+        if best is None or key > best[0]:
+            best = (key, s, st, leg)
+    if best is None:
+        return None
+    return best[1], best[2], best[3]
+
+
+def build_day_items(zone_sites, role, used, block_stay, scores, avoid, transfer, max_places=9, has_prev_stay=True):
+    """하루 타임라인. 반환 (items, new_block_stay)."""
+    avail = [s for s in zone_sites if not (avoid and s["unanimous"])]
+    items = []
+    prev = None
+    cur = 570
+    stay_note_needed = False
+
+    def add_note(key, start, end, text_key):
+        items.append({"key": key, "start": fmt(start), "end": fmt(end), "place_id": None, "text_key": text_key,
+                      "km": None, "mode": None, "minutes": None, "dur_min": end - start, "full": False})
+
+    placed_n = [0]
+
+    def add_place(site, key, start, end, leg, full=False):
+        nonlocal prev
+        if key != "stay":
+            placed_n[0] += 1
+        site = dict(site)
+        site["_end"] = end
+        items.append({"key": key, "start": fmt(start), "end": fmt(end), "place_id": site["id"], "text_key": None,
+                      "km": leg[0] if leg else None, "mode": leg[1] if leg else None, "minutes": leg[2] if leg else None,
+                      "dur_min": end - start, "full": full})
+        prev = site
+        used.add(site["id"])
+
+    if role == "arrival":
+        add_note("arrive", 570, 590, "arrive")
+        cur = 590
+    elif role in ("travel_in", "travel_in_final"):
+        add_note("checkout", 510, 520, "checkout")
+        arr = 520 + int(transfer["minutes"])
+        items.append({"key": "transfer", "start": fmt(520), "end": fmt(arr), "place_id": None, "text_key": "transfer",
+                      "km": None, "mode": transfer["mode"], "minutes": int(transfer["minutes"]), "dur_min": int(transfer["minutes"]), "full": False})
+        cur = arr
+    elif role == "final":
+        cur = 540 if has_prev_stay else 570
+    # else normal: 09:30
+
+    is_final = role in ("final", "travel_in_final")
+    is_travel_in = role in ("travel_in", "travel_in_final")
+
+    # ── 오전 / 종일
+    morning_dur = 90 if (role == "final" and has_prev_stay) else 120
+    if (not is_travel_in) or cur <= 600:   # 이동일도 10:00 전에 도착하면 오전 일정 가능
+        halfs = [s for s in avail if s["duration"] == "half" and s["kind"] in FULL_KINDS]
+        fulls = [s for s in avail if s["duration"] == "full" and s["kind"] in FULL_KINDS] if role not in ("final",) else []
+        best_half = _candidate_pick(halfs, "morning", max(cur, 570) if role != "final" else 540, morning_dur, None, used, scores) if placed_n[0] < max_places else None
+        best_full = _candidate_pick(fulls, "morning", max(cur, 570), 420, None, used, scores) if (role != "final" and placed_n[0] < max_places) else None
+        if best_full and (not best_half or scores.get(best_full[0]["id"], 0) >= scores.get(best_half[0]["id"], 0)):
+            site, st, _ = best_full
+            add_place(site, "morning", st, st + 420, None, full=True)
+            cur = st + 420
+        elif best_half:
+            site, st, _ = best_half
+            add_place(site, "morning", st, st + morning_dur, None)
+            cur = st + morning_dur
+
+    if role == "final" and has_prev_stay:
+        # 체크아웃 10:30~11:00 (그 이후 일정은 짐을 맡기거나 가지고 이동)
+        co_start = max(cur, 630)
+        add_note("checkout", co_start, co_start + 30, "checkout")
+        cur = co_start + 30
+
+    # ── 점심
+    if role != "final" or True:
+        meals = [s for s in avail if s["kind"] in MEAL_KINDS and s["duration"] == "meal"]
+        lunch_earliest = max(720, cur)
+        r = _candidate_pick(meals, "lunch", lunch_earliest, 90, prev, used, scores) if placed_n[0] < max_places else None
+        if r:
+            site, st, leg = r
+            add_place(site, "lunch", st, st + 90, leg)
+            cur = st + 90
+
+    # ── 오후 (종일 장소가 오전을 채웠으면 건너뜀)
+    full_selected = any(i["full"] for i in items)
+    if not full_selected:
+        after_dur = 90 if role == "final" else 120
+        afternoon_earliest = max(840, cur)
+        halfs = [s for s in avail if s["duration"] == "half" and s["kind"] in FULL_KINDS]
+        r = _candidate_pick(halfs, "afternoon", afternoon_earliest, after_dur, prev, used, scores) if placed_n[0] < max_places else None
+        if r:
+            site, st, leg = r
+            add_place(site, "afternoon", st, st + after_dur, leg)
+            cur = st + after_dur
+        if role in ("normal", "arrival") and prev is None:
+            # 오전·오후가 모두 비었으면 이 구역에 쓸 근거가 적은 것
+            pass
+
+    # ── 숙박 (마지막 날·마지막 밤이 아닌 날만)
+    stay_site = None
+    if not is_final:
+        stay_cands = [s for s in avail if s["kind"] == "stay"]
+        need_start = max(900, cur)
+        if block_stay is not None and block_stay["zone"] != zone_sites[0]["zone"] if zone_sites else False:
+            pass
+        cand_sites = []
+        if block_stay is not None:
+            cand_sites.append(block_stay)
+        for s in stay_cands:
+            if block_stay is not None and s["id"] == block_stay["id"]:
+                continue
+            cand_sites.append(s)
+        # 가장 먼저(check-in 가능한) 조건을 만족하는 숙소: 기존 블록 숙소 우선, 이동 45분 넘으면 그 구역 숙소
+        pick = None
+        for s in cand_sites:
+            leg = _leg(prev, s)
+            if leg is not None and leg[2] > MAX_LEG_MIN:
+                continue
+            st = max(need_start, 900 + (leg[2] if leg else 0))
+            # 체크인은 15:00 이후
+            st = max(st, 900)
+            if prev is not None and leg is not None:
+                st = max(st, prev["_end"] + leg[2])
+            pick = (s, st, leg)
+            if block_stay is not None and s["id"] == block_stay["id"]:
+                break
+        if pick:
+            s, st, leg = pick
+            en = st + 20
+            items.append({"key": "stay", "start": fmt(st), "end": fmt(en), "place_id": s["id"], "text_key": None,
+                          "km": leg[0] if leg else None, "mode": leg[1] if leg else None, "minutes": leg[2] if leg else None,
+                          "dur_min": 20, "full": False})
+            stay_site = s
+            site_copy = dict(s)
+            site_copy["_end"] = en
+            prev = site_copy
+            cur = en
+
+    # ── 저녁
+    if not is_final:
+        dinner_cands = [s for s in avail if s["kind"] in DINNER_KINDS and s["duration"] == "meal"]
+        r = _candidate_pick(dinner_cands, "dinner", max(1080, cur), 90, prev, used, scores) if placed_n[0] < max_places else None
+        if r:
+            site, st, leg = r
+            add_place(site, "dinner", st, st + 90, leg)
+            cur = st + 90
+
+    # ── 복귀(숙소까지)
+    if stay_site is not None and not is_final:
+        leg = _leg(prev, stay_site)
+        if leg is not None and leg[0] is not None and prev is not None and prev["id"] != stay_site["id"]:
+            ret = prev["_end"] + leg[2]
+            add_note("return", ret, ret, "return")
+            items.append(items.pop())  # keep dict with same fields
+            items[-1].update({"km": leg[0], "mode": leg[1], "minutes": leg[2]})
+            cur = ret
+    if is_final:
+        add_note("depart", max(cur, 900), max(cur, 900) + 30, "depart")
+
+    # ── 빈 슬롯에는 '자유 시간 / 근거 없음' 노트를 남긴다(타임라인이 비지 않게, 정직하게)
+    filled = {i["key"] for i in items}
+    full_sel = any(i["full"] for i in items)
+    notes = []
+    if role != "final" and not is_travel_in and "morning" not in filled and not full_sel:
+        notes.append(("morning", 570, 690, "free_morning"))
+    if role == "final" and "morning" not in filled and not full_sel:
+        notes.append(("morning", 540, 630, "free_morning"))
+    if "lunch" not in filled:
+        if full_sel:
+            notes.append(("lunch", 720, 810, "lunch_onsite"))
+        elif not (role == "travel_in" and cur > 810) and not (role == "travel_in_final" and cur > 810):
+            notes.append(("lunch", max(720, 0), max(720, 0) + 60, "free_lunch"))
+    if "afternoon" not in filled and not full_sel:
+        notes.append(("afternoon", 840, 960 if role != "final" else 900, "free_afternoon"))
+    if "dinner" not in filled and not is_final:
+        notes.append(("dinner", 1080, 1170, "free_dinner"))
+    if "stay" not in filled and not is_final:
+        notes.append(("stay", 1030, 1050, "no_stay"))
+    for key, st, en, tk in notes:
+        if st <= 0:
+            continue
+        if tk == "lunch_onsite":
+            st2 = 720
+        else:
+            # 이미 그 시간대에 일정이 있으면(예: 이동일 도착 지연) 시작을 뒤로
+            st2 = st
+            for it in items:
+                if hhmm(it["end"]) > st2 and hhmm(it["start"]) < en and it["key"] not in ("checkout",):
+                    st2 = max(st2, hhmm(it["end"]))
+        if st2 + 20 > 1350:  # 22:30 이후로는 아무것도 잡지 않는다
+            continue
+        items.append({"key": key, "start": fmt(st2), "end": fmt(min(st2 + 20, 1350)), "place_id": None, "text_key": tk,
+                      "km": None, "mode": None, "minutes": None, "dur_min": 20, "full": False})
+    items.sort(key=lambda i: (hhmm(i["start"]), 0 if i["place_id"] or i["key"] in ("transfer", "checkout", "arrive") else 1))
+
+    new_block_stay = stay_site if stay_site is not None else block_stay
+    return items, new_block_stay
+
+
+# ── 본체 ────────────────────────────────────────────────────────────────
+def build_course(days: int, pct: dict, avoid: bool, themes: list, places: list, villages: list,
+                 default_pct: dict, regions: dict) -> dict:
     days = max(1, min(14, int(days)))
+    sites = build_sites(places, villages, regions)
     pct_norm = normalize_pct(pct, themes, default_pct)
     placeable = [t["id"] for t in themes if t.get("placeable")]
-    slots = days * SLOTS_PER_DAY
-    alloc = allocate_slots(slots, pct_norm)
-    seq = slot_theme_sequence(alloc)
+    scores = {s["id"]: round(site_score(s, pct_norm), 6) for s in sites}
+    sites_plan = [s for s in sites if not (avoid and s["unanimous"])]
+    blocks = plan_blocks(days, pct_norm, sites_plan, regions)
+    R = regions["regions"]
+    zones_of = {}
+    for zid, z in regions["zones"].items():
+        zones_of.setdefault(z["region"], []).append(zid)
 
-    by_theme = {}
-    for t in themes:
-        tid = t["id"]
-        ps = [p for p in places if tid in p.get("theme_ids", [])]
-        ps.sort(key=lambda p: (-float(p["w"].get(str(tid), 0)), -int(p.get("mention_answers", 0)), p["name"]))
-        by_theme[tid] = ps
+    by_zone = {}
+    for s in sites:
+        by_zone.setdefault(s["zone"], []).append(s)
 
     used = set()
-    day_lists = [[] for _ in range(days)]
-    grid = [[None] * SLOTS_PER_DAY for _ in range(days)]
-    # 라운드로빈으로 칸 채우기
-    for d in range(days):
-        for s in range(SLOTS_PER_DAY):
-            idx = s * days + d
-            tid = seq[idx] if idx < len(seq) else None
-            grid[d][s] = tid
-
-    for d in range(days):
-        chosen = []
-        for s in range(SLOTS_PER_DAY):
-            tid = grid[d][s]
-            if tid is None:
-                continue
-            place = pick_place(tid, chosen, by_theme, used, avoid)
-            if place is None:
-                # 이 테마는 남은 곳이 없다 → 배정이 많은 순서의 다른 테마에서
-                for alt in sorted(alloc.keys(), key=lambda t: (-alloc[t], t)):
-                    place = pick_place(alt, chosen, by_theme, used, avoid)
-                    if place is not None:
-                        tid = alt
+    itinerary = []
+    day_no = 0
+    prev_region = None
+    prev_had_stay = False
+    for bi, (rid, nd) in enumerate(blocks):
+        block_stay = None
+        zone_used = {}
+        # 블록 안에서 장소를 하루에 너무 몰아 쓰지 않도록 쿼터(남은 장소 ÷ 남은 날)
+        M = sum(1 for s in sites_plan if s["region"] == rid and usable(s) and s["kind"] != "stay")
+        quota = max(1, min(4, M // nd)) if nd > 0 else 4
+        for di in range(nd):
+            day_no += 1
+            if day_no == days and bi == 0 and nd == 1 and days == 1:
+                role = "final"
+            elif day_no == 1:
+                role = "arrival"
+            elif day_no == days and bi > 0 and di == 0:
+                role = "travel_in_final"
+            elif day_no == days:
+                role = "final"
+            elif bi > 0 and di == 0:
+                role = "travel_in"
+            else:
+                role = "normal"
+            transfer = None
+            if role in ("travel_in", "travel_in_final"):
+                tr = R[rid]["transfer"]
+                transfer = {"mode": tr["mode"], "minutes": int(tr["minutes"]), "from": prev_region, "to": rid}
+            # 구역 고르기: 남은 후보의 최고 점수 순으로 시험해 보고, 그 날 실제로 장소가 ≥1개 잡히는 첫 구역을 쓴다
+            zc = []
+            for zid in zones_of.get(rid, []):
+                zs = [s for s in by_zone.get(zid, []) if s["id"] not in used and not (avoid and s["unanimous"])]
+                if not zs:
+                    continue
+                top = max(scores.get(s["id"], 0) for s in zs)
+                zkey = (round(top * (1.0 if zid not in zone_used else 0.55), 6), len(zs), -zones_of[rid].index(zid))
+                zc.append((zkey, zid, zs))
+            zc.sort(key=lambda x: x[0], reverse=True)
+            if not zc:
+                zone = zones_of.get(rid, ["?"])[0]
+                items, block_stay = build_day_items([], role, used, block_stay, scores, avoid, transfer, quota, prev_had_stay)
+            else:
+                fallback = None
+                for _, zid, zs in zc:
+                    used_try = set(used)
+                    items_try, stay_try = build_day_items(zs, role, used_try, block_stay, scores, avoid, transfer, quota, prev_had_stay)
+                    n_places = sum(1 for i in items_try if i["place_id"] and i["key"] != "stay")
+                    n_all = sum(1 for i in items_try if i["place_id"])
+                    if fallback is None:
+                        fallback = (zid, items_try, stay_try, used_try)
+                    if n_places > 0 or n_all > 0:
+                        zone, items, block_stay, used = zid, items_try, stay_try, used_try
                         break
-            if place is None:
-                continue
-            used.add(place["id"])
-            chosen.append(place)
-            day_lists[d].append({"place_id": place["id"], "theme_id": tid})
+                else:
+                    zone, items, block_stay, used = fallback
+            zone_used[zone] = zone_used.get(zone, 0) + 1
+            itinerary.append({
+                "day": day_no, "region": rid, "zone": zone, "role": role, "transfer": transfer, "items": items,
+            })
+            prev_had_stay = any(i["key"] == "stay" and i["place_id"] for i in items)
+        prev_region = rid
 
     sig_src = "|".join(
-        f"{d}:" + ",".join(f"{x['theme_id']}/{x['place_id']}" for x in day) for d, day in enumerate(day_lists)
+        f"{d['day']}:" + ",".join(f"{i['key']}/{i.get('place_id')}/{i['start']}" for i in d["items"]) for d in itinerary
     )
     sig = hashlib.sha1(f"{check_sig(days, {t: int(round(pct_norm.get(t, 0) * 100)) for t in placeable}, avoid)}|{sig_src}".encode()).hexdigest()[:10]
     return {
         "days": days,
         "pct_norm": {str(k): round(v * 100, 1) for k, v in pct_norm.items()},
-        "alloc": {str(k): v for k, v in alloc.items()},
-        "itinerary": day_lists,
+        "blocks": [{"region": r, "days": n} for r, n in blocks],
+        "itinerary": itinerary,
         "sig": sig,
         "share": check_sig(days, {t: int(round(pct.get(t, pct.get(str(t), 0)) or 0)) for t in range(1, 11)}, avoid),
     }
 
 
-def pick_place(tid, chosen, by_theme, used, avoid):
-    best = None
-    best_score = -1.0
-    for p in by_theme.get(tid, []):
-        if p["id"] in used:
-            continue
-        if avoid and p.get("unanimous"):
-            continue
-        w = float(p["w"].get(str(tid), 0))
-        factor = 1.0
-        if chosen:
-            dists = []
-            for c in chosen:
-                if c.get("lat") is None or p.get("lat") is None:
-                    continue
-                dists.append(haversine(c["lat"], c["lon"], p["lat"], p["lon"]))
-            if dists:
-                dmin = min(dists)
-                factor = 1.0 if dmin <= 35 else (0.35 if dmin <= 90 else 0.12)
-            else:
-                factor = 0.5
-        score = (w + 0.001) * factor
-        if score > best_score:
-            best_score = score
-            best = p
-    return best
+# ── 설정 읽기·병합 ───────────────────────────────────────────────────────
+def load_config(root):
+    import yaml
+    from pathlib import Path
+    root = Path(root)
+    regions = yaml.safe_load((root / "config" / "regions.yml").read_text(encoding="utf-8"))
+    meta = yaml.safe_load((root / "config" / "place_meta.yml").read_text(encoding="utf-8"))["places"]
+    return regions, meta
+
+
+def enrich(places: list, villages: list, regions: dict, meta: dict):
+    """place 에 zone/kind/duration/hours·hours_note 병합, village 에 zone·region 부여."""
+    out = []
+    anchor_zone = {}
+    for p in places:
+        m = meta.get(p["slug"], {})
+        q = dict(p)
+        q["zone"] = m.get("zone")
+        q["kind"] = m.get("kind")
+        q["duration"] = m.get("duration")
+        q["hours"] = m.get("hours")
+        q["hours_note_ko"] = m.get("hours_note_ko")
+        q["hours_note_en"] = m.get("hours_note_en")
+        out.append(q)
+        if p.get("zone") or q["zone"]:
+            anchor_zone[p["id"]] = q["zone"]
+    via = []
+    for v in villages:
+        q = dict(v)
+        z = None
+        if v.get("sido", "").startswith("제주"):
+            z = "jeju-west" if float(v["lon"]) < 126.6 else "jeju-east"
+        else:
+            z = anchor_zone.get(v["anchor"])
+        q["zone"] = z
+        q["region"] = regions["zones"].get(z, {}).get("region") if z else None
+        via.append(q)
+    return out, via
