@@ -1,7 +1,8 @@
 # GenRank 0993 최종 제출본 — 「Ten Flavors — Korea Route Planner」 (2026-12-31)
 
 - **참가 번호**: 0993 (김남진 · 개발 트랙)
-- **제출명**: `Ten Flavors — Korea Route Planner (786 Real Places · Live Map · Rural & Transit Guide)`
+- **제출명(실제 제출값, 76자·폼 제한 80자)**: `Ten Flavors — Korea Route Planner (786 Real Places · Live Map · Rural Guide)`
+- **제출 시각**: 2026-12-31 13:56 KST · **다음 재심사: 2027-01-01 00:00 KST**
 - **라이브**: https://k198km-hue.github.io/genrank-korea-route/
 - **저장소**: https://github.com/k198km-hue/genrank-korea-route
 - **시연 영상(YouTube 공개)**: https://youtu.be/EjiPoxwje8E
